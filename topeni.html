@@ -922,7 +922,7 @@ function renderLists(){
 /* ================= start ================= */
 
 /* ================= živá data, přihlášení, ukládání ================= */
-var API_URL='https://script.google.com/macros/s/AKfycbzMTCEipcD1rCjCFnV7S7sewpsq0PTbUPEDnL_uCB6tixkhZvt1zsCCDUIVmY2avtjwEQ/exec',CLIENT_ID='__CLIENT_ID__';
+var API_URL='https://script.google.com/macros/s/AKfycbzMTCEipcD1rCjCFnV7S7sewpsq0PTbUPEDnL_uCB6tixkhZvt1zsCCDUIVmY2avtjwEQ/exec',CLIENT_ID='599537816931-5i4aqg2mb18r0pd3rbq3veg6tmi8q6ph.apps.googleusercontent.com';
 var TOKEN=null,ST=null,APPLYING=false,SYNC_T={},BUSY=0;
 function ago(ms){if(!ms)return '';var m=Math.max(0,Math.round((Date.now()-ms)/60000));return m<90?t('ago',{m:m}):t('agoH',{h:Math.round(m/60)})}
 function api(action,extra){var body=JSON.stringify(Object.assign({action:action,token:TOKEN},extra||{}));
