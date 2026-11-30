@@ -1159,11 +1159,12 @@ function loadHistory(){return api('history',{from:ymd(SEASON0),to:ymd(new Date()
   HOURS=j.hours.map(function(a){return {t:a[0],out:a[1],room:a[2],sup:a[3],set:a[4],gas:a[5]||0,burn:a[6]||0,starts:a[7]||0,on:a[8]||0,rh:a[9]==null?null:a[9]}});
   var from=Date.now()-864e5;S24=HOURS.filter(function(h){return h.t>=from&&h.room!=null}).map(function(h){return {t:h.t+1800e3,room:h.room}});
   Q15.at=0;renderTiles('home');renderCharts('home');if(cur==='statistiky')drawStats();if(cur==='programy')renderProg()})}
-function refresh(){if(!TOKEN||BUSY||document.hidden)return;api('state').then(function(j){j.state._user=j.user;applyState(j.state)}).catch(function(){})}
+function refresh(){if(!TOKEN||BUSY||document.hidden)return;api('state').then(function(j){j.state._user=j.user;applyState(j.state);keepState(j.state)}).catch(function(){})}
+function keepState(st){try{localStorage.setItem('topeni-lastState',JSON.stringify(st))}catch(e){}}
 function boot(){$('#loginErr').textContent=t('login.loading');
-  api('state').then(function(j){j.state._user=j.user;applyState(j.state);$('#login').style.display='none';return loadHistory()})
-    .catch(function(e){if(e.message!=='unauthorized')$('#loginErr').textContent=t('login.err')+' '+e.message})}
-function logout(reason){if(TOKEN&&reason==='')api('logout').catch(function(){});TOKEN=null;ST=null;try{localStorage.removeItem('topeni-sess')}catch(e){}
+  api('state').then(function(j){j.state._user=j.user;applyState(j.state);keepState(j.state);$('#login').style.display='none';return loadHistory()})
+    .catch(function(e){if(e.message!=='unauthorized'){$('#loginErr').textContent=t('login.err')+' '+e.message;toast(t('login.err')+' '+e.message)}})}
+function logout(reason){if(TOKEN&&reason==='')api('logout').catch(function(){});TOKEN=null;ST=null;try{localStorage.removeItem('topeni-sess');localStorage.removeItem('topeni-lastState')}catch(e){}
   $('#login').style.display='flex';$('#loginErr').textContent=reason==='not allowed'?t('login.denied'):reason?t('login.again'):'';
   if(reason&&reason!=='not allowed'){try{google.accounts.id.prompt()}catch(e){}}}
 function onCred(r){$('#loginErr').textContent=t('login.loading');fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'login',token:r.credential})}).then(function(x){return x.json()}).then(function(j){
@@ -1187,13 +1188,14 @@ setInterval(refresh,30000);setInterval(function(){if(TOKEN&&!document.hidden)loa
 document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh()});
 
 /* nová verze stránky: GitHub Pages i iPhone drží starou kopii až 10 min → při otevření ověřit a případně načíst znovu */
-var APP_VER='2026-11-30b';
+var APP_VER='2026-11-30c';
 function checkVer(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(x){
   var m=/var APP_VER='([^']+)'/.exec(x);if(!m||m[1]===APP_VER)return;var k='topeni-reload-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
   var u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.pathname+u.search+u.hash)}).catch(function(){})}catch(e){}}
 checkVer();document.addEventListener('visibilitychange',function(){if(!document.hidden)checkVer()});
-manRender();setMode(mode);applyLang();go((location.hash||'#'+store.get('tab','prehled')).slice(1));
-try{TOKEN=localStorage.getItem('topeni-sess')}catch(e){}if(TOKEN){$('#loginErr').textContent=t('login.loading');boot()}initLogin();
+manRender();setMode(mode);applyLang();go(store.get('tab',null)||(location.hash||'#prehled').slice(1));
+try{TOKEN=localStorage.getItem('topeni-sess')}catch(e){}
+if(TOKEN){$('#login').style.display='none';var LS=null;try{LS=JSON.parse(localStorage.getItem('topeni-lastState')||'null')}catch(e){}if(LS)try{applyState(LS)}catch(e){}boot()}initLogin();
 var mq=matchMedia('(prefers-color-scheme: dark)');if(mq.addEventListener)mq.addEventListener('change',function(){go(cur)});
 })();
 </script>
