@@ -291,7 +291,7 @@ nav.tabs svg{width:24px;height:24px}
       <button class="chip" data-p="season"><span data-t="p.season">Celá sezóna</span></button>
     </div>
     <div class="seg" id="gran" style="margin-top:12px">
-      <button data-v="h" data-t="g.h">Hodiny</button><button data-v="d" data-t="g.d">Dny</button><button data-v="w" data-t="g.w">Týdny</button><button data-v="m" data-t="g.m">Měsíce</button>
+      <button data-v="q" data-t="g.q">15 min</button><button data-v="h" data-t="g.h">Hodiny</button><button data-v="d" data-t="g.d">Dny</button><button data-v="w" data-t="g.w">Týdny</button><button data-v="m" data-t="g.m">Měsíce</button>
     </div>
     <div class="row small muted" style="margin-top:10px;gap:8px"><span data-t="price.lbl">Cena plynu</span><input id="price" type="number" step="0.5" value="28" style="width:70px;min-height:32px;padding:3px 8px"><span data-t="k.price">Kč/m³</span></div>
   </div>
@@ -465,9 +465,9 @@ cs:{app:'Topení',title:'Topení · Zlín',demo:'Ukázka · bez dat','tab.prehle
  'chip.burner':'Hořák hoří · 34 %','chip.ekv':'Ekviterm ZAP',out:'Venku','out.sub':'MET Norway · záloha',supply:'Voda – skutečnost','supply.sub':'nastavení 42 °C',gasToday:'Plyn dnes','gasToday.sub':'včera 2,6 m³',
  burnToday:'Hořák dnes','burnToday.sub':'14 startů',quick:'Rychlé akce','act.on':'Zapni','act.eco':'Útlum','act.tune':'Laď program','act.man':'Voda ručně','act.on.toast':'Komfort až do dalšího úseku programu','act.eco.toast':'Útlum až do dalšího úseku programu',
  last24:'Posledních 24 hodin',room:'Místnost',setp:'Voda – nastavení','sys.short':'1 upozornění · venkovní teplota ze zálohy','demo.note':'Ukázka: všechna čísla jsou vymyšlená a tlačítka nic nemění.',
- 'p.14':'14 dní + dnes','p.month':'Tento měsíc','p.season':'Celá sezóna','g.h':'Hodiny','g.d':'Dny','g.w':'Týdny','g.m':'Měsíce',
+ 'p.14':'14 dní + dnes','p.month':'Tento měsíc','p.season':'Celá sezóna','g.q':'15 min','g.h':'Hodiny','q.max':'Po 15 minutách jde zobrazit nejvýš 7 dní – rozsah zkrácen.','q.load':'Načítám 15minutová data…','g.d':'Dny','g.w':'Týdny','g.m':'Měsíce',
  'k.gas':'Plyn celkem','k.cost':'Náklady','k.price':'Kč/m³','k.dd':'Na denostupeň','k.dd.sub':'spotřeba bez vlivu počasí','k.burn':'Hořák hořel',days:'{n} dní',rate:'{r} m³ za hodinu hoření',
- gasUse:'Spotřeba plynu','gasM3':'Plyn (m³)',outAvg:'Průměr venku',summary:'Souhrn','col.p.h':'Hodina','col.p.d':'Den','col.p.w':'Týden','col.p.m':'Měsíc','col.gas':'Plyn m³','col.burn':'Hoření h','col.out':'Venku Ø °C','col.rate':'m³/h hoření',total:'Celkem',
+ gasUse:'Spotřeba plynu','gasM3':'Plyn (m³)',outAvg:'Průměr venku',summary:'Souhrn','col.p.q':'Čas','col.p.h':'Hodina','col.p.d':'Den','col.p.w':'Týden','col.p.m':'Měsíc','col.gas':'Plyn m³','col.burn':'Hoření h','col.out':'Venku Ø °C','col.rate':'m³/h hoření',total:'Celkem',
  runtime:'Doba chodu',showOn:'Zobrazit dobu zapnutí topení','showOn.sub':'od 6. 11. je topení zapnuté 24 h denně',burned:'Hořák hořel',heatOn:'Topení zapnuto',
  'kind.k':'Komfort','kind.e':'Útlum','kind.o':'Vypnuto','prog.help':'Čáru mezi úseky táhněte do stran pro změnu času, úsek táhněte nahoru a dolů pro změnu teploty. Klepnutím úsek vyberete, + ho rozdělí, − smaže.',
  'prog.sel':'Vybraný úsek','tpl.work':'Pracovní den','tpl.home':'Home office','tpl.wknd':'Víkend',copyAll:'Kopírovat tento den na Po–Pá',copied:'Zkopírováno na pracovní dny',tplDone:'Šablona použita',
@@ -511,9 +511,9 @@ es:{app:'Calefacción',title:'Calefacción · Zlín',demo:'Demo · sin datos','t
  'chip.burner':'Quemador encendido · 34 %','chip.ekv':'Curva ACTIVA',out:'Exterior','out.sub':'MET Norway · respaldo',supply:'Agua – real','supply.sub':'consigna 42 °C',gasToday:'Gas hoy','gasToday.sub':'ayer 2,6 m³',
  burnToday:'Quemador hoy','burnToday.sub':'14 arranques',quick:'Acciones rápidas','act.on':'Encender','act.eco':'Reducido','act.tune':'Ajustar horario','act.man':'Agua manual','act.on.toast':'Confort hasta el siguiente tramo','act.eco.toast':'Reducido hasta el siguiente tramo',
  last24:'Últimas 24 horas',room:'Interior',setp:'Agua – consigna','sys.short':'1 aviso · temperatura exterior de respaldo','demo.note':'Demo: todos los números son inventados y los botones no cambian nada.',
- 'p.14':'14 días + hoy','p.month':'Este mes','p.season':'Toda la temporada','g.h':'Horas','g.d':'Días','g.w':'Semanas','g.m':'Meses',
+ 'p.14':'14 días + hoy','p.month':'Este mes','p.season':'Toda la temporada','g.q':'15 min','g.h':'Horas','q.max':'Cada 15 minutos se pueden mostrar como máximo 7 días – rango acortado.','q.load':'Cargando datos de 15 minutos…','g.d':'Días','g.w':'Semanas','g.m':'Meses',
  'k.gas':'Gas total','k.cost':'Coste','k.price':'CZK/m³','k.dd':'Por grado-día','k.dd.sub':'consumo sin efecto del tiempo','k.burn':'Quemador',days:'{n} días',rate:'{r} m³ por hora de quemador',
- gasUse:'Consumo de gas','gasM3':'Gas (m³)',outAvg:'Media exterior',summary:'Resumen','col.p.h':'Hora','col.p.d':'Día','col.p.w':'Semana','col.p.m':'Mes','col.gas':'Gas m³','col.burn':'Quemador h','col.out':'Ext. Ø °C','col.rate':'m³/h quem.',total:'Total',
+ gasUse:'Consumo de gas','gasM3':'Gas (m³)',outAvg:'Media exterior',summary:'Resumen','col.p.q':'Hora','col.p.h':'Hora','col.p.d':'Día','col.p.w':'Semana','col.p.m':'Mes','col.gas':'Gas m³','col.burn':'Quemador h','col.out':'Ext. Ø °C','col.rate':'m³/h quem.',total:'Total',
  runtime:'Tiempo de funcionamiento',showOn:'Mostrar tiempo de calefacción encendida','showOn.sub':'desde el 6/11 la calefacción está encendida 24 h',burned:'Quemador',heatOn:'Calefacción encendida',
  'kind.k':'Confort','kind.e':'Reducido','kind.o':'Apagado','prog.help':'Arrastra la línea entre tramos a los lados para cambiar la hora y el tramo arriba o abajo para la temperatura. Toca un tramo para elegirlo; + lo divide, − lo borra.',
  'prog.sel':'Tramo seleccionado','tpl.work':'Día laboral','tpl.home':'Teletrabajo','tpl.wknd':'Fin de semana',copyAll:'Copiar este día a lun–vie',copied:'Copiado a los días laborables',tplDone:'Plantilla aplicada',
@@ -641,30 +641,44 @@ $('#dFrom').min=ymd(SEASON0);$('#dTo').min=ymd(SEASON0);$('#dFrom').max=ymd(now)
 setRange(14);
 $$('#presets [data-p]').forEach(function(b){b.addEventListener('click',function(){var p=b.dataset.p,n=new Date();
   if(p==='14')setRange(14);else if(p==='month')setRange(0,new Date(n.getFullYear(),n.getMonth(),1));else setRange(0,SEASON0);
-  if(p==='season'&&gran==='h')gran='d';if(p!=='14'&&gran==='h'&&p==='month')gran='d';syncGran();drawStats()})});
+  if(gran==='q')gran=p==='14'?'h':'d';if(p==='season'&&gran==='h')gran='d';if(p!=='14'&&gran==='h'&&p==='month')gran='d';syncGran();drawStats()})});
 ['#dFrom','#dTo'].forEach(function(s){$(s).addEventListener('change',drawStats)});
 function syncGran(){$$('#gran button').forEach(function(b){b.classList.toggle('on',b.dataset.v===gran)});store.set('gran',gran)}
-$$('#gran button').forEach(function(b){b.addEventListener('click',function(){gran=b.dataset.v;syncGran();drawStats()})});syncGran();
+$$('#gran button').forEach(function(b){b.addEventListener('click',function(){var was=gran;gran=b.dataset.v;
+  if(gran==='q'&&was!=='q'){var d2=new Date($('#dTo').value+'T00:00:00');if(d2-new Date($('#dFrom').value+'T00:00:00')>864e5)$('#dFrom').value=ymd(new Date(d2.getFullYear(),d2.getMonth(),d2.getDate()-1))}
+  syncGran();drawStats()})});syncGran();
 $('#price').value=store.get('price',28);$('#price').addEventListener('input',function(){store.set('price',Number(this.value)||0);drawStats();renderTiles('home')});$('#showOn').addEventListener('change',drawStats);
 function isoWeek(d){var x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));var dn=(x.getUTCDay()+6)%7;x.setUTCDate(x.getUTCDate()-dn+3);var fy=new Date(Date.UTC(x.getUTCFullYear(),0,4));return 1+Math.round(((x-fy)/864e5-3+((fy.getUTCDay()+6)%7))/7)}
-function bucketKey(d){if(gran==='h')return ymd(d)+' '+pad(d.getHours());if(gran==='d')return ymd(d);if(gran==='w'){var m=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7));return ymd(m)}return d.getFullYear()+'-'+pad(d.getMonth()+1)}
+function qKey(d){return ymd(d)+' '+pad(d.getHours())+':'+pad(Math.floor(d.getMinutes()/15)*15)}
+function bucketKey(d){if(gran==='q')return qKey(d);if(gran==='h')return ymd(d)+' '+pad(d.getHours());if(gran==='d')return ymd(d);if(gran==='w'){var m=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7));return ymd(m)}return d.getFullYear()+'-'+pad(d.getMonth()+1)}
 function bucketLabel(k,long){var M=t('months');
+  if(gran==='q'){var p=k.split(' '),dd=p[0].split('-');return long?Number(dd[2])+'. '+Number(dd[1])+'. '+p[1]:p[1]}
   if(gran==='h'){var p=k.split(' ');var dd=p[0].split('-');return long?Number(dd[2])+'. '+Number(dd[1])+'. '+p[1]+':00':p[1]+'h'}
   if(gran==='d'){var q=k.split('-');return Number(q[2])+'. '+Number(q[1])+'.'}
   if(gran==='w'){var w=new Date(k+'T12:00:00');return long?t('wk',{n:isoWeek(w)})+' ('+w.getDate()+'. '+(w.getMonth()+1)+'.)':t('wk',{n:isoWeek(w)})}
   var r=k.split('-');return M[Number(r[1])-1]+(long?' '+r[0]:'')}
 function aggregate(){var f=new Date($('#dFrom').value+'T00:00:00'),to=new Date($('#dTo').value+'T23:59:59');if(f>to){var x=f;f=new Date(to.getFullYear(),to.getMonth(),to.getDate());to=new Date(x.getTime()+864e5-1)}
-  var map={},order=[];HOURS.forEach(function(r){if(r.t<f.getTime()||r.t>to.getTime())return;var k=bucketKey(new Date(r.t));if(!map[k]){map[k]={k:k,gas:0,burn:0,outSum:0,n:0,nO:0,on:0};order.push(k)}
+  var map={},order=[];(gran==='q'?Q15.rows:HOURS).forEach(function(r){if(r.t<f.getTime()||r.t>to.getTime())return;var k=bucketKey(new Date(r.t));if(!map[k]){map[k]={k:k,gas:0,burn:0,outSum:0,n:0,nO:0,on:0};order.push(k)}
     var b=map[k];b.gas+=r.gas;b.burn+=r.burn;if(r.out!=null){b.outSum+=r.out;b.nO++}b.n++;b.on+=r.on});
   return {rows:order.map(function(k){var b=map[k];b.out=b.nO?b.outSum/b.nO:null;return b}),days:Math.round((to-f)/864e5)}}
+var Q15={rows:[],f:0,t:0,busy:false};
+function needQ15(){if(gran!=='q')return false;
+  var f=new Date($('#dFrom').value+'T00:00:00'),to=new Date($('#dTo').value+'T00:00:00');
+  if(to-f>6*864e5){f=new Date(to.getFullYear(),to.getMonth(),to.getDate()-6);$('#dFrom').value=ymd(f);toast(t('q.max'))}
+  if(Q15.f<=f.getTime()&&Q15.t>=to.getTime()&&Date.now()-Q15.at<900e3)return false;
+  if(!Q15.busy&&TOKEN){Q15.busy=true;api('history',{from:ymd(f),to:ymd(to),step:15}).then(function(j){
+    Q15={rows:j.hours.map(function(a){return {t:a[0],out:a[1],room:a[2],sup:a[3],set:a[4],gas:a[5]||0,burn:a[6]||0,starts:a[7]||0,on:a[8]||0,rh:a[9]==null?null:a[9]}}),f:f.getTime(),t:to.getTime(),at:Date.now(),busy:false};
+    if(cur==='statistiky')drawStats()}).catch(function(){Q15.busy=false})}
+  return true}
 function drawStats(){
+  if(needQ15()){$('#tbl').innerHTML='<caption class="muted small">'+t('q.load')+'</caption>';$('#chartsStats').innerHTML='<p class="note">'+t('q.load')+'</p>';return}
   var A=aggregate(),rows=A.rows;
   var tot=rows.reduce(function(a,r){return a+r.gas},0),burn=rows.reduce(function(a,r){return a+r.burn},0)/60,hrs=rows.reduce(function(a,r){return a+r.n},0);
   renderTiles('stats');renderCharts('stats');
   if(!rows.length){$('#tbl').innerHTML='';drawRun();return}
   // tabulka
   var head='<thead><tr><th>'+t('col.p.'+gran)+'</th><th>'+t('col.gas')+'</th><th>'+t('col.burn')+'</th><th>'+t('col.out')+'</th><th>'+t('col.rate')+'</th></tr></thead>';
-  var body=rows.slice().reverse().map(function(r){return '<tr><td>'+bucketLabel(r.k,true)+'</td><td>'+fmt(r.gas,gran==='h'?2:1)+'</td><td>'+fmt(r.burn/60,1)+'</td><td>'+fmt(r.out)+'</td><td>'+(r.burn>0?fmt(r.gas/(r.burn/60),2):'—')+'</td></tr>'}).join('');
+  var body=rows.slice().reverse().map(function(r){return '<tr><td>'+bucketLabel(r.k,true)+'</td><td>'+fmt(r.gas,gran==='h'||gran==='q'?2:1)+'</td><td>'+fmt(r.burn/60,1)+'</td><td>'+fmt(r.out)+'</td><td>'+(r.burn>0?fmt(r.gas/(r.burn/60),2):'—')+'</td></tr>'}).join('');
   var outAvg=(function(){var a=0,n=0;rows.forEach(function(r){if(r.out!=null){a+=r.out*r.nO;n+=r.nO}});return n?a/n:null})();
   var foot='<tfoot><tr><td>'+t('total')+'</td><td>'+fmt(tot,1)+'</td><td>'+fmt(burn,1)+'</td><td>'+fmt(outAvg)+'</td><td>'+(burn?fmt(tot/burn,2):'—')+'</td></tr></tfoot>';
   $('#tbl').innerHTML=head+'<tbody>'+body+'</tbody>'+foot;
@@ -691,11 +705,11 @@ var SER={out:{l:'out',u:'°C',c:'--cold',k:'t'},room:{l:'room',u:'°C',c:'--room
 var SER_ORDER=['out','room','hum','sup','set','gas','burn','starts','dd','gpdd','rate'];
 function sv(b,k){switch(k){case 'out':return b.out;case 'room':return b.room;case 'hum':return b.hum;case 'sup':return b.sup;case 'set':return b.set;case 'gas':return b.gas;case 'burn':return b.burn/60;
   case 'starts':return b.starts;case 'dd':return b.dd;case 'gpdd':return b.dd>.05?b.gas/b.dd:null;case 'rate':return b.burn>0?b.gas/(b.burn/60):null}return null}
-function gKey(d,g){if(g==='h')return ymd(d)+' '+pad(d.getHours());if(g==='d')return ymd(d);if(g==='w'){var m=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7));return ymd(m)}return d.getFullYear()+'-'+pad(d.getMonth()+1)}
+function gKey(d,g){if(g==='q')return qKey(d);if(g==='h')return ymd(d)+' '+pad(d.getHours());if(g==='d')return ymd(d);if(g==='w'){var m=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7));return ymd(m)}return d.getFullYear()+'-'+pad(d.getMonth()+1)}
 function gLabel(k,g,long){var keep=gran;gran=g;var r=bucketLabel(k,long);gran=keep;return r}
-function bucketize(r,g){var map={},order=[];HOURS.forEach(function(h){if(h.t<r[0].getTime()||h.t>r[1].getTime())return;var k=gKey(new Date(h.t),g),b=map[k];
+function bucketize(r,g){var map={},order=[],ddw=g==='q'?96:24;(g==='q'?Q15.rows:HOURS).forEach(function(h){if(h.t<r[0].getTime()||h.t>r[1].getTime())return;var k=gKey(new Date(h.t),g),b=map[k];
     if(!b){b=map[k]={k:k,gas:0,burn:0,starts:0,dd:0,outS:0,roomS:0,supS:0,setS:0,setN:0,n:0,nR:0,nS:0,hS:0,hN:0};order.push(k)}
-    b.gas+=h.gas;b.burn+=h.burn;b.starts+=h.starts;if(h.out!=null){b.dd+=Math.max(0,20-h.out)/24;b.outS+=h.out;b.n++}if(h.room!=null){b.roomS+=h.room;b.nR++}if(h.sup!=null){b.supS+=h.sup;b.nS++}if(h.set!=null){b.setS+=h.set;b.setN++}if(h.rh!=null){b.hS+=h.rh;b.hN++}});
+    b.gas+=h.gas;b.burn+=h.burn;b.starts+=h.starts;if(h.out!=null){b.dd+=Math.max(0,20-h.out)/ddw;b.outS+=h.out;b.n++}if(h.room!=null){b.roomS+=h.room;b.nR++}if(h.sup!=null){b.supS+=h.sup;b.nS++}if(h.set!=null){b.setS+=h.set;b.setN++}if(h.rh!=null){b.hS+=h.rh;b.hN++}});
   return order.map(function(k){var b=map[k];b.out=b.n?b.outS/b.n:null;b.room=b.nR?b.roomS/b.nR:null;b.sup=b.nS?b.supS/b.nS:null;b.set=b.setN?b.setS/b.setN:null;b.hum=b.hN?b.hS/b.hN:null;return b})}
 function autoGran(r){var days=(r[1]-r[0])/864e5;return days<=2.1?'h':days<=62?'d':'w'}
 function multiChart(svg,tip,rows,keys,g){
@@ -1036,7 +1050,7 @@ function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return
 function loadHistory(){return api('history',{from:ymd(SEASON0),to:ymd(new Date())}).then(function(j){
   HOURS=j.hours.map(function(a){return {t:a[0],out:a[1],room:a[2],sup:a[3],set:a[4],gas:a[5]||0,burn:a[6]||0,starts:a[7]||0,on:a[8]||0,rh:a[9]==null?null:a[9]}});
   var from=Date.now()-864e5;S24=HOURS.filter(function(h){return h.t>=from&&h.room!=null}).map(function(h){return {t:h.t+1800e3,room:h.room}});
-  renderTiles('home');renderCharts('home');if(cur==='statistiky')drawStats();if(cur==='programy')renderProg()})}
+  Q15.at=0;renderTiles('home');renderCharts('home');if(cur==='statistiky')drawStats();if(cur==='programy')renderProg()})}
 function refresh(){if(!TOKEN||BUSY||document.hidden)return;api('state').then(function(j){j.state._user=j.user;applyState(j.state)}).catch(function(){})}
 function boot(){$('#loginErr').textContent=t('login.loading');
   api('state').then(function(j){j.state._user=j.user;applyState(j.state);$('#login').style.display='none';return loadHistory()})
