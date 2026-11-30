@@ -254,7 +254,6 @@ nav.tabs svg{width:24px;height:24px}
 
 <!-- ============ PŘEHLED ============ -->
 <section class="view" id="v-prehled">
-  <h2 id="hello">Dobrý den</h2>
   <div class="card" id="vcWarn" style="display:none;margin-bottom:12px;border:2px solid var(--cold)"><b style="color:var(--cold)" data-t="vc.warn">ViCare má teď útlum – kotel netopí.</b><div class="small muted" data-t="vc.warn2">Aby aplikace mohla topit, nastavte ve ViCare časový program na celý den „normální“.</div></div>
   <button class="card go" data-go="system" id="offBanner" style="display:none;margin-bottom:12px;border:2px solid var(--bad)"><b style="color:var(--bad)" data-t="app.off.banner">Řízení z aplikace je vypnuté – topení řídíte ručně ve ViCare</b></button>
   <div class="hero">
@@ -600,7 +599,7 @@ function applyLang(){
   document.documentElement.lang=lang;document.title=t('title');
   $$('[data-t]').forEach(function(e){var s=t(e.dataset.t);if(typeof s==='string')e.textContent=s});
   $$('.lang button').forEach(function(b){b.classList.toggle('on',b.dataset.lang===lang)});
-  var h=new Date().getHours();$('#hello').textContent=t(h<10?'hello.m':h<18?'hello.d':'hello.e');
+  
   renderLists();renderProg();if(cur==='statistiky')drawStats();if(cur==='ekviterm')drawCurve();if(cur==='prehled')draw24();
 }
 $$('.lang button').forEach(function(b){b.addEventListener('click',function(){
