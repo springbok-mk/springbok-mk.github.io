@@ -197,6 +197,17 @@ nav.tabs svg{width:24px;height:24px}
 }
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:var(--bg);
   padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;transition:.2s;z-index:9;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.modal .box{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);width:100%;max-width:420px;padding:20px 18px 16px;margin-bottom:max(8px,env(safe-area-inset-bottom))}
+.modal h3{margin:0 0 6px;font-size:19px;text-transform:none;letter-spacing:0;color:var(--ink)}
+.modal .acts{display:flex;gap:10px;margin-top:16px}
+.modal .acts .btn{flex:1;flex-direction:row;font-size:15px;padding:12px 8px}
+@media(min-width:600px){.modal{align-items:center}}
+.savebar{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;margin-top:12px;border:2px solid var(--heat);display:none}
+.savebar.on{display:block}
+.savebar .acts{display:flex;gap:10px;margin-top:10px}
+.savebar .acts .btn{flex:1;flex-direction:row;font-size:14px;padding:10px 8px}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .note{font-size:12.5px;color:var(--muted);margin:8px 4px 0}
 .lock{white-space:nowrap;display:inline-flex;align-items:center;gap:4px;color:var(--bad);font-weight:650;font-size:12px}
@@ -247,7 +258,7 @@ nav.tabs svg{width:24px;height:24px}
   <div class="card" id="vcWarn" style="display:none;margin-bottom:12px;border:2px solid var(--cold)"><b style="color:var(--cold)" data-t="vc.warn">ViCare má teď útlum – kotel netopí.</b><div class="small muted" data-t="vc.warn2">Aby aplikace mohla topit, nastavte ve ViCare časový program na celý den „normální“.</div></div>
   <button class="card go" data-go="system" id="offBanner" style="display:none;margin-bottom:12px;border:2px solid var(--bad)"><b style="color:var(--bad)" data-t="app.off.banner">Řízení z aplikace je vypnuté – topení řídíte ručně ve ViCare</b></button>
   <div class="hero">
-    <button class="card main go" data-go="programy">
+    <button class="card main go" data-go="statistiky" data-view="room">
       <div class="row between" style="padding-right:16px">
         <div class="muted small row"><span class="dot" style="background:var(--room)"></span><span data-t="room.where">Obývák · Shelly H&amp;T</span></div>
         <div class="muted small num" id="heroAgo"></div>
@@ -255,8 +266,8 @@ nav.tabs svg{width:24px;height:24px}
       <div class="big num" style="margin-top:10px" id="heroT">—<span>°C</span></div>
       <div class="muted num" style="margin-top:6px" id="heroSub"></div>
       <div class="chips">
-        <span class="chip heat" data-go="statistiky" id="chipB"><svg class="flame" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1.2 3.6 5 5.3 5 10a5 5 0 0 1-10 0c0-2 .9-3.4 1.9-4.4.2 1.9 1.2 2.9 2.4 3.2C10.8 7.6 10.8 4.6 12 2z"/></svg><span id="chipBurner">—</span></span>
-        <span class="chip ok" data-go="ekviterm" data-t="chip.ekv">Ekviterm ZAP</span>
+        <span class="chip heat" data-go="statistiky" data-view="room" id="chipB"><svg class="flame" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1.2 3.6 5 5.3 5 10a5 5 0 0 1-10 0c0-2 .9-3.4 1.9-4.4.2 1.9 1.2 2.9 2.4 3.2C10.8 7.6 10.8 4.6 12 2z"/></svg><span id="chipBurner">—</span></span>
+        <span class="chip ok" data-t="chip.ekv">Ekviterm ZAP</span>
         <span class="chip eco" data-go="programy" id="nowBlock">Komfort</span>
       </div>
     </button>
@@ -268,7 +279,7 @@ nav.tabs svg{width:24px;height:24px}
     <button class="btn" id="actOn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v10M6.3 6.3a8 8 0 1 0 11.4 0"/></svg><span data-t="act.on">Zapni</span></button>
     <button class="btn" id="actEco"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg><span data-t="act.eco">Útlum</span></button>
     <button class="btn" data-go="programy"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><span data-t="act.tune">Laď program</span></button>
-    <button class="btn" data-go="ekviterm" data-man="1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7.2 6 10.5a6 6 0 0 1-12 0C6 10.2 9 7 12 3z"/><path d="M12 17v-5M10 14l2 2 2-2"/></svg><span data-t="act.man">Voda ručně</span></button>
+    <button class="btn" id="actMan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7.2 6 10.5a6 6 0 0 1-12 0C6 10.2 9 7 12 3z"/><path d="M12 17v-5M10 14l2 2 2-2"/></svg><span data-t="act.man">Voda ručně</span></button>
   </div>
 
   <h3 data-t="charts">Grafy</h3>
@@ -337,6 +348,8 @@ nav.tabs svg{width:24px;height:24px}
     </div>
     <div class="chartbox" style="margin-top:6px"><svg class="chart" id="chProg" viewBox="0 0 640 300" role="img" style="touch-action:none"></svg><div class="tip" id="tipProg"></div></div>
     <label class="switch" style="margin-top:8px"><span><span data-t="prog.room">Zobrazit naměřenou teplotu doma</span><br><small class="muted" data-t="prog.room.sub">aktuálně a zpětně posledních 24 hodin (Shelly)</small></span><input type="checkbox" id="progRoom"></label>
+    <div class="card savebar" id="progBar"><b data-t="prog.dirty">Program je změněný, ale zatím neuložený.</b>
+      <div class="acts"><button class="btn" id="progDiscard" data-t="prog.discard">Zahodit</button><button class="btn primary" id="progSave" data-t="prog.save">Uložit program…</button></div></div>
     <p class="note" style="margin:6px 0 0" data-t="prog.help">Čáru mezi úseky táhněte do stran pro změnu času, úsek táhněte nahoru a dolů pro změnu teploty. Klepnutím úsek vyberete, + ho rozdělí, − smaže.</p>
     <div class="selinfo">
       <div><div class="muted small" data-t="prog.sel">Vybraný úsek</div><div class="num" style="font-size:18px;font-weight:700" id="selTime">—</div></div>
@@ -386,7 +399,7 @@ nav.tabs svg{width:24px;height:24px}
       <input type="range" id="manR" min="25" max="55" step="1" value="45" aria-label="°C">
       <div class="row between small muted"><span>25 °C</span><span class="lock"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>max 55 °C</span></div>
       <div class="muted small" style="margin:14px 2px 6px" data-t="man.for">Na jak dlouho</div>
-      <div class="seg dur" id="manDur"><button data-v="1" data-t="dur.1">1 h</button><button data-v="2" data-t="dur.2">2 h</button><button data-v="4" data-t="dur.4">4 h</button><button data-v="next" data-t="dur.next">Do dalšího úseku</button><button data-v="perm" data-t="dur.perm">Trvale</button></div>
+      <div class="small" id="manDur" style="font-weight:600"></div>
       <button class="btn primary" id="manSet" style="width:100%;margin-top:14px" data-t="man.set">Nastavit</button>
       <p class="note" style="margin:8px 0 0" data-t="man.sub">Ekviterm i program se po tuto dobu pozastaví, pak se regulace vrátí sama. Ruční změna ve ViCare funguje dál.</p>
     </div>
@@ -454,13 +467,18 @@ nav.tabs svg{width:24px;height:24px}
 
 </main>
 <div class="toast" id="toast"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box"><h3 id="mTitle"></h3><div id="mBody" class="muted"></div>
+  <div class="acts"><button class="btn" id="mNo"></button><button class="btn primary" id="mYes"></button></div></div></div>
 
 <script>
 (function(){
 'use strict';
 /* ================= překlady ================= */
 var I18N={
-cs:{app:'Topení',title:'Topení · Zlín',demo:'Ukázka · bez dat','tab.prehled':'Přehled','tab.statistiky':'Statistiky','tab.programy':'Programy','tab.ekviterm':'Ekviterm','tab.system':'Systém',
+cs:{'man.q':'Zapnout vodu ručně?','man.q.sub':'Ekviterm i program se pozastaví do konce úseku ({u}), pak se regulace vrátí sama.','man.on':'Zapnout ručně','man.off.q':'Vypnout ruční vodu?','man.off.sub':'Regulace se hned vrátí k ekvitermu a programu.','man.off':'Vypnout ruční','man.off.done':'Ruční voda vypnuta – zpět ekviterm',cancel:'Zrušit','act.man.active':'do {u} · {v} °C','man.until':'Platí do konce úseku ({u})',
+ 'prog.dirty':'Program je změněný, ale zatím neuložený.','prog.discard':'Zahodit','prog.save':'Uložit program…','prog.q':'Opravdu změnit program?','prog.q.sub':'Kotel se podle nového programu začne řídit do pár minut.','prog.yes':'Změnit program','prog.saved':'Program uložen','prog.discarded':'Změny programu zahozeny','prog.leave':'Program zůstal neuložený – uložte ho v Programech',
+ 'vyp.q':'Vypnout ekviterm?','vyp.sub':'Regulace přestane kotel řídit a ten si nechá poslední teplotu vody.','vyp.yes':'Vypnout','err.vi':'Výpadek serveru Viessmann (HTTP {c})','err.n':'{n}× za sebou','err.solved':'vyřešeno – další krok v {t} proběhl','err.open':'zatím nevyřešeno','k.min':'min',
+app:'Topení',title:'Topení · Zlín',demo:'Ukázka · bez dat','tab.prehled':'Přehled','tab.statistiky':'Statistiky','tab.programy':'Programy','tab.ekviterm':'Ekviterm','tab.system':'Systém',
  'hello.m':'Dobré ráno','hello.d':'Dobrý den','hello.e':'Dobrý večer','room.where':'Doma · tablet klimatizace',ago4:'před 4 min','room.sub':'Vlhkost 47 % · cíl 21,0 °C',
  'chip.burner':'Hořák hoří · 34 %','chip.ekv':'Ekviterm ZAP',out:'Venku','out.sub':'MET Norway · záloha',supply:'Voda – skutečnost','supply.sub':'nastavení 42 °C',gasToday:'Plyn dnes','gasToday.sub':'včera 2,6 m³',
  burnToday:'Hořák dnes','burnToday.sub':'14 startů',quick:'Rychlé akce','act.on':'Zapni','act.eco':'Útlum','act.tune':'Laď program','act.man':'Voda ručně','act.on.toast':'Komfort až do dalšího úseku programu','act.eco.toast':'Útlum až do dalšího úseku programu',
@@ -494,10 +512,10 @@ cs:{app:'Topení',title:'Topení · Zlín',demo:'Ukázka · bez dat','tab.prehle
  'man.sub':'Ekviterm i program se po tuto dobu pozastaví, pak se regulace vrátí sama. Ruční změna ve ViCare funguje dál.','man.done':'Voda {v} °C na {d} – jen ukázka',
  'chip.ekv.ZAP':'Ekviterm ZAP','chip.ekv.VYP':'Ekviterm VYP','chip.ekv.MAN':'Voda ručně {v} °C',
  'login.text':'Přihlaste se Google účtem s přístupem k topení.','login.notready':'Přihlášení se ještě nastavuje.','login.denied':'Tento účet nemá k topení přístup.','login.again':'Přihlaste se prosím znovu.','login.loading':'Načítám…','login.err':'Nepodařilo se načíst data:',
- saved:'Uloženo – kotel se upraví do 5 minut',saveErr:'Neuloženo:','supply.sub2':'nastavení {v} °C',ago:'před {m} min',agoH:'před {h} h',burnOn:'Hořák hoří · {m} %',burnOn0:'hořák hoří',burnOff:'Hořák nehoří',target:'cíl {v} °C','prog.off':'program vypnutý',
+ saved:'Uloženo – kotel se upraví do 2–3 minut',saveErr:'Neuloženo:','supply.sub2':'nastavení {v} °C',ago:'před {m} min',agoH:'před {h} h',burnOn:'Hořák hoří · {m} %',burnOn0:'hořák hoří',burnOff:'Hořák nehoří',target:'cíl {v} °C','prog.off':'program vypnutý',
  'prog.on':'Řídit topení podle programu','prog.on.sub':'Nejdřív nastavte ve ViCare časový program na celý den „normální“.',sysOk:'Vše v pořádku',sysWarn:'{n} upozornění za 24 h',clog:'Poslední změny z aplikace',logout:'Odhlásit',me:'Přihlášen: {e}',
  'src.boiler':'Kotel · Viessmann API','src.out':'Venku · ','src.room':'Doma · tablet klimatizace','src.data':'Data · Google tabulka','src.ok':'v pořádku','src.old':'stará data','none':'nic',
- 'act.on.done':'Komfort {v} °C do {u}','act.eco.done':'Útlum {v} °C do {u}','man.saved':'Ruční voda {v} °C nastavena – kotel ji dostane do 5 minut',unchanged:'beze změny',
+ 'act.on.done':'Komfort {v} °C do {u}','act.eco.done':'Útlum {v} °C do {u}','man.saved':'Ruční voda {v} °C do {u} – kotel ji dostane do 2–3 minut',unchanged:'beze změny',
  'app.offShort':'Aplikace neřídí kotel','app.on':'Řízení kotle aplikací','app.on.sub':'Vypnuto = aplikace do kotle nic neposílá a topení řídíte ručně ve ViCare. Data se dál zobrazují.','app.off.banner':'Řízení z aplikace je vypnuté – topení řídíte ručně ve ViCare',
  'app.offDone':'Řízení z aplikace vypnuto – kotel řídíte ručně','app.onDone':'Řízení z aplikace zapnuto','room.shelly':'Doma · Shelly H&T',hum:'vlhkost {v} %',bat:'baterie {v} %','src.shelly':'Doma · Shelly H&T','src.tablet':'Doma · tablet klimatizace','hum.l':'Vlhkost doma',
  'dl.title':'Stáhnout data','dl.set':'Data','dl.month':'Měsíc','dl.btn':'Stáhnout CSV','dl.note':'Ze soukromého repozitáře na GitHubu (záloha každých 15 minut). CSV otevře Excel i Numbers.','dl.err':'Stažení se nepovedlo:','dl.all':'celé',
@@ -506,7 +524,10 @@ cs:{app:'Topení',title:'Topení · Zlín',demo:'Ukázka · bez dat','tab.prehle
  'kind.m':'Ručně','act.on.active':'Zapnuto ručně do {u} · {v} °C','act.eco.active':'Útlum ručně do {u} · {v} °C','act.cancel':'Zrušeno – zpět podle programu',
  'vc.warn':'ViCare má teď útlum – kotel netopí.','vc.warn2':'Aby aplikace mohla topit, nastavte ve ViCare časový program na celý den „normální“.',
  dayShort:['Po','Út','St','Čt','Pá','So','Ne'],dayLong:['Pondělí','Úterý','Středa','Čtvrtek','Pátek','Sobota','Neděle'],months:['led','úno','bře','dub','kvě','čvn','čvc','srp','zář','říj','lis','pro'],wk:'t. {n}'},
-es:{app:'Calefacción',title:'Calefacción · Zlín',demo:'Demo · sin datos','tab.prehled':'Inicio','tab.statistiky':'Estadísticas','tab.programy':'Horarios','tab.ekviterm':'Curva','tab.system':'Sistema',
+es:{'man.q':'¿Encender agua manual?','man.q.sub':'La curva y el horario se pausan hasta el final del tramo ({u}); después la regulación vuelve sola.','man.on':'Encender manual','man.off.q':'¿Apagar agua manual?','man.off.sub':'La regulación vuelve enseguida a la curva y al horario.','man.off':'Apagar manual','man.off.done':'Agua manual apagada – vuelve la curva',cancel:'Cancelar','act.man.active':'hasta {u} · {v} °C','man.until':'Vale hasta el final del tramo ({u})',
+ 'prog.dirty':'El horario ha cambiado pero aún no está guardado.','prog.discard':'Descartar','prog.save':'Guardar horario…','prog.q':'¿Seguro que quieres cambiar el horario?','prog.q.sub':'La caldera seguirá el nuevo horario en unos minutos.','prog.yes':'Cambiar horario','prog.saved':'Horario guardado','prog.discarded':'Cambios del horario descartados','prog.leave':'El horario sigue sin guardar – guárdalo en Horarios',
+ 'vyp.q':'¿Apagar la curva?','vyp.sub':'La regulación deja de controlar la caldera, que mantiene la última temperatura del agua.','vyp.yes':'Apagar','err.vi':'Caída del servidor de Viessmann (HTTP {c})','err.n':'{n} veces seguidas','err.solved':'resuelto – el paso de las {t} fue bien','err.open':'aún sin resolver','k.min':'min',
+app:'Calefacción',title:'Calefacción · Zlín',demo:'Demo · sin datos','tab.prehled':'Inicio','tab.statistiky':'Estadísticas','tab.programy':'Horarios','tab.ekviterm':'Curva','tab.system':'Sistema',
  'hello.m':'Buenos días','hello.d':'Buenas tardes','hello.e':'Buenas noches','room.where':'Casa · tablet del aire',ago4:'hace 4 min','room.sub':'Humedad 47 % · objetivo 21,0 °C',
  'chip.burner':'Quemador encendido · 34 %','chip.ekv':'Curva ACTIVA',out:'Exterior','out.sub':'MET Norway · respaldo',supply:'Agua – real','supply.sub':'consigna 42 °C',gasToday:'Gas hoy','gasToday.sub':'ayer 2,6 m³',
  burnToday:'Quemador hoy','burnToday.sub':'14 arranques',quick:'Acciones rápidas','act.on':'Encender','act.eco':'Reducido','act.tune':'Ajustar horario','act.man':'Agua manual','act.on.toast':'Confort hasta el siguiente tramo','act.eco.toast':'Reducido hasta el siguiente tramo',
@@ -540,10 +561,10 @@ es:{app:'Calefacción',title:'Calefacción · Zlín',demo:'Demo · sin datos','t
  'man.sub':'La curva y el horario se pausan durante ese tiempo; después la regulación vuelve sola. Un cambio manual en ViCare sigue funcionando.','man.done':'Agua a {v} °C durante {d} – solo demo',
  'chip.ekv.ZAP':'Curva ACTIVA','chip.ekv.VYP':'Curva APAGADA','chip.ekv.MAN':'Agua manual {v} °C',
  'login.text':'Inicia sesión con tu cuenta de Google con acceso a la calefacción.','login.notready':'El acceso aún se está configurando.','login.denied':'Esta cuenta no tiene acceso a la calefacción.','login.again':'Vuelve a iniciar sesión, por favor.','login.loading':'Cargando…','login.err':'No se pudieron cargar los datos:',
- saved:'Guardado – la caldera se ajusta en 5 minutos',saveErr:'No guardado:','supply.sub2':'consigna {v} °C',ago:'hace {m} min',agoH:'hace {h} h',burnOn:'Quemador encendido · {m} %',burnOn0:'quemador encendido',burnOff:'Quemador apagado',target:'objetivo {v} °C','prog.off':'horario desactivado',
+ saved:'Guardado – la caldera se ajusta en 2–3 minutos',saveErr:'No guardado:','supply.sub2':'consigna {v} °C',ago:'hace {m} min',agoH:'hace {h} h',burnOn:'Quemador encendido · {m} %',burnOn0:'quemador encendido',burnOff:'Quemador apagado',target:'objetivo {v} °C','prog.off':'horario desactivado',
  'prog.on':'Controlar la calefacción con el horario','prog.on.sub':'Primero pon en ViCare el horario en «normal» todo el día.',sysOk:'Todo en orden',sysWarn:'{n} avisos en 24 h',clog:'Últimos cambios desde la app',logout:'Cerrar sesión',me:'Sesión: {e}',
  'src.boiler':'Caldera · Viessmann API','src.out':'Exterior · ','src.room':'Casa · tablet del aire','src.data':'Datos · hoja de Google','src.ok':'correcto','src.old':'datos antiguos','none':'nada',
- 'act.on.done':'Confort {v} °C hasta {u}','act.eco.done':'Reducido {v} °C hasta {u}','man.saved':'Agua manual {v} °C – la caldera la recibe en 5 minutos',unchanged:'sin cambios',
+ 'act.on.done':'Confort {v} °C hasta {u}','act.eco.done':'Reducido {v} °C hasta {u}','man.saved':'Agua manual {v} °C hasta {u} – la caldera la recibe en 2–3 minutos',unchanged:'sin cambios',
  'app.offShort':'La app no controla','app.on':'Control de la caldera desde la app','app.on.sub':'Apagado = la app no envía nada a la caldera y la controlas a mano en ViCare. Los datos se siguen mostrando.','app.off.banner':'El control desde la app está apagado – la calefacción se controla a mano en ViCare',
  'app.offDone':'Control desde la app apagado – controlas la caldera a mano','app.onDone':'Control desde la app encendido','room.shelly':'Casa · Shelly H&T',hum:'humedad {v} %',bat:'batería {v} %','src.shelly':'Casa · Shelly H&T','src.tablet':'Casa · tablet del aire','hum.l':'Humedad en casa',
  'dl.title':'Descargar datos','dl.set':'Datos','dl.month':'Mes','dl.btn':'Descargar CSV','dl.note':'Del repositorio privado en GitHub (copia cada 15 minutos). El CSV se abre en Excel o Numbers.','dl.err':'No se pudo descargar:','dl.all':'todo',
@@ -593,13 +614,14 @@ function go(tab,opts){
   $$('nav.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===tab)});
   $$('section.view').forEach(function(s){s.classList.toggle('on',s.id==='v-'+tab)});
   if(location.hash!=='#'+tab)history.replaceState(null,'','#'+tab);
+  if(tab!=='programy'&&PDIRTY&&go.last==='programy')toast(t('prog.leave'));go.last=tab;store.set('tab',tab);
   window.scrollTo(0,0);
   if(tab==='ekviterm')drawCurve();if(tab==='statistiky')drawStats();if(tab==='prehled')draw24();if(tab==='programy')renderProg();
 }
 $$('nav.tabs button').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.tab)})});
 document.addEventListener('click',function(ev){
   var g=ev.target.closest('[data-go]');
-  if(g){ev.stopPropagation();if(g.dataset.range==='today'){setRange(0);gran='h';syncGran()}if(g.dataset.man){setMode('MAN')}go(g.dataset.go);if(g.dataset.man){var mb=$('#manualBox');setTimeout(function(){window.scrollTo({top:mb.getBoundingClientRect().top+scrollY-80,behavior:'smooth'})},60)}return}
+  if(g){ev.stopPropagation();if(g.dataset.view){statsView(VIEWS[g.dataset.view]);return}go(g.dataset.go);return}
   var d=ev.target.closest('[data-demo]');if(d)toast(t(d.dataset.demo)+' – '+t('onlyDemo'));
 });
 window.addEventListener('scroll',function(){$('#top').classList.toggle('scrolled',scrollY>4)},{passive:true});
@@ -638,16 +660,24 @@ function draw24old(){lineChart($('#ch24'),$('#tip24'),{data:S24,series:[{k:'out'
 var gran=store.get('gran','d');
 function setRange(daysBack,from){var to=new Date();var f=from||new Date(to.getFullYear(),to.getMonth(),to.getDate()-daysBack);$('#dFrom').value=ymd(f);$('#dTo').value=ymd(to)}
 $('#dFrom').min=ymd(SEASON0);$('#dTo').min=ymd(SEASON0);$('#dFrom').max=ymd(now);$('#dTo').max=ymd(now);
-setRange(14);
-$$('#presets [data-p]').forEach(function(b){b.addEventListener('click',function(){var p=b.dataset.p,n=new Date();
-  if(p==='14')setRange(14);else if(p==='month')setRange(0,new Date(n.getFullYear(),n.getMonth(),1));else setRange(0,SEASON0);
+// rozsah se pamatuje: předvolba (vždy vůči dnešku) nebo pevná data
+var RANGE=store.get('range',{p:'14'});
+function applyRange(){var r=RANGE||{p:'14'},n=new Date();
+  if(r.p==='14')setRange(14);else if(r.p==='month')setRange(0,new Date(n.getFullYear(),n.getMonth(),1));else if(r.p==='season')setRange(0,SEASON0);else if(r.p==='2d')setRange(1);
+  else if(r.from&&r.to){$('#dFrom').value=r.from;$('#dTo').value=r.to}else setRange(14)}
+applyRange();
+var VIEWS={room:['room','burn','sup','set'],out:['out','sup','set'],sup:['sup','set','burn'],burn:['burn','sup','set']};
+function statsView(sers){gran='q';syncGran();RANGE={p:'2d'};store.set('range',RANGE);applyRange();
+  var cf=chGet('stats');cf[0]={p:'sel',s:sers.slice()};store.set('charts-stats',cf);go('statistiky')}
+$$('#presets [data-p]').forEach(function(b){b.addEventListener('click',function(){var p=b.dataset.p;
+  RANGE={p:p};store.set('range',RANGE);applyRange();
   if(gran==='q')gran=p==='14'?'h':'d';if(p==='season'&&gran==='h')gran='d';if(p!=='14'&&gran==='h'&&p==='month')gran='d';syncGran();drawStats()})});
-['#dFrom','#dTo'].forEach(function(s){$(s).addEventListener('change',drawStats)});
+['#dFrom','#dTo'].forEach(function(s){$(s).addEventListener('change',function(){RANGE={from:$('#dFrom').value,to:$('#dTo').value};store.set('range',RANGE);drawStats()})});
 function syncGran(){$$('#gran button').forEach(function(b){b.classList.toggle('on',b.dataset.v===gran)});store.set('gran',gran)}
 $$('#gran button').forEach(function(b){b.addEventListener('click',function(){var was=gran;gran=b.dataset.v;
-  if(gran==='q'&&was!=='q'){var d2=new Date($('#dTo').value+'T00:00:00');if(d2-new Date($('#dFrom').value+'T00:00:00')>864e5)$('#dFrom').value=ymd(new Date(d2.getFullYear(),d2.getMonth(),d2.getDate()-1))}
+  if(gran==='q'&&was!=='q'){var d2=new Date($('#dTo').value+'T00:00:00');if(d2-new Date($('#dFrom').value+'T00:00:00')>864e5){$('#dFrom').value=ymd(new Date(d2.getFullYear(),d2.getMonth(),d2.getDate()-1));RANGE=ymd(d2)===ymd(new Date())?{p:'2d'}:{from:$('#dFrom').value,to:$('#dTo').value};store.set('range',RANGE)}}
   syncGran();drawStats()})});syncGran();
-$('#price').value=store.get('price',28);$('#price').addEventListener('input',function(){store.set('price',Number(this.value)||0);drawStats();renderTiles('home')});$('#showOn').addEventListener('change',drawStats);
+$('#price').value=store.get('price',28);$('#price').addEventListener('input',function(){store.set('price',Number(this.value)||0);drawStats();renderTiles('home')});$('#showOn').checked=store.get('showOn',false);$('#showOn').addEventListener('change',function(){store.set('showOn',this.checked);drawStats()});
 function isoWeek(d){var x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));var dn=(x.getUTCDay()+6)%7;x.setUTCDate(x.getUTCDate()-dn+3);var fy=new Date(Date.UTC(x.getUTCFullYear(),0,4));return 1+Math.round(((x-fy)/864e5-3+((fy.getUTCDay()+6)%7))/7)}
 function qKey(d){return ymd(d)+' '+pad(d.getHours())+':'+pad(Math.floor(d.getMinutes()/15)*15)}
 function bucketKey(d){if(gran==='q')return qKey(d);if(gran==='h')return ymd(d)+' '+pad(d.getHours());if(gran==='d')return ymd(d);if(gran==='w'){var m=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7));return ymd(m)}return d.getFullYear()+'-'+pad(d.getMonth()+1)}
@@ -664,7 +694,7 @@ function aggregate(){var f=new Date($('#dFrom').value+'T00:00:00'),to=new Date($
 var Q15={rows:[],f:0,t:0,busy:false};
 function needQ15(){if(gran!=='q')return false;
   var f=new Date($('#dFrom').value+'T00:00:00'),to=new Date($('#dTo').value+'T00:00:00');
-  if(to-f>6*864e5){f=new Date(to.getFullYear(),to.getMonth(),to.getDate()-6);$('#dFrom').value=ymd(f);toast(t('q.max'))}
+  if(to-f>6*864e5){f=new Date(to.getFullYear(),to.getMonth(),to.getDate()-6);$('#dFrom').value=ymd(f);RANGE={from:ymd(f),to:ymd(to)};store.set('range',RANGE);toast(t('q.max'))}
   if(Q15.f<=f.getTime()&&Q15.t>=to.getTime()&&Date.now()-Q15.at<900e3)return false;
   if(!Q15.busy&&TOKEN){Q15.busy=true;api('history',{from:ymd(f),to:ymd(to),step:15}).then(function(j){
     Q15={rows:j.hours.map(function(a){return {t:a[0],out:a[1],room:a[2],sup:a[3],set:a[4],gas:a[5]||0,burn:a[6]||0,starts:a[7]||0,on:a[8]||0,rh:a[9]==null?null:a[9]}}),f:f.getTime(),t:to.getTime(),at:Date.now(),busy:false};
@@ -703,7 +733,10 @@ var SER={out:{l:'out',u:'°C',c:'--cold',k:'t'},room:{l:'room',u:'°C',c:'--room
   gas:{l:'c.gas',u:'m³',c:'--c-gas',k:'b',d:2},burn:{l:'c.burn',u:'h',c:'--eco',k:'b',d:1},starts:{l:'c.starts',u:'×',c:'--off',k:'b',d:0},dd:{l:'s.dd',u:'°D',c:'--c-dd',k:'b',d:1},
   gpdd:{l:'s.gpdd',u:'m³/°D',c:'--c-gpdd',k:'r',d:3},rate:{l:'c.rate',u:'m³/h',c:'--c-rate',k:'r',d:2}};
 var SER_ORDER=['out','room','hum','sup','set','gas','burn','starts','dd','gpdd','rate'];
-function sv(b,k){switch(k){case 'out':return b.out;case 'room':return b.room;case 'hum':return b.hum;case 'sup':return b.sup;case 'set':return b.set;case 'gas':return b.gas;case 'burn':return b.burn/60;
+var CG='d';function burnMin(){return CG==='q'||CG==='h'}
+function unitOf(k){return k==='burn'&&burnMin()?t('k.min'):SER[k].u}
+function decOf(k){return k==='burn'&&burnMin()?0:(SER[k].d!=null?SER[k].d:1)}
+function sv(b,k){switch(k){case 'out':return b.out;case 'room':return b.room;case 'hum':return b.hum;case 'sup':return b.sup;case 'set':return b.set;case 'gas':return b.gas;case 'burn':return burnMin()?b.burn:b.burn/60;
   case 'starts':return b.starts;case 'dd':return b.dd;case 'gpdd':return b.dd>.05?b.gas/b.dd:null;case 'rate':return b.burn>0?b.gas/(b.burn/60):null}return null}
 function gKey(d,g){if(g==='q')return qKey(d);if(g==='h')return ymd(d)+' '+pad(d.getHours());if(g==='d')return ymd(d);if(g==='w'){var m=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7));return ymd(m)}return d.getFullYear()+'-'+pad(d.getMonth()+1)}
 function gLabel(k,g,long){var keep=gran;gran=g;var r=bucketLabel(k,long);gran=keep;return r}
@@ -713,7 +746,7 @@ function bucketize(r,g){var map={},order=[],ddw=g==='q'?96:24;(g==='q'?Q15.rows:
   return order.map(function(k){var b=map[k];b.out=b.n?b.outS/b.n:null;b.room=b.nR?b.roomS/b.nR:null;b.sup=b.nS?b.supS/b.nS:null;b.set=b.setN?b.setS/b.setN:null;b.hum=b.hN?b.hS/b.hN:null;return b})}
 function autoGran(r){var days=(r[1]-r[0])/864e5;return days<=2.1?'h':days<=62?'d':'w'}
 function multiChart(svg,tip,rows,keys,g){
-  clear(svg);var cp=compact(),W=640,H=cp?380:250,T=14,B=cp?40:28,n=rows.length;svg.setAttribute('viewBox','0 0 640 '+H);
+  CG=g;clear(svg);var cp=compact(),W=640,H=cp?380:250,T=14,B=cp?40:28,n=rows.length;svg.setAttribute('viewBox','0 0 640 '+H);
   if(!keys.length||!n){txt(svg,W/2,H/2,t(keys.length?'chart.nodata':'chart.empty'),'middle');return}
   var temps=keys.filter(function(k){return SER[k].k==='t'}),others=keys.filter(function(k){return SER[k].k!=='t'}),bars=others.filter(function(k){return SER[k].k==='b'});
   var rightAxis=temps.length&&others.length===1,L=cp?50:40,R=rightAxis?(cp?62:44):10,plotW=W-L-R,bw=plotW/n;
@@ -725,7 +758,7 @@ function multiChart(svg,tip,rows,keys,g){
   for(var q=0;q<=4;q++){var y=T+q/4*(H-T-B);el('line',{x1:L,x2:W-R,y1:y,y2:y,stroke:css('--line')},svg);
     var lv=temps.length?hi-(hi-lo)*q/4:scale[axisK]*(1-q/4);txt(svg,L-6,y+4,temps.length?Math.round(lv)+'°':(lv<1?fmt(lv,2):lv<10?fmt(lv,1):Math.round(lv)),'end');
     if(rightAxis){var rk=others[0],rv=scale[rk]*(1-q/4);txt(svg,W-R+6,y+4,rv<1?fmt(rv,2):rv<10?fmt(rv,1):String(Math.round(rv)),'start','fill:'+css(SER[rk].c))}}
-  if(!temps.length&&others.length===1)txt(svg,L,T-3,SER[axisK].u,'start','font-weight:600');
+  if(!temps.length&&others.length===1)txt(svg,L,T-3,unitOf(axisK),'start','font-weight:600');
   var every=Math.max(1,Math.ceil(n/(cp?5:9)));rows.forEach(function(b,i){if(i%every===0)txt(svg,X(i),H-(cp?10:8),gLabel(b.k,g),'middle')});
   var gw=bw*.72,bwi=bars.length?gw/bars.length:0;
   bars.forEach(function(k,j){rows.forEach(function(b,i){var v=sv(b,k);if(v==null||v<=0)return;var y=YO(k,v),x=X(i)-gw/2+j*bwi;
@@ -738,7 +771,7 @@ function multiChart(svg,tip,rows,keys,g){
   var cross=el('line',{y1:T,y2:H-B,stroke:css('--faint'),opacity:0},svg),hit=el('rect',{x:L,y:T,width:plotW,height:H-T-B,fill:'transparent'},svg);
   function mv(ev){var rr=svg.getBoundingClientRect(),cx=(ev.touches?ev.touches[0].clientX:ev.clientX)-rr.left,i=Math.floor((cx/rr.width*W-L)/bw);if(i<0||i>=n)return;var b=rows[i];
     cross.setAttribute('x1',X(i));cross.setAttribute('x2',X(i));cross.setAttribute('opacity',1);
-    tip.innerHTML='<b>'+gLabel(b.k,g,true)+'</b>'+keys.map(function(k){var v=sv(b,k),S=SER[k];return '<br><span class="sw" style="background:var('+S.c+')"></span>'+t(S.l)+': '+(v==null?'—':fmt(v,S.d!=null?S.d:1)+' '+S.u)}).join('');
+    tip.innerHTML='<b>'+gLabel(b.k,g,true)+'</b>'+keys.map(function(k){var v=sv(b,k),S=SER[k];return '<br><span class="sw" style="background:var('+S.c+')"></span>'+t(S.l)+': '+(v==null?'—':fmt(v,decOf(k))+' '+unitOf(k))}).join('');
     tip.style.left=Math.max(90,Math.min(rr.width-90,X(i)/W*rr.width))+'px';tip.style.top='14px';tip.style.opacity=1}
   function hideTip(){cross.setAttribute('opacity',0);tip.style.opacity=0}
   hit.addEventListener('mousemove',mv);hit.addEventListener('touchstart',mv,{passive:true});hit.addEventListener('touchmove',mv,{passive:true});hit.addEventListener('mouseleave',hideTip);hit.addEventListener('touchend',function(){setTimeout(hideTip,1800)});
@@ -785,10 +818,10 @@ function sumRange(r){var s={gas:0,burn:0,starts:0,outSum:0,roomSum:0,n:0,nR:0,om
 function money(x){return Math.round(x).toLocaleString(lang==='es'?'es-ES':'cs-CZ')}
 function delta(a,b){if(!b)return '';var d=Math.round((a-b)/b*100);return t('c.delta',{d:(d>0?'+':d<0?'−':'±')+Math.abs(d)})}
 var CARDS={
-  room_now:{now:1,go:'programy',dot:'--room',lbl:'room',v:function(){return [ST&&ST.room.temp!=null?fmt(ST.room.temp,ST.room.source==='shelly'?1:0):'—','°C']},sub:function(){return ST?(ST.room.source==='shelly'?'Shelly'+(ST.room.rh!=null?' · '+fmt(ST.room.rh,0)+' %':''):t('c.room.sub'))+' · '+ago(ST.room.t):''}},
-  out_now:{now:1,go:'ekviterm',dot:'--cold',lbl:'out',v:function(){return [ST&&ST.outside.now!=null?fmt(ST.outside.now):'—','°C']},sub:function(){return ST?ST.outside.source:''}},
-  supply_now:{now:1,go:'ekviterm',dot:'--heat',lbl:'supply',v:function(){return [ST&&ST.boiler.supply!=null?fmt(ST.boiler.supply):'—','°C']},sub:function(){return ST?t('supply.sub2',{v:ST.boiler.setpoint}):''}},
-  mod_now:{now:1,go:'ekviterm',dot:'--heat',lbl:'c.mod',v:function(){return [ST?fmt(ST.boiler.burner?ST.boiler.modulation:0,0):'—','%']},sub:function(){return ST?(ST.boiler.burner?t('burnOn0'):t('burnOff')):''}},
+  room_now:{now:1,view:'room',dot:'--room',lbl:'room',v:function(){return [ST&&ST.room.temp!=null?fmt(ST.room.temp,ST.room.source==='shelly'?1:0):'—','°C']},sub:function(){return ST?(ST.room.source==='shelly'?'Shelly'+(ST.room.rh!=null?' · '+fmt(ST.room.rh,0)+' %':''):t('c.room.sub'))+' · '+ago(ST.room.t):''}},
+  out_now:{now:1,view:'out',dot:'--cold',lbl:'out',v:function(){return [ST&&ST.outside.now!=null?fmt(ST.outside.now):'—','°C']},sub:function(){return ST?ST.outside.source:''}},
+  supply_now:{now:1,view:'sup',dot:'--heat',lbl:'supply',v:function(){return [ST&&ST.boiler.supply!=null?fmt(ST.boiler.supply):'—','°C']},sub:function(){return ST?t('supply.sub2',{v:ST.boiler.setpoint}):''}},
+  mod_now:{now:1,view:'burn',dot:'--heat',lbl:'c.mod',v:function(){return [ST?fmt(ST.boiler.burner?ST.boiler.modulation:0,0):'—','%']},sub:function(){return ST?(ST.boiler.burner?t('burnOn0'):t('burnOff')):''}},
   gas:{lbl:'c.gas',v:function(s){return [fmt(s.gas,s.gas<100?1:0),'m³']},sub:function(s,pr){return delta(s.gas,pr.gas)}},
   burn:{lbl:'c.burn',v:function(s){return [fmt(s.burn/60,s.burn<6000?1:0),'h']},sub:function(s){return t('c.startsN',{n:s.starts})}},
   starts:{lbl:'c.starts',v:function(s){return [String(s.starts),'']},sub:function(s){return s.burn?t('c.perStart',{m:Math.round(s.burn/Math.max(1,s.starts))}):''}},
@@ -810,7 +843,7 @@ function renderTiles(a){var box=$(a==='home'?'#tilesHome':'#tilesStats');if(!box
     var tag=a==='home'?'button':'div',cls=a==='home'?'card stat go':'card stat';
     return '<'+tag+' class="'+cls+'" data-tile="'+ix+'"><div class="lbl">'+(C.dot?'<span class="dot" style="background:var('+C.dot+')"></span>':'')+'<span>'+t(C.lbl)+per+'</span></div><div class="val num">'+val[0]+'<span>'+val[1]+'</span></div><div class="sub">'+(sub||'&nbsp;')+'</div></'+tag+'>'}).join('');
   if(a==='home')$$('[data-tile]',box).forEach(function(b){b.addEventListener('click',function(){var c=cfgGet('home').filter(function(x){return x.on})[Number(b.dataset.tile)],C=CARDS[c.id];
-    if(C.now){go(C.go);return}var r=periodRange(c.p);$('#dFrom').value=ymd(r[0]);$('#dTo').value=ymd(r[1]);gran=(c.p==='today'||c.p==='yesterday')?'h':(c.p==='season'?'w':'d');syncGran();go('statistiky')})})}
+    if(C.now){statsView(VIEWS[C.view]);return}var r=periodRange(c.p);$('#dFrom').value=ymd(r[0]);$('#dTo').value=ymd(r[1]);RANGE={from:ymd(r[0]),to:ymd(r[1])};store.set('range',RANGE);gran=(c.p==='today'||c.p==='yesterday')?'h':(c.p==='season'?'w':'d');syncGran();go('statistiky')})})}
 function renderCfg(a){var box=$(a==='home'?'#cfgHome':'#cfgStats'),c=cfgGet(a),opts=(a==='stats'?['sel']:[]).concat(PERIODS);
   box.innerHTML=c.map(function(x,i){var C=CARDS[x.id];return '<div class="cfg'+(x.on?'':' off')+'" data-i="'+i+'"><div class="r1"><label class="switch" style="padding:0"><input type="checkbox"'+(x.on?' checked':'')+'></label><span>'+t(C.lbl)+'</span></div>'+
     '<div class="r2">'+(C.now?'<span class="small muted" style="flex:1">'+t('per.now')+'</span>':'<select>'+opts.map(function(p){return '<option value="'+p+'"'+(p===x.p?' selected':'')+'>'+plabel(p)+'</option>'}).join('')+'</select>')+
@@ -831,13 +864,15 @@ function fixKinds(){prog.forEach(function(d){d.forEach(function(sg){if(sg.temp==
 function tplDay(n){return TPL[n].map(function(x){return {s:x.s,temp:x.temp>=20?TEMPS.k:TEMPS.e}})}
 function tempsRender(){$('#tkV').textContent=fmt(TEMPS.k,1)+' °C';$('#teV').textContent=fmt(TEMPS.e,1)+' °C'}
 function tempsStep(w,d){var old=Object.assign({},TEMPS);TEMPS[w]=Math.round(Math.max(w==='k'?15:5,Math.min(w==='k'?25:22,TEMPS[w]+d*.5))*2)/2;if(TEMPS.e>=TEMPS.k){TEMPS=old;return}
-  prog.forEach(function(dd){dd.forEach(function(sg){if(sg.k===w)sg.temp=TEMPS[w]})});tempsRender();store.set('prog2',prog);clearTimeout(tempsStep.t);tempsStep.t=setTimeout(function(){save({temps:TEMPS})},800);renderProg()}
+  prog.forEach(function(dd){dd.forEach(function(sg){if(sg.k===w)sg.temp=TEMPS[w]})});tempsRender();store.set('prog2',prog);store.set('temps',TEMPS);setDirty(true);renderProg()}
 var day=(new Date().getDay()+6)%7,sel=1;
 var TMIN=14,TMAX=24,COMFORT_FROM=20;
 function kindOf(seg){return seg.k||(seg.temp==null?'o':'m')}
 var KC={k:'--comf',e:'--cold',o:'--off',m:'--heat'};
 function segEnd(d,i){return i+1<prog[d].length?prog[d][i+1].s:1440}
-function saveProg(){fixKinds();if(rpl){cancelAnimationFrame(rpl);rpl=0}store.set('prog2',prog);renderProg()}
+function saveProg(){fixKinds();if(rpl){cancelAnimationFrame(rpl);rpl=0}store.set('prog2',prog);setDirty(true);renderProg()}
+var PDIRTY=store.get('progDirty',false);
+function setDirty(v){PDIRTY=!!v;store.set('progDirty',PDIRTY);if(!PDIRTY)store.set('temps',null);var b=$('#progBar');if(b)b.classList.toggle('on',PDIRTY)}
 function renderDays(){$('#days').innerHTML=t('dayShort').map(function(dn,i){return '<button data-i="'+i+'" class="'+(i===day?'on':'')+'">'+dn+'</button>'}).join('');
   $$('#days button').forEach(function(b){b.addEventListener('click',function(){day=Number(b.dataset.i);sel=Math.min(sel,prog[day].length-1);renderProg()})})}
 var PW=640,PH=290,PL=38,PR=12,PT=40,PB=40,TRK=150;function progDims(){PH=compact()?430:290;PB=compact()?48:36;TRK=(PT+PH-PB)/2}
@@ -924,13 +959,15 @@ var OUT_NOW=-1.2,mode=store.get('mode','ZAP');if(['ZAP','MAN','VYP'].indexOf(mod
 var man=store.get('man',{v:45,d:'2'});
 function setMode(m){mode=m;store.set('mode',m);$$('#mode button').forEach(function(b){b.classList.toggle('on',b.dataset.v===m)});$('#manualBox').style.display=m==='MAN'?'':'none';updateSet();updateChip()}
 function updateChip(){var c=$('[data-t="chip.ekv"]');if(!c)return;if(typeof ST!=='undefined'&&ST&&ST.ctrl&&ST.ctrl.appOff){c.textContent=t('app.offShort');c.className='chip';return}c.textContent=t('chip.ekv.'+mode,{v:man.v});c.className='chip '+(mode==='ZAP'?'ok':mode==='MAN'?'eco':'');}
-function manRender(){$('#manV').textContent=man.v+' °C';$('#manR').value=man.v;$$('#manDur button').forEach(function(b){b.classList.toggle('on',b.dataset.v===man.d)});updateSet();updateChip()}
+function manRender(){$('#manV').textContent=man.v+' °C';$('#manR').value=man.v;var c=ST&&ST.ctrl&&ST.ctrl.man;$('#manDur').textContent=t('man.until',{u:hmOf(manActive()&&c.until?c.until:blockEnd())});updateSet();updateChip()}
 function manSet(v){man.v=Math.max(25,Math.min(55,v));store.set('man',man);manRender()}
 $('#manDown').addEventListener('click',function(){manSet(man.v-1)});$('#manUp').addEventListener('click',function(){manSet(man.v+1)});
 $('#manR').addEventListener('input',function(){manSet(Number(this.value))});
-$$('#manDur button').forEach(function(b){b.addEventListener('click',function(){man.d=b.dataset.v;store.set('man',man);manRender()})});
-$('#manSet').addEventListener('click',function(){var d=man.d,until=d==='perm'?null:d==='next'?nextBoundary():Date.now()+Number(d)*3600e3;save({mode:'MAN',man:{v:man.v,until:until}},t('man.saved',{v:man.v}))});
-$$('#mode button').forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.v);if(b.dataset.v!=='MAN')save({mode:b.dataset.v})})});
+$('#manSet').addEventListener('click',function(){var u=blockEnd();save({mode:'MAN',man:{v:man.v,until:u}},t('man.saved',{v:man.v,u:hmOf(u)}))});
+$$('#mode button').forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.v;if(v===mode)return;
+  if(v==='MAN'){openMan();return}
+  if(v==='VYP'){modal(t('vyp.q'),t('vyp.sub'),t('vyp.yes'),null,function(){setMode('VYP');save({mode:'VYP'})});return}
+  setMode(v);save({mode:v})})});
 function target(){var v=curveAt(OUT_NOW)+shift;if($('#roomOn').checked)v+=Math.max(-5,Math.min(5,Number($('#rg').value)*(21-21.4)));return Math.max(25,Math.min(55,v))}
 function updateSet(){var e=$('#eSet');e.textContent=mode==='VYP'?t('e.noreg'):mode==='MAN'?man.v+' °C':(ST&&ST.boiler.setpoint!=null?ST.boiler.setpoint+' °C':'—');e.style.color=mode==='VYP'?'var(--muted)':mode==='MAN'?'var(--cold)':'var(--heat)'}
 function drawCurve(){
@@ -987,16 +1024,47 @@ function api(action,extra){var body=JSON.stringify(Object.assign({action:action,
   return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body,redirect:'follow'}).then(function(r){return r.json()})
     .then(function(j){if(!j.ok&&j.error==='unauthorized'){logout(j.reason);throw new Error('unauthorized')}if(!j.ok)throw new Error(j.error||'error');return j})}
 function save(patch,msg){if(!patch)return;BUSY++;api('save',{patch:patch}).then(function(j){BUSY--;toast(msg||t('saved'));setTimeout(refresh,1500)}).catch(function(e){BUSY--;if(e.message!=='unauthorized')toast(t('saveErr')+' '+e.message)})}
-var SYNC={curve:function(){return {curve:curve}},shift:function(){return {shift:shift}},prog2:function(){return {prog:prog}},
+var SYNC={curve:function(){return {curve:curve}},shift:function(){return {shift:shift}},
   vac:function(){return {vac:{on:$('#vac').checked,from:$('#vFrom').value,to:$('#vTo').value,by:vac.by,air:vac.air,water:vac.water}}}};
 function queueSync(k){clearTimeout(SYNC_T[k]);SYNC_T[k]=setTimeout(function(){save(SYNC[k]())},k==='curve'?1500:900)}
 function saveGain(){save({gain:$('#roomOn').checked?Number($('#rg').value):0})}
+function modal(title,body,yes,no,onYes){$('#mTitle').textContent=title;$('#mBody').innerHTML=body||'';$('#mYes').textContent=yes;$('#mNo').textContent=no||t('cancel');
+  var m=$('#modal');m.classList.add('on');modal.ok=onYes;setTimeout(function(){$('#mYes').focus()},30)}
+function modalClose(){$('#modal').classList.remove('on');modal.ok=null}
+$('#mNo').addEventListener('click',modalClose);$('#modal').addEventListener('click',function(e){if(e.target===this)modalClose()});
+$('#mYes').addEventListener('click',function(){var f=modal.ok;modalClose();if(f)f()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')modalClose()});
+// konec právě běžícího úseku programu (sousední úseky se stejnou teplotou se berou jako jeden);
+// když do konce zbývá méně než 10 min, platí do konce následujícího úseku
+function srvProg(){var c=ST&&ST.ctrl;return c&&c.prog&&c.prog.length===7?c.prog:prog}
+function blockEnd(){var P=srvProg(),n=new Date(),d=(n.getDay()+6)%7,m=n.getHours()*60+n.getMinutes(),x=new Date(n);x.setHours(0,0,0,0);
+  if(ST&&ST.ctrl&&!ST.ctrl.progOn)return Date.now()+2*3600e3;
+  function end(day,i){var s=P[day],tp=s[i].temp;while(i+1<s.length&&s[i+1].temp===tp)i++;return {i:i,e:i+1<s.length?s[i+1].s:1440}}
+  var segs=P[d],i=0;while(i+1<segs.length&&segs[i+1].s<=m)i++;var r=end(d,i),u=x.getTime()+r.e*60000;
+  if(u-Date.now()<10*60000){if(r.i+1<segs.length)u=x.getTime()+end(d,r.i+1).e*60000;else{var d2=(d+1)%7;u=x.getTime()+864e5+end(d2,0).e*60000}}
+  return u}
+function hmOf(ms){var d=new Date(ms);return d.getHours()+':'+pad(d.getMinutes())}
+function manActive(){var e=ST&&ST.ekv,c=ST&&ST.ctrl;return !!(e&&e.mode==='MAN'&&c&&c.man&&(!c.man.until||c.man.until>Date.now()))}
+function openMan(){
+  if(manActive()){modal(t('man.off.q'),t('man.off.sub'),t('man.off'),null,function(){setMode('ZAP');save({mode:'ZAP'},t('man.off.done'))});return}
+  var v=Math.max(25,Math.min(55,man.v||45)),u=blockEnd();
+  function body(){return '<div class="manual" style="margin:10px 0 6px"><button class="btn round" id="mmDown" aria-label="−1 °C">−</button><b class="num" id="mmV">'+v+' °C</b><button class="btn round" id="mmUp" aria-label="+1 °C">+</button></div><p class="small" style="margin:6px 0 0">'+t('man.q.sub',{u:hmOf(u)})+'</p>'}
+  modal(t('man.q'),body(),t('man.on'),null,function(){man.v=v;store.set('man',man);setMode('MAN');save({mode:'MAN',man:{v:v,until:u}},t('man.saved',{v:v,u:hmOf(u)}))});
+  function step(d){v=Math.max(25,Math.min(55,v+d));$('#mmV').textContent=v+' °C'}
+  $('#mmDown').addEventListener('click',function(){step(-1)});$('#mmUp').addEventListener('click',function(){step(1)})}
+$('#actMan').addEventListener('click',openMan);
+$('#progSave').addEventListener('click',function(){modal(t('prog.q'),t('prog.q.sub'),t('prog.yes'),null,function(){fixKinds();
+  BUSY++;api('save',{patch:{prog:prog,temps:TEMPS}}).then(function(){BUSY--;setDirty(false);toast(t('prog.saved'));setTimeout(refresh,1500)}).catch(function(e){BUSY--;if(e.message!=='unauthorized')toast(t('saveErr')+' '+e.message)})})});
+$('#progDiscard').addEventListener('click',function(){setDirty(false);if(ST)applyState(ST);toast(t('prog.discarded'))});
+setDirty(PDIRTY);
 function segAt(d,m){var segs=prog[d],i=0;while(i+1<segs.length&&segs[i+1].s<=m)i++;return i}
 function nextBoundary(){var n=new Date(),d=(n.getDay()+6)%7,m=n.getHours()*60+n.getMinutes(),i=segAt(d,m),end=segEnd(d,i);var x=new Date(n);x.setHours(0,0,0,0);return x.getTime()+end*60000}
 function quick(temp,key){var o=ST&&ST.ctrl&&ST.ctrl.override;if(o&&o.until>Date.now()&&Math.abs(o.temp-temp)<.01){ST.ctrl.override=null;renderQuick();save({override:null},t('act.cancel'));return}
-  var u=nextBoundary();if(u-Date.now()<30*60000)u=Date.now()+2*3600e3;if(ST){ST.ctrl=ST.ctrl||{};ST.ctrl.override={temp:temp,until:u}}renderQuick();save({override:{temp:temp,until:u}},t(key,{v:fmt(temp,1),u:new Date(u).getHours()+':'+pad(new Date(u).getMinutes())}))}
+  var u=blockEnd();if(ST){ST.ctrl=ST.ctrl||{};ST.ctrl.override={temp:temp,until:u}}renderQuick();save({override:{temp:temp,until:u}},t(key,{v:fmt(temp,1),u:new Date(u).getHours()+':'+pad(new Date(u).getMinutes())}))}
 function renderQuick(){var o=ST&&ST.ctrl&&ST.ctrl.override,act=o&&o.until>Date.now(),u=act?new Date(o.until):null,hm=u?u.getHours()+':'+pad(u.getMinutes()):'';
   var on=act&&o.temp>=TEMPS.k-.01,eco=act&&!on;var a=$('#actOn'),b=$('#actEco');a.classList.toggle('act',!!on);b.classList.toggle('act',!!eco);b.classList.toggle('eco',!!eco);
+  var mb=$('#actMan'),ma=manActive(),mc=ma&&ST.ctrl.man;mb.classList.toggle('act',ma);mb.classList.toggle('eco',ma);
+  $('span',mb).innerHTML=ma?t('act.man')+'<small>'+t('act.man.active',{u:mc.until?hmOf(mc.until):'∞',v:mc.v})+'</small>':t('act.man');
   $('span',a).innerHTML=on?t('act.on')+'<small>'+t('act.on.active',{u:hm,v:fmt(o.temp,1)})+'</small>':t('act.on');$('span',b).innerHTML=eco?t('act.eco')+'<small>'+t('act.eco.active',{u:hm,v:fmt(o.temp,1)})+'</small>':t('act.eco')}
 function comfortTemp(){return TEMPS.k}
 $('#tkDown').addEventListener('click',function(){tempsStep('k',-1)});$('#tkUp').addEventListener('click',function(){tempsStep('k',1)});
@@ -1017,8 +1085,8 @@ function applyState(st){ST=st;APPLYING=true;try{
   OUT_NOW=st.outside.eff!=null?st.outside.eff:(st.outside.now!=null?st.outside.now:OUT_NOW);
   $('#roomOn').checked=(e.gain||0)>0;if(e.gain)$('#rg').value=e.gain;$('#roomBox').style.opacity=e.gain?1:.45;$('#roomBox').style.pointerEvents=e.gain?'auto':'none';$('#rgV').textContent=fmt(Number($('#rg').value))+' °C / °C';
   var c=st.ctrl||{};if(c.man&&c.man.v)man.v=c.man.v;
-  if(c.temps)TEMPS={k:c.temps.k,e:c.temps.e};else if(c.prog){var mx=0,mn=99;c.prog.forEach(function(d){d.forEach(function(sg){if(sg.temp!=null){mx=Math.max(mx,sg.temp);mn=Math.min(mn,sg.temp)}})});if(mx>mn){TEMPS={k:mx,e:mn}}}
-  if(c.prog&&c.prog.length===7&&!BUSY)prog=c.prog.map(function(d){return d.map(function(x){var k=x.k||(x.temp==null?'o':Math.abs(x.temp-TEMPS.k)<.01?'k':Math.abs(x.temp-TEMPS.e)<.01?'e':'m');return {s:x.s,k:k,temp:k==='k'?TEMPS.k:k==='e'?TEMPS.e:k==='o'?null:x.temp}})});tempsRender();
+  if(PDIRTY&&store.get('temps',null)){TEMPS=store.get('temps',TEMPS)}else if(c.temps)TEMPS={k:c.temps.k,e:c.temps.e};else if(c.prog){var mx=0,mn=99;c.prog.forEach(function(d){d.forEach(function(sg){if(sg.temp!=null){mx=Math.max(mx,sg.temp);mn=Math.min(mn,sg.temp)}})});if(mx>mn){TEMPS={k:mx,e:mn}}}
+  if(c.prog&&c.prog.length===7&&!BUSY&&!PDIRTY)prog=c.prog.map(function(d){return d.map(function(x){var k=x.k||(x.temp==null?'o':Math.abs(x.temp-TEMPS.k)<.01?'k':Math.abs(x.temp-TEMPS.e)<.01?'e':'m');return {s:x.s,k:k,temp:k==='k'?TEMPS.k:k==='e'?TEMPS.e:k==='o'?null:x.temp}})});tempsRender();
   $('#progOn').checked=!!c.progOn;$('#appOn').checked=!c.appOff;$('#offBanner').style.display=c.appOff?'':'none';
   if(c.vac){vac.by=c.vac.by||vac.by;vac.air=c.vac.air||vac.air;vac.water=c.vac.water||vac.water;$('#vac').checked=!!c.vac.on;if(c.vac.from)$('#vFrom').value=c.vac.from;if(c.vac.to)$('#vTo').value=c.vac.to}
   if(['ZAP','MAN','VYP'].indexOf(e.mode)>=0)setMode(e.mode);
@@ -1031,7 +1099,7 @@ function renderLive(){if(!ST)return;var r=ST.room,b=ST.boiler,pl=planNow();
   $('#chipBurner').textContent=b.burner?t('burnOn',{m:fmt(b.modulation||0,0)}):t('burnOff');$('#chipB').className='chip '+(b.burner?'heat':'');
   $('#eOut').textContent=fmt(OUT_NOW)+' °C';updateSet();updateChip();renderQuick();
   var c0=ST.ctrl||{},o0=c0.override,wantHeat=(o0&&o0.until>Date.now()&&o0.temp>=TEMPS.k-.01)||c0.progOn||mode==='MAN';$('#vcWarn').style.display=!c0.appOff&&wantHeat&&/EnergySaving|útlum|reduced/i.test(String(b.program||''))?'':'none';
-  var since=Date.now()-864e5,n=(ST.alerts||[]).filter(function(a){return a.t>since}).length;
+  var since=Date.now()-864e5,n=(ST.alerts||[]).filter(function(a){return a.t>since&&!a.solved}).length;
   $('#sysShort').textContent=n?t('sysWarn',{n:n}):t('sysOk')+' · '+t('src.boiler').split(' ·')[0]+' '+ago(b.t);$('#sysDot').style.background=n?'var(--warn)':'var(--ok)';
   renderTiles('home');if(cur==='statistiky')renderTiles('stats');renderSys()}
 function renderSys(){if(!ST)return;var b=ST.boiler,o=ST.outside,r=ST.room,old=function(ms,min){return !ms||Date.now()-ms>min*60000};
@@ -1041,7 +1109,9 @@ function renderSys(){if(!ST)return;var b=ST.boiler,o=ST.outside,r=ST.room,old=fu
     (ST.shelly?li(t('src.shelly'),ago(ST.shelly.t)+' · '+fmt(ST.shelly.temp,1)+' °C'+(ST.shelly.rh!=null?' · '+t('hum',{v:fmt(ST.shelly.rh,0)}):'')+(ST.shelly.bat!=null?' · '+t('bat',{v:fmt(ST.shelly.bat,0)}):''),!old(ST.shelly.t,180),old(ST.shelly.t,180)?t('src.old'):t('src.ok')):'')+
     li(t('src.tablet'),ago(ST.tablet?ST.tablet.t:r.t)+(ST.tablet&&ST.tablet.temp!=null?' · '+ST.tablet.temp+' °C':''),!old(ST.tablet?ST.tablet.t:r.t,60),old(ST.tablet?ST.tablet.t:r.t,60)?t('src.old'):t('src.ok'))+
     li(t(ST.source==='github'?'src.gh':'src.sheets'),ST.source==='github'?'springbok-mk/topeni-data':'GitHub teď nedostupný nebo nenastavený',ST.source==='github',ST.source==='github'?t('src.ok'):t('src.old'));
-  var A=ST.alerts||[];$('#alerts').innerHTML=A.length?A.map(function(a){return '<div class="li"><div class="t"><b>'+esc(a.text)+'</b><small>'+new Date(a.t).toLocaleString(lang==='es'?'es-ES':'cs-CZ')+'</small></div><span class="dot" style="background:var(--warn)"></span></div>'}).join(''):'<p class="muted small" style="margin:4px 0">'+t('none')+'</p>';
+  var A=ST.alerts||[];$('#alerts').innerHTML=A.length?A.map(function(a){var m=/Viessmann API (\d+)/.exec(a.text),k=/\((\d+)× za sebou\)/.exec(a.text),
+      head=m?t('err.vi',{c:m[1]}):a.text.replace(/^chyba \(\d+× za sebou\): (Error: )?/,'');if(k&&Number(k[1])>1)head+=' · '+t('err.n',{n:k[1]});
+      return '<div class="li"><div class="t"><b>'+esc(head)+'</b><small>'+new Date(a.t).toLocaleString(lang==='es'?'es-ES':'cs-CZ')+' · '+(a.solved?t('err.solved',{t:hmOf(a.solved)}):t('err.open'))+'</small></div><span class="dot" style="background:var(--'+(a.solved?'ok':'warn')+')"></span></div>'}).join(''):'<p class="muted small" style="margin:4px 0">'+t('none')+'</p>';
   $('#elog').innerHTML=(ST.elog||[]).map(function(x){var d=new Date(x.t),chg=x.wrote!=null,err=/chyb/.test(x.reason);
     return '<div class="li"><span class="num muted" style="width:44px">'+d.getHours()+':'+pad(d.getMinutes())+'</span><div class="t"><b>'+(chg?fmt(x.had,0)+' → '+fmt(x.wrote,0)+' °C':err?esc(x.reason.split(':')[0]):t('unchanged'))+'</b><small>'+t('out').toLowerCase()+' '+fmt(x.out)+' °C · '+t('target',{v:fmt(x.target)})+' · '+esc(x.reason.split(' · ').slice(1).join(' · '))+'</small></div>'+(chg?'<span class="badge ok">'+t('logBadge').ok+'</span>':err?'<span class="badge warn">'+t('logBadge').warn+'</span>':'')+'</div>'}).join('');
   var C=ST.clog||[];$('#clog').innerHTML=C.length?C.map(function(x){return '<div class="li"><div class="t"><b>'+esc(x.what)+'</b><small>'+esc(String(x.who).split('@')[0])+' · '+new Date(x.t).toLocaleString(lang==='es'?'es-ES':'cs-CZ')+'</small></div></div>'}).join(''):'<p class="muted small" style="margin:4px 0">'+t('none')+'</p>';
@@ -1078,7 +1148,7 @@ $('#refreshBtn').addEventListener('click',function(){if(!TOKEN)return;var b=this
 setInterval(refresh,30000);setInterval(function(){if(TOKEN&&!document.hidden)loadHistory().catch(function(){})},900000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh()});
 
-manRender();setMode(mode);applyLang();go((location.hash||'#prehled').slice(1));
+manRender();setMode(mode);applyLang();go((location.hash||'#'+store.get('tab','prehled')).slice(1));
 try{TOKEN=localStorage.getItem('topeni-sess')}catch(e){}if(TOKEN){$('#loginErr').textContent=t('login.loading');boot()}initLogin();
 var mq=matchMedia('(prefers-color-scheme: dark)');if(mq.addEventListener)mq.addEventListener('change',function(){go(cur)});
 })();
