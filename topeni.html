@@ -502,7 +502,8 @@ nav.tabs svg{width:24px;height:24px}
 'use strict';
 /* ================= překlady ================= */
 var I18N={
-cs:{'room.home':'Doma','boost.chip':'BOOST do {u}','src.tabletShort':'Tablet','live.wait':'Živá data z kotle naskočí do minuty',
+cs:{'stby':'kotel ve standby – netopí','stby.short':'standby',
+ 'room.home':'Doma','boost.chip':'BOOST do {u}','src.tabletShort':'Tablet','live.wait':'Živá data z kotle naskočí do minuty',
  'act.boost':'Boost','boost.q':'Zapnout BOOST na 1 hodinu?','boost.sub':'Kotel hodinu topí jako v komfortu ({k} °C) bez ohledu na teplotu z čidla doma. Voda podle křivky, nikdy nad 55 °C. Pak se regulace vrátí sama.','boost.yes':'Zapnout boost','boost.done':'Boost zapnut do {u} – kotel naběhne do pár minut','boost.active':'do {u}','boost.off.q':'Zrušit boost?','boost.off.sub':'Regulace se hned vrátí k programu.','boost.off':'Zrušit boost','boost.off.done':'Boost zrušen',
  'man.q':'Zapnout vodu ručně?','man.q.sub':'Ekviterm i program se pozastaví do konce úseku ({u}), pak se regulace vrátí sama.','man.on':'Zapnout ručně','man.off.q':'Vypnout ruční vodu?','man.off.sub':'Regulace se hned vrátí k ekvitermu a programu.','man.off':'Vypnout ruční','man.off.done':'Ruční voda vypnuta – zpět ekviterm',cancel:'Zrušit','act.man.active':'do {u} · {v} °C','man.until':'Platí do konce úseku ({u})',
  'prog.dirty':'Program je změněný, ale zatím neuložený.','prog.discard':'Zahodit','prog.save':'Uložit program…','prog.q':'Opravdu změnit program?','prog.q.sub':'Kotel se podle nového programu začne řídit do pár minut.','prog.yes':'Změnit program','prog.saved':'Program uložen','prog.discarded':'Změny programu zahozeny','prog.leave':'Program zůstal neuložený – uložte ho v Programech',
@@ -553,7 +554,8 @@ app:'Topení',title:'Topení · Zlín',demo:'Ukázka · bez dat','tab.prehled':'
  'kind.m':'Ručně','act.on.active':'Zapnuto ručně do {u} · {v} °C','act.eco.active':'Útlum ručně do {u} · {v} °C','act.cancel':'Zrušeno – zpět podle programu',
  'vc.warn':'ViCare má teď útlum – kotel netopí.','vc.warn2':'Aby aplikace mohla topit, nastavte ve ViCare časový program na celý den „normální“.',
  dayShort:['Po','Út','St','Čt','Pá','So','Ne'],dayLong:['Pondělí','Úterý','Středa','Čtvrtek','Pátek','Sobota','Neděle'],months:['led','úno','bře','dub','kvě','čvn','čvc','srp','zář','říj','lis','pro'],wk:'t. {n}'},
-es:{'room.home':'Casa','boost.chip':'BOOST hasta las {u}','src.tabletShort':'Tablet','live.wait':'Los datos en vivo de la caldera llegan en un minuto',
+es:{'stby':'caldera en standby – no calienta','stby.short':'standby',
+ 'room.home':'Casa','boost.chip':'BOOST hasta las {u}','src.tabletShort':'Tablet','live.wait':'Los datos en vivo de la caldera llegan en un minuto',
  'act.boost':'Boost','boost.q':'¿Activar BOOST durante 1 hora?','boost.sub':'La caldera calienta una hora como en confort ({k} °C) sin tener en cuenta el sensor de casa. Agua según la curva, nunca más de 55 °C. Después la regulación vuelve sola.','boost.yes':'Activar boost','boost.done':'Boost activo hasta las {u} – la caldera arranca en unos minutos','boost.active':'hasta {u}','boost.off.q':'¿Cancelar boost?','boost.off.sub':'La regulación vuelve enseguida al horario.','boost.off':'Cancelar boost','boost.off.done':'Boost cancelado',
  'man.q':'¿Encender agua manual?','man.q.sub':'La curva y el horario se pausan hasta el final del tramo ({u}); después la regulación vuelve sola.','man.on':'Encender manual','man.off.q':'¿Apagar agua manual?','man.off.sub':'La regulación vuelve enseguida a la curva y al horario.','man.off':'Apagar manual','man.off.done':'Agua manual apagada – vuelve la curva',cancel:'Cancelar','act.man.active':'hasta {u} · {v} °C','man.until':'Vale hasta el final del tramo ({u})',
  'prog.dirty':'El horario ha cambiado pero aún no está guardado.','prog.discard':'Descartar','prog.save':'Guardar horario…','prog.q':'¿Seguro que quieres cambiar el horario?','prog.q.sub':'La caldera seguirá el nuevo horario en unos minutos.','prog.yes':'Cambiar horario','prog.saved':'Horario guardado','prog.discarded':'Cambios del horario descartados','prog.leave':'El horario sigue sin guardar – guárdalo en Horarios',
@@ -851,7 +853,7 @@ function delta(a,b){if(!b)return '';var d=Math.round((a-b)/b*100);return t('c.de
 var CARDS={
   room_now:{now:1,view:'room',dot:'--room',lbl:'room',v:function(){return [ST&&ST.room.temp!=null?fmt(ST.room.temp,ST.room.source==='shelly'?1:0):'—','°C']},sub:function(){return ST?(ST.room.source==='shelly'?'Shelly'+(ST.room.rh!=null?' · '+fmt(ST.room.rh,0)+' %':''):t('c.room.sub'))+' · '+ago(ST.room.t):''}},
   out_now:{now:1,view:'out',dot:'--cold',lbl:'out',v:function(){return [ST&&ST.outside.now!=null?fmt(ST.outside.now):'—','°C']},sub:function(){return ST?ST.outside.source:''}},
-  supply_now:{now:1,view:'sup',dot:'--heat',lbl:'supply',v:function(){return [ST&&ST.boiler.supply!=null?fmt(ST.boiler.supply):'—','°C']},sub:function(){return ST?t('supply.sub2',{v:ST.boiler.setpoint}):''}},
+  supply_now:{now:1,view:'sup',dot:'--heat',lbl:'supply',v:function(){return [ST&&ST.boiler.supply!=null?fmt(ST.boiler.supply):'—','°C']},sub:function(){return ST?(stby(ST.boiler)?t('stby'):t('supply.sub2',{v:ST.boiler.setpoint})):''}},
   mod_now:{now:1,view:'burn',dot:'--heat',lbl:'c.mod',v:function(){return [ST?fmt(ST.boiler.burner?ST.boiler.modulation:0,0):'—','%']},sub:function(){return ST?(ST.boiler.burner?t('burnOn0'):t('burnOff')):''}},
   gas:{lbl:'c.gas',v:function(s){return [fmt(s.gas,s.gas<100?1:0),'m³']},sub:function(s,pr){return delta(s.gas,pr.gas)}},
   burn:{lbl:'c.burn',v:function(s){return [fmt(s.burn/60,s.burn<6000?1:0),'h']},sub:function(s){return t('c.startsN',{n:s.starts})}},
@@ -1000,7 +1002,7 @@ $$('#mode button').forEach(function(b){b.addEventListener('click',function(){var
   if(v==='VYP'){modal(t('vyp.q'),t('vyp.sub'),t('vyp.yes'),null,function(){setMode('VYP');save({mode:'VYP'})});return}
   setMode(v);save({mode:v})})});
 function target(){var v=curveAt(OUT_NOW)+shift;if($('#roomOn').checked)v+=Math.max(-5,Math.min(5,Number($('#rg').value)*(21-21.4)));return Math.max(25,Math.min(55,v))}
-function updateSet(){var e=$('#eSet');e.textContent=mode==='VYP'?t('e.noreg'):mode==='MAN'?man.v+' °C':(ST&&ST.boiler.setpoint!=null?ST.boiler.setpoint+' °C':'—');e.style.color=mode==='VYP'?'var(--muted)':mode==='MAN'?'var(--cold)':'var(--heat)'}
+function updateSet(){var e=$('#eSet');e.textContent=mode==='VYP'?t('e.noreg'):mode==='MAN'?man.v+' °C':(ST&&stby(ST.boiler)?t('stby.short'):ST&&ST.boiler.setpoint!=null?ST.boiler.setpoint+' °C':'—');e.style.color=mode==='VYP'?'var(--muted)':mode==='MAN'?'var(--cold)':'var(--heat)'}
 function drawCurve(){
   var svg=$('#chCurve'),tip=$('#tipCurve');clear(svg);var W=640,H=300,L=40,R=14,T=14,B=30,XMIN=-16,XMAX=18,YMIN=20,YMAX=60;
   var X=function(v){return L+(XMAX-v)/(XMAX-XMIN)*(W-L-R)},Y=function(v){return T+(YMAX-v)/(YMAX-YMIN)*(H-T-B)},inv=function(py){return YMAX-(py-T)/(H-T-B)*(YMAX-YMIN)};
@@ -1051,6 +1053,7 @@ function renderLists(){
 var API_URL='https://script.google.com/macros/s/AKfycbzMTCEipcD1rCjCFnV7S7sewpsq0PTbUPEDnL_uCB6tixkhZvt1zsCCDUIVmY2avtjwEQ/exec',CLIENT_ID='599537816931-5i4aqg2mb18r0pd3rbq3veg6tmi8q6ph.apps.googleusercontent.com';
 var TOKEN=null,ST=null,APPLYING=false,SYNC_T={},BUSY=0;
 function agoS(ms){if(!ms)return '—';var m=Math.max(0,Math.round((Date.now()-ms)/60000));return m<90?m+' min':Math.round(m/60)+' h'}
+function stby(b){return b&&(b.setpoint===0||/vypnuto|standby/i.test(String(b.mode||'')))}
 function ago(ms){if(!ms)return '';var m=Math.max(0,Math.round((Date.now()-ms)/60000));return m<90?t('ago',{m:m}):t('agoH',{h:Math.round(m/60)})}
 function api(action,extra){var body=JSON.stringify(Object.assign({action:action,session:TOKEN},extra||{}));
   return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body,redirect:'follow'}).then(function(r){return r.json()})
@@ -1071,7 +1074,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')modalClose()
 function srvProg(){var c=ST&&ST.ctrl;return c&&c.prog&&c.prog.length===7?c.prog:prog}
 function blockEnd(){var P=srvProg(),n=new Date(),d=(n.getDay()+6)%7,m=n.getHours()*60+n.getMinutes(),x=new Date(n);x.setHours(0,0,0,0);
   if(ST&&ST.ctrl&&!ST.ctrl.progOn)return Date.now()+2*3600e3;
-  function end(day,i){var s=P[day],tp=s[i].temp;while(i+1<s.length&&s[i+1].temp===tp)i++;return {i:i,e:i+1<s.length?s[i+1].s:1440}}
+  function key(x){return (x.k||'')+'|'+x.temp}
+  function end(day,i){var s=P[day],kk=key(s[i]);while(i+1<s.length&&key(s[i+1])===kk)i++;return {i:i,e:i+1<s.length?s[i+1].s:1440}}
   var segs=P[d],i=0;while(i+1<segs.length&&segs[i+1].s<=m)i++;var r=end(d,i),u=x.getTime()+r.e*60000;
   if(u-Date.now()<10*60000){if(r.i+1<segs.length)u=x.getTime()+end(d,r.i+1).e*60000;else{var d2=(d+1)%7;u=x.getTime()+864e5+end(d2,0).e*60000}}
   return u}
@@ -1116,7 +1120,8 @@ $('#logoutBtn').addEventListener('click',function(){logout('');try{google.accoun
 function planNow(){if(!ST)return null;var c=ST.ctrl||{},now=Date.now(),today=ymd(new Date());
   var v=c.vac;if(v&&v.on&&v.from&&v.to&&today>=v.from){var b=new Date(v.to+'T12:00:00');b.setDate(b.getDate()-1);if(today<ymd(b))return v.by==='water'?{water:v.water}:{room:v.air}}
   var o=c.override;if(o&&o.until>now)return {room:o.temp};
-  if(c.progOn&&c.prog){var n=new Date(),sg=c.prog[(n.getDay()+6)%7][segAt((n.getDay()+6)%7,n.getHours()*60+n.getMinutes())];return sg&&sg.temp==null?{off:true}:{room:sg?sg.temp:null}}
+  if(c.progOn&&c.prog){var n=new Date(),day=c.prog[(n.getDay()+6)%7],m=n.getHours()*60+n.getMinutes(),i=0;while(i+1<day.length&&day[i+1].s<=m)i++;var sg=day[i];if(!sg)return null;
+    var k=sg.k||(sg.temp==null?'o':'m'),tp=k==='k'?TEMPS.k:k==='e'?TEMPS.e:k==='o'?null:sg.temp;return tp==null?{off:true}:{room:tp}}
   return null}
 function applyState(st){ST=st;APPLYING=true;try{
   var e=st.ekv||{};if(e.curve&&e.curve.length>=2)curve=e.curve.map(function(p){return [p[0],p[1]]});shift=e.shift||0;$('#shift').value=shift;shiftLbl();
@@ -1188,7 +1193,7 @@ setInterval(refresh,30000);setInterval(function(){if(TOKEN&&!document.hidden)loa
 document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh()});
 
 /* nová verze stránky: GitHub Pages i iPhone drží starou kopii až 10 min → při otevření ověřit a případně načíst znovu */
-var APP_VER='2026-11-30c';
+var APP_VER='2026-11-30d';
 function checkVer(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(x){
   var m=/var APP_VER='([^']+)'/.exec(x);if(!m||m[1]===APP_VER)return;var k='topeni-reload-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
   var u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.pathname+u.search+u.hash)}).catch(function(){})}catch(e){}}
