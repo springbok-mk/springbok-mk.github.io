@@ -408,6 +408,15 @@ nav.tabs svg{width:24px;height:24px}
   <div class="card" style="border:2px solid var(--line)">
     <label class="switch"><span><b data-t="app.on">Řízení kotle aplikací</b><br><small class="muted" data-t="app.on.sub">Vypnuto = aplikace do kotle nic neposílá a topení řídíte ručně ve ViCare. Data se dál zobrazují.</small></span><input type="checkbox" id="appOn" checked></label>
   </div>
+  <h3 data-t="dl.title">Stáhnout data</h3>
+  <div class="card">
+    <div class="grid g2">
+      <label class="small muted"><span data-t="dl.set">Data</span><br><select id="dlSet" style="width:100%"></select></label>
+      <label class="small muted"><span data-t="dl.month">Měsíc</span><br><select id="dlMonth" style="width:100%"></select></label>
+    </div>
+    <button class="btn primary" id="dlBtn" style="width:100%;margin-top:12px" data-t="dl.btn">Stáhnout CSV</button>
+    <p class="note" style="margin:8px 0 0" data-t="dl.note">Ze soukromého repozitáře na GitHubu (záloha každých 15 minut). CSV otevře Excel i Numbers.</p>
+  </div>
   <h3 data-t="cfg.title">Přizpůsobit</h3>
   <div class="card"><b data-t="cfg.home">Dlaždice na Přehledu</b><div id="cfgHome"></div></div>
   <div class="card" style="margin-top:12px"><b data-t="cfg.stats">Dlaždice ve Statistikách</b><div id="cfgStats"></div></div>
@@ -472,6 +481,9 @@ cs:{app:'Topení',title:'Topení · Zlín',demo:'Ukázka · bez dat','tab.prehle
  'act.on.done':'Komfort {v} °C do {u}','act.eco.done':'Útlum {v} °C do {u}','man.saved':'Ruční voda {v} °C nastavena – kotel ji dostane do 5 minut',unchanged:'beze změny',
  'app.offShort':'Aplikace neřídí kotel','app.on':'Řízení kotle aplikací','app.on.sub':'Vypnuto = aplikace do kotle nic neposílá a topení řídíte ručně ve ViCare. Data se dál zobrazují.','app.off.banner':'Řízení z aplikace je vypnuté – topení řídíte ručně ve ViCare',
  'app.offDone':'Řízení z aplikace vypnuto – kotel řídíte ručně','app.onDone':'Řízení z aplikace zapnuto','room.shelly':'Doma · Shelly H&T',hum:'vlhkost {v} %',bat:'baterie {v} %','src.shelly':'Doma · Shelly H&T','src.tablet':'Doma · tablet klimatizace','hum.l':'Vlhkost doma',
+ 'dl.title':'Stáhnout data','dl.set':'Data','dl.month':'Měsíc','dl.btn':'Stáhnout CSV','dl.note':'Ze soukromého repozitáře na GitHubu (záloha každých 15 minut). CSV otevře Excel i Numbers.','dl.err':'Stažení se nepovedlo:','dl.all':'celé',
+ 'ds.kotel':'Kotel (po 15 min)','ds.teploty':'Teploty (po 15 min)','ds.plyn':'Plyn po dnech','ds.plyn_log':'Plyn průběžně','ds.intervaly':'Chod hořáku a topení','ds.shelly':'Shelly H&T','ds.tablet':'Tablet klimatizace','ds.regulace':'Kroky regulace','ds.zmeny':'Změny z aplikace',
+ 'src.gh':'Data · GitHub (soukromé repo)','src.sheets':'Data · Google tabulka (záloha)',
  dayShort:['Po','Út','St','Čt','Pá','So','Ne'],dayLong:['Pondělí','Úterý','Středa','Čtvrtek','Pátek','Sobota','Neděle'],months:['led','úno','bře','dub','kvě','čvn','čvc','srp','zář','říj','lis','pro'],wk:'t. {n}'},
 es:{app:'Calefacción',title:'Calefacción · Zlín',demo:'Demo · sin datos','tab.prehled':'Inicio','tab.statistiky':'Estadísticas','tab.programy':'Horarios','tab.ekviterm':'Curva','tab.system':'Sistema',
  'hello.m':'Buenos días','hello.d':'Buenas tardes','hello.e':'Buenas noches','room.where':'Casa · tablet del aire',ago4:'hace 4 min','room.sub':'Humedad 47 % · objetivo 21,0 °C',
@@ -513,6 +525,9 @@ es:{app:'Calefacción',title:'Calefacción · Zlín',demo:'Demo · sin datos','t
  'act.on.done':'Confort {v} °C hasta {u}','act.eco.done':'Reducido {v} °C hasta {u}','man.saved':'Agua manual {v} °C – la caldera la recibe en 5 minutos',unchanged:'sin cambios',
  'app.offShort':'La app no controla','app.on':'Control de la caldera desde la app','app.on.sub':'Apagado = la app no envía nada a la caldera y la controlas a mano en ViCare. Los datos se siguen mostrando.','app.off.banner':'El control desde la app está apagado – la calefacción se controla a mano en ViCare',
  'app.offDone':'Control desde la app apagado – controlas la caldera a mano','app.onDone':'Control desde la app encendido','room.shelly':'Casa · Shelly H&T',hum:'humedad {v} %',bat:'batería {v} %','src.shelly':'Casa · Shelly H&T','src.tablet':'Casa · tablet del aire','hum.l':'Humedad en casa',
+ 'dl.title':'Descargar datos','dl.set':'Datos','dl.month':'Mes','dl.btn':'Descargar CSV','dl.note':'Del repositorio privado en GitHub (copia cada 15 minutos). El CSV se abre en Excel o Numbers.','dl.err':'No se pudo descargar:','dl.all':'todo',
+ 'ds.kotel':'Caldera (cada 15 min)','ds.teploty':'Temperaturas (cada 15 min)','ds.plyn':'Gas por días','ds.plyn_log':'Gas continuo','ds.intervaly':'Quemador y calefacción','ds.shelly':'Shelly H&T','ds.tablet':'Tablet del aire','ds.regulace':'Pasos de la regulación','ds.zmeny':'Cambios desde la app',
+ 'src.gh':'Datos · GitHub (repo privado)','src.sheets':'Datos · hoja de Google (respaldo)',
  dayShort:['Lu','Ma','Mi','Ju','Vi','Sá','Do'],dayLong:['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'],months:['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],wk:'sem. {n}'}
 };
 var params=new URLSearchParams(location.search);
@@ -974,12 +989,12 @@ function renderSys(){if(!ST)return;var b=ST.boiler,o=ST.outside,r=ST.room,old=fu
     li(t('src.out')+o.source,ago(o.t),!old(o.t,60),old(o.t,60)?t('src.old'):t('src.ok'))+
     (ST.shelly?li(t('src.shelly'),ago(ST.shelly.t)+' · '+fmt(ST.shelly.temp,1)+' °C'+(ST.shelly.rh!=null?' · '+t('hum',{v:fmt(ST.shelly.rh,0)}):'')+(ST.shelly.bat!=null?' · '+t('bat',{v:fmt(ST.shelly.bat,0)}):''),!old(ST.shelly.t,180),old(ST.shelly.t,180)?t('src.old'):t('src.ok')):'')+
     li(t('src.tablet'),ago(ST.tablet?ST.tablet.t:r.t)+(ST.tablet&&ST.tablet.temp!=null?' · '+ST.tablet.temp+' °C':''),!old(ST.tablet?ST.tablet.t:r.t,60),old(ST.tablet?ST.tablet.t:r.t,60)?t('src.old'):t('src.ok'))+
-    li(t('src.data'),'Ekviterm · Teploty · Plyn',true,t('src.ok'));
+    li(t(ST.source==='github'?'src.gh':'src.sheets'),ST.source==='github'?'springbok-mk/topeni-data':'GitHub teď nedostupný nebo nenastavený',ST.source==='github',ST.source==='github'?t('src.ok'):t('src.old'));
   var A=ST.alerts||[];$('#alerts').innerHTML=A.length?A.map(function(a){return '<div class="li"><div class="t"><b>'+esc(a.text)+'</b><small>'+new Date(a.t).toLocaleString(lang==='es'?'es-ES':'cs-CZ')+'</small></div><span class="dot" style="background:var(--warn)"></span></div>'}).join(''):'<p class="muted small" style="margin:4px 0">'+t('none')+'</p>';
   $('#elog').innerHTML=(ST.elog||[]).map(function(x){var d=new Date(x.t),chg=x.wrote!=null,err=/chyb/.test(x.reason);
     return '<div class="li"><span class="num muted" style="width:44px">'+d.getHours()+':'+pad(d.getMinutes())+'</span><div class="t"><b>'+(chg?fmt(x.had,0)+' → '+fmt(x.wrote,0)+' °C':err?esc(x.reason.split(':')[0]):t('unchanged'))+'</b><small>'+t('out').toLowerCase()+' '+fmt(x.out)+' °C · '+t('target',{v:fmt(x.target)})+' · '+esc(x.reason.split(' · ').slice(1).join(' · '))+'</small></div>'+(chg?'<span class="badge ok">'+t('logBadge').ok+'</span>':err?'<span class="badge warn">'+t('logBadge').warn+'</span>':'')+'</div>'}).join('');
   var C=ST.clog||[];$('#clog').innerHTML=C.length?C.map(function(x){return '<div class="li"><div class="t"><b>'+esc(x.what)+'</b><small>'+esc(String(x.who).split('@')[0])+' · '+new Date(x.t).toLocaleString(lang==='es'?'es-ES':'cs-CZ')+'</small></div></div>'}).join(''):'<p class="muted small" style="margin:4px 0">'+t('none')+'</p>';
-  $('#meLine').textContent=t('me',{e:ST._user||''})}
+  $('#meLine').textContent=t('me',{e:ST._user||''});dlRender()}
 function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function loadHistory(){return api('history',{from:ymd(SEASON0),to:ymd(new Date())}).then(function(j){
   HOURS=j.hours.map(function(a){return {t:a[0],out:a[1],room:a[2],sup:a[3],set:a[4],gas:a[5]||0,burn:a[6]||0,starts:a[7]||0,on:a[8]||0,rh:a[9]==null?null:a[9]}});
@@ -998,6 +1013,15 @@ function initLogin(){if(!/apps\.googleusercontent\.com$/.test(CLIENT_ID)){$('#lo
   google.accounts.id.initialize({client_id:CLIENT_ID,callback:onCred,auto_select:true,cancel_on_tap_outside:false,itp_support:true,use_fedcm_for_prompt:true});
   google.accounts.id.renderButton($('#gbtn'),{theme:'outline',size:'large',shape:'pill',text:'signin_with',locale:lang==='es'?'es':'cs'});
   if(!TOKEN)google.accounts.id.prompt()}
+
+var DL_SETS=['kotel','teploty','plyn','plyn_log','intervaly','shelly','tablet','regulace','zmeny'],DL_MONTHLY={plyn:0,zmeny:0};
+function dlRender(){var se=$('#dlSet'),cur0=se.value||'teploty';se.innerHTML=DL_SETS.map(function(k){return '<option value="'+k+'"'+(k===cur0?' selected':'')+'>'+t('ds.'+k)+'</option>'}).join('');
+  var mo=$('#dlMonth'),m0=mo.value,opts=[],d=new Date(),M=t('months');for(var i=0;i<24;i++){var x=new Date(d.getFullYear(),d.getMonth()-i,1);if(x<new Date(2026,9,1))break;var v=x.getFullYear()+'-'+pad(x.getMonth()+1);opts.push('<option value="'+v+'"'+(v===m0?' selected':'')+'>'+M[x.getMonth()]+' '+x.getFullYear()+'</option>')}
+  mo.innerHTML=opts.join('');mo.disabled=DL_MONTHLY[se.value]===0}
+$('#dlSet').addEventListener('change',function(){$('#dlMonth').disabled=DL_MONTHLY[this.value]===0});
+$('#dlBtn').addEventListener('click',function(){var b=this;b.disabled=true;api('csv',{set:$('#dlSet').value,month:$('#dlMonth').value}).then(function(j){b.disabled=false;
+  var blob=new Blob(['﻿'+j.csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=j.name;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000)}).catch(function(e){b.disabled=false;if(e.message!=='unauthorized')toast(t('dl.err')+' '+e.message)})});
 setInterval(refresh,120000);setInterval(function(){if(TOKEN&&!document.hidden)loadHistory().catch(function(){})},900000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh()});
 
