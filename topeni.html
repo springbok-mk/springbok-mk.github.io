@@ -37,7 +37,10 @@ header.top.scrolled{border-bottom-color:var(--line)}
 .brand i{width:30px;height:30px;border-radius:9px;background:var(--heat);display:grid;place-items:center;color:#fff;flex:none}
 .brand small{display:block;font-weight:500;font-size:12px;color:var(--muted);letter-spacing:0;white-space:nowrap}
 .pill{margin-left:auto;font-size:11.5px;font-weight:650;padding:5px 9px;border-radius:999px;background:var(--warn-soft);color:var(--warn);white-space:nowrap}
-@media (max-width:380px){.pill{display:none}.lang{margin-left:auto}}
+@media (max-width:380px){.pill{display:none}.rbtn{margin-left:auto}}
+.rbtn{appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--muted);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
+.rbtn.spin svg{animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 .lang{display:flex;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:2px;flex:none}
 .lang button{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:700;padding:5px 9px;border-radius:999px;cursor:pointer;letter-spacing:.03em}
 .lang button.on{background:var(--ink);color:var(--bg)}
@@ -221,6 +224,7 @@ nav.tabs svg{width:24px;height:24px}
       <div><span data-t="app">Topení</span><small>Zlín · Vitodens 100-W</small></div>
     </div>
     <span class="pill" id="who" style="background:var(--room-soft);color:var(--room)"></span>
+    <button class="rbtn" id="refreshBtn" aria-label="Obnovit"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></button>
     <div class="lang" role="group" aria-label="Jazyk / Idioma"><button data-lang="cs">CZ</button><button data-lang="es">ES</button></div>
   </div>
 </header>
@@ -1056,6 +1060,7 @@ $('#dlSet').addEventListener('change',function(){$('#dlMonth').disabled=DL_MONTH
 $('#dlBtn').addEventListener('click',function(){var b=this;b.disabled=true;api('csv',{set:$('#dlSet').value,month:$('#dlMonth').value}).then(function(j){b.disabled=false;
   var blob=new Blob(['﻿'+j.csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=j.name;document.body.appendChild(a);a.click();
   setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000)}).catch(function(e){b.disabled=false;if(e.message!=='unauthorized')toast(t('dl.err')+' '+e.message)})});
+$('#refreshBtn').addEventListener('click',function(){if(!TOKEN)return;var b=this;b.classList.add('spin');api('state').then(function(j){j.state._user=j.user;applyState(j.state);return loadHistory()}).catch(function(){}).then(function(){b.classList.remove('spin')})});
 setInterval(refresh,30000);setInterval(function(){if(TOKEN&&!document.hidden)loadHistory().catch(function(){})},900000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh()});
 
