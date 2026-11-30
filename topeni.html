@@ -1186,6 +1186,12 @@ $('#refreshBtn').addEventListener('click',function(){if(!TOKEN)return;var b=this
 setInterval(refresh,30000);setInterval(function(){if(TOKEN&&!document.hidden)loadHistory().catch(function(){})},900000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh()});
 
+/* nová verze stránky: GitHub Pages i iPhone drží starou kopii až 10 min → při otevření ověřit a případně načíst znovu */
+var APP_VER='2026-11-30b';
+function checkVer(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(x){
+  var m=/var APP_VER='([^']+)'/.exec(x);if(!m||m[1]===APP_VER)return;var k='topeni-reload-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+  var u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.pathname+u.search+u.hash)}).catch(function(){})}catch(e){}}
+checkVer();document.addEventListener('visibilitychange',function(){if(!document.hidden)checkVer()});
 manRender();setMode(mode);applyLang();go((location.hash||'#'+store.get('tab','prehled')).slice(1));
 try{TOKEN=localStorage.getItem('topeni-sess')}catch(e){}if(TOKEN){$('#loginErr').textContent=t('login.loading');boot()}initLogin();
 var mq=matchMedia('(prefers-color-scheme: dark)');if(mq.addEventListener)mq.addEventListener('change',function(){go(cur)});
