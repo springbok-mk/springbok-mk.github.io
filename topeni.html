@@ -197,6 +197,8 @@ nav.tabs svg{width:24px;height:24px}
 }
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:var(--bg);
   padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;transition:.2s;z-index:9;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.chip.boostchip{background:var(--heat);color:#fff;font-weight:700}
+.actions .btn.dis{opacity:.4}
 .actions .boost{grid-column:1/-1;flex-direction:row;gap:8px}
 .actions .boost.act{background:var(--heat);border-color:var(--heat);color:#fff}.actions .boost.act svg{color:#fff}
 .modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;padding:16px}
@@ -267,7 +269,7 @@ nav.tabs svg{width:24px;height:24px}
       <div class="big num" style="margin-top:10px" id="heroT">—<span>°C</span></div>
       <div class="muted num" style="margin-top:6px" id="heroSub"></div>
       <div class="chips">
-        <span class="chip heat" data-go="statistiky" data-view="room" id="chipB"><svg class="flame" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1.2 3.6 5 5.3 5 10a5 5 0 0 1-10 0c0-2 .9-3.4 1.9-4.4.2 1.9 1.2 2.9 2.4 3.2C10.8 7.6 10.8 4.6 12 2z"/></svg><span id="chipBurner">—</span></span>
+        <span class="chip boostchip" id="chipBoost" style="display:none"></span><span class="chip heat" data-go="statistiky" data-view="room" id="chipB"><svg class="flame" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1.2 3.6 5 5.3 5 10a5 5 0 0 1-10 0c0-2 .9-3.4 1.9-4.4.2 1.9 1.2 2.9 2.4 3.2C10.8 7.6 10.8 4.6 12 2z"/></svg><span id="chipBurner">—</span></span>
         <span class="chip ok" data-t="chip.ekv">Ekviterm ZAP</span>
         <span class="chip eco" data-go="programy" id="nowBlock">Komfort</span>
       </div>
@@ -477,7 +479,7 @@ nav.tabs svg{width:24px;height:24px}
 'use strict';
 /* ================= překlady ================= */
 var I18N={
-cs:{'room.last':'změna v {t}','live.wait':'Živá data z kotle naskočí do minuty',
+cs:{'room.home':'Doma','boost.chip':'BOOST do {u}','src.tabletShort':'Tablet','live.wait':'Živá data z kotle naskočí do minuty',
  'act.boost':'Boost','boost.q':'Zapnout BOOST na 1 hodinu?','boost.sub':'Kotel hodinu topí jako v komfortu ({k} °C) bez ohledu na teplotu z čidla doma. Voda podle křivky, nikdy nad 55 °C. Pak se regulace vrátí sama.','boost.yes':'Zapnout boost','boost.done':'Boost zapnut do {u} – kotel naběhne do pár minut','boost.active':'do {u} · klepnutím zrušíte','boost.off.q':'Zrušit boost?','boost.off.sub':'Regulace se hned vrátí k programu.','boost.off':'Zrušit boost','boost.off.done':'Boost zrušen',
  'man.q':'Zapnout vodu ručně?','man.q.sub':'Ekviterm i program se pozastaví do konce úseku ({u}), pak se regulace vrátí sama.','man.on':'Zapnout ručně','man.off.q':'Vypnout ruční vodu?','man.off.sub':'Regulace se hned vrátí k ekvitermu a programu.','man.off':'Vypnout ruční','man.off.done':'Ruční voda vypnuta – zpět ekviterm',cancel:'Zrušit','act.man.active':'do {u} · {v} °C','man.until':'Platí do konce úseku ({u})',
  'prog.dirty':'Program je změněný, ale zatím neuložený.','prog.discard':'Zahodit','prog.save':'Uložit program…','prog.q':'Opravdu změnit program?','prog.q.sub':'Kotel se podle nového programu začne řídit do pár minut.','prog.yes':'Změnit program','prog.saved':'Program uložen','prog.discarded':'Změny programu zahozeny','prog.leave':'Program zůstal neuložený – uložte ho v Programech',
@@ -528,7 +530,7 @@ app:'Topení',title:'Topení · Zlín',demo:'Ukázka · bez dat','tab.prehled':'
  'kind.m':'Ručně','act.on.active':'Zapnuto ručně do {u} · {v} °C','act.eco.active':'Útlum ručně do {u} · {v} °C','act.cancel':'Zrušeno – zpět podle programu',
  'vc.warn':'ViCare má teď útlum – kotel netopí.','vc.warn2':'Aby aplikace mohla topit, nastavte ve ViCare časový program na celý den „normální“.',
  dayShort:['Po','Út','St','Čt','Pá','So','Ne'],dayLong:['Pondělí','Úterý','Středa','Čtvrtek','Pátek','Sobota','Neděle'],months:['led','úno','bře','dub','kvě','čvn','čvc','srp','zář','říj','lis','pro'],wk:'t. {n}'},
-es:{'room.last':'cambio a las {t}','live.wait':'Los datos en vivo de la caldera llegan en un minuto',
+es:{'room.home':'Casa','boost.chip':'BOOST hasta las {u}','src.tabletShort':'Tablet','live.wait':'Los datos en vivo de la caldera llegan en un minuto',
  'act.boost':'Boost','boost.q':'¿Activar BOOST durante 1 hora?','boost.sub':'La caldera calienta una hora como en confort ({k} °C) sin tener en cuenta el sensor de casa. Agua según la curva, nunca más de 55 °C. Después la regulación vuelve sola.','boost.yes':'Activar boost','boost.done':'Boost activo hasta las {u} – la caldera arranca en unos minutos','boost.active':'hasta las {u} · toca para cancelar','boost.off.q':'¿Cancelar boost?','boost.off.sub':'La regulación vuelve enseguida al horario.','boost.off':'Cancelar boost','boost.off.done':'Boost cancelado',
  'man.q':'¿Encender agua manual?','man.q.sub':'La curva y el horario se pausan hasta el final del tramo ({u}); después la regulación vuelve sola.','man.on':'Encender manual','man.off.q':'¿Apagar agua manual?','man.off.sub':'La regulación vuelve enseguida a la curva y al horario.','man.off':'Apagar manual','man.off.done':'Agua manual apagada – vuelve la curva',cancel:'Cancelar','act.man.active':'hasta {u} · {v} °C','man.until':'Vale hasta el final del tramo ({u})',
  'prog.dirty':'El horario ha cambiado pero aún no está guardado.','prog.discard':'Descartar','prog.save':'Guardar horario…','prog.q':'¿Seguro que quieres cambiar el horario?','prog.q.sub':'La caldera seguirá el nuevo horario en unos minutos.','prog.yes':'Cambiar horario','prog.saved':'Horario guardado','prog.discarded':'Cambios del horario descartados','prog.leave':'El horario sigue sin guardar – guárdalo en Horarios',
@@ -1025,6 +1027,7 @@ function renderLists(){
 /* ================= živá data, přihlášení, ukládání ================= */
 var API_URL='https://script.google.com/macros/s/AKfycbzMTCEipcD1rCjCFnV7S7sewpsq0PTbUPEDnL_uCB6tixkhZvt1zsCCDUIVmY2avtjwEQ/exec',CLIENT_ID='599537816931-5i4aqg2mb18r0pd3rbq3veg6tmi8q6ph.apps.googleusercontent.com';
 var TOKEN=null,ST=null,APPLYING=false,SYNC_T={},BUSY=0;
+function agoS(ms){if(!ms)return '—';var m=Math.max(0,Math.round((Date.now()-ms)/60000));return m<90?m+' min':Math.round(m/60)+' h'}
 function ago(ms){if(!ms)return '';var m=Math.max(0,Math.round((Date.now()-ms)/60000));return m<90?t('ago',{m:m}):t('agoH',{h:Math.round(m/60)})}
 function api(action,extra){var body=JSON.stringify(Object.assign({action:action,session:TOKEN},extra||{}));
   return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body,redirect:'follow'}).then(function(r){return r.json()})
@@ -1073,15 +1076,16 @@ function quick(temp,key){var o=ST&&ST.ctrl&&ST.ctrl.override;if(o&&o.until>Date.
   var u=blockEnd();if(ST){ST.ctrl=ST.ctrl||{};ST.ctrl.override={temp:temp,until:u}}renderQuick();save({override:{temp:temp,until:u}},t(key,{v:fmt(temp,1),u:new Date(u).getHours()+':'+pad(new Date(u).getMinutes())}))}
 function renderQuick(){var o=ST&&ST.ctrl&&ST.ctrl.override,act=o&&o.until>Date.now(),u=act?new Date(o.until):null,hm=u?u.getHours()+':'+pad(u.getMinutes()):'';
   var on=act&&o.temp>=TEMPS.k-.01,eco=act&&!on;var a=$('#actOn'),b=$('#actEco');a.classList.toggle('act',!!on);b.classList.toggle('act',!!eco);b.classList.toggle('eco',!!eco);
-  var bb=$('#actBoost'),ba=boostActive();bb.classList.toggle('act',!!ba);$('span',bb).innerHTML=ba?t('act.boost')+' <small style="display:inline">· '+t('boost.active',{u:hmOf(ba.until)})+'</small>':t('act.boost');
+  var bb=$('#actBoost'),ba=boostActive(),bc=$('#chipBoost');bc.style.display=ba?'':'none';if(ba)bc.textContent=t('boost.chip',{u:hmOf(ba.until)});a.classList.toggle('dis',!!ba);b.classList.toggle('dis',!!ba);bb.classList.toggle('act',!!ba);$('span',bb).innerHTML=ba?t('act.boost')+' <small style="display:inline">· '+t('boost.active',{u:hmOf(ba.until)})+'</small>':t('act.boost');
   var mb=$('#actMan'),ma=manActive(),mc=ma&&ST.ctrl.man;mb.classList.toggle('act',ma);mb.classList.toggle('eco',ma);
   $('span',mb).innerHTML=ma?t('act.man')+'<small>'+t('act.man.active',{u:mc.until?hmOf(mc.until):'∞',v:mc.v})+'</small>':t('act.man');
   $('span',a).innerHTML=on?t('act.on')+'<small>'+t('act.on.active',{u:hm,v:fmt(o.temp,1)})+'</small>':t('act.on');$('span',b).innerHTML=eco?t('act.eco')+'<small>'+t('act.eco.active',{u:hm,v:fmt(o.temp,1)})+'</small>':t('act.eco')}
 function comfortTemp(){return TEMPS.k}
 $('#tkDown').addEventListener('click',function(){tempsStep('k',-1)});$('#tkUp').addEventListener('click',function(){tempsStep('k',1)});
 $('#teDown').addEventListener('click',function(){tempsStep('e',-1)});$('#teUp').addEventListener('click',function(){tempsStep('e',1)});
-$('#actOn').addEventListener('click',function(){quick(comfortTemp(),'act.on.done')});
-$('#actEco').addEventListener('click',function(){quick(TEMPS.e,'act.eco.done')});
+function boostOff(){if(!boostActive())return false;ST.ctrl.boost=null;renderQuick();save({boost:null},t('boost.off.done'));return true}
+$('#actOn').addEventListener('click',function(){if(boostOff())return;quick(comfortTemp(),'act.on.done')});
+$('#actEco').addEventListener('click',function(){if(boostOff())return;quick(TEMPS.e,'act.eco.done')});
 $('#saveCurve').addEventListener('click',function(){save({curve:curve,shift:shift})});
 $('#progOn').addEventListener('change',function(){save({progOn:this.checked})});
 $('#appOn').addEventListener('change',function(){var on=this.checked;save({appOff:!on},t(on?'app.onDone':'app.offDone'))});
@@ -1105,9 +1109,9 @@ function applyState(st){ST=st;APPLYING=true;try{
 }finally{APPLYING=false}}
 function renderLive(){if(!ST)return;var r=ST.room,b=ST.boiler,pl=planNow();
   $('#who').textContent=(ST._user||'').split('@')[0];
-  var sh=r.source==='shelly';$('#heroT').innerHTML=(r.temp!=null?fmt(r.temp,sh?1:0):'—')+'<span>°C</span>';var wh=$('[data-t="room.where"]');if(wh)wh.textContent=t(sh?'room.shelly':'room.where');$('#heroAgo').textContent=sh&&r.t?t('room.last',{t:hmOf(r.t)}):ago(r.t);
+  var sh=r.source==='shelly';$('#heroT').innerHTML=(r.temp!=null?fmt(r.temp,sh?1:0):'—')+'<span>°C</span>';var wh=$('[data-t="room.where"]');if(wh)wh.textContent=t('room.home');$('#heroAgo').textContent=(sh?'Shelly ':t('src.tabletShort')+' ')+agoS(r.t)+' · Viessmann '+agoS(b.t);
   $('#heroSub').textContent=(sh&&r.rh!=null?t('hum',{v:fmt(r.rh,0)})+' · ':'')+(pl&&pl.room!=null?t('target',{v:fmt(pl.room,1)}):pl&&pl.water!=null?t('supply')+' '+pl.water+' °C':pl&&pl.off?t('kind.o'):t('prog.off'));
-  $('#chipBurner').textContent=(b.burner?t('burnOn',{m:fmt(b.modulation||0,0)}):t('burnOff'))+(b.live?'':' · '+ago(b.t));$('#chipB').className='chip '+(b.burner?'heat':'');
+  $('#chipBurner').textContent=(b.burner?t('burnOn',{m:fmt(b.modulation||0,0)}):t('burnOff'));$('#chipB').className='chip '+(b.burner?'heat':'');
   $('#eOut').textContent=fmt(OUT_NOW)+' °C';updateSet();updateChip();renderQuick();
   var c0=ST.ctrl||{},o0=c0.override,wantHeat=(o0&&o0.until>Date.now()&&o0.temp>=TEMPS.k-.01)||c0.progOn||mode==='MAN';$('#vcWarn').style.display=!c0.appOff&&wantHeat&&/EnergySaving|útlum|reduced/i.test(String(b.program||''))?'':'none';
   var since=Date.now()-864e5,n=(ST.alerts||[]).filter(function(a){return a.t>since&&!a.solved}).length;
@@ -1132,10 +1136,9 @@ function loadHistory(){return api('history',{from:ymd(SEASON0),to:ymd(new Date()
   HOURS=j.hours.map(function(a){return {t:a[0],out:a[1],room:a[2],sup:a[3],set:a[4],gas:a[5]||0,burn:a[6]||0,starts:a[7]||0,on:a[8]||0,rh:a[9]==null?null:a[9]}});
   var from=Date.now()-864e5;S24=HOURS.filter(function(h){return h.t>=from&&h.room!=null}).map(function(h){return {t:h.t+1800e3,room:h.room}});
   Q15.at=0;renderTiles('home');renderCharts('home');if(cur==='statistiky')drawStats();if(cur==='programy')renderProg()})}
-function chase(){clearTimeout(chase.t);if(ST&&ST.boiler&&!ST.boiler.live&&(chase.n=(chase.n||0)+1)<=6)chase.t=setTimeout(refresh,15000);else if(ST&&ST.boiler&&ST.boiler.live)chase.n=0}
-function refresh(){if(!TOKEN||BUSY||document.hidden)return;api('state').then(function(j){j.state._user=j.user;applyState(j.state);chase()}).catch(function(){})}
+function refresh(){if(!TOKEN||BUSY||document.hidden)return;api('state').then(function(j){j.state._user=j.user;applyState(j.state)}).catch(function(){})}
 function boot(){$('#loginErr').textContent=t('login.loading');
-  api('state').then(function(j){j.state._user=j.user;applyState(j.state);chase.n=0;chase();$('#login').style.display='none';return loadHistory()})
+  api('state').then(function(j){j.state._user=j.user;applyState(j.state);$('#login').style.display='none';return loadHistory()})
     .catch(function(e){if(e.message!=='unauthorized')$('#loginErr').textContent=t('login.err')+' '+e.message})}
 function logout(reason){if(TOKEN&&reason==='')api('logout').catch(function(){});TOKEN=null;ST=null;try{localStorage.removeItem('topeni-sess')}catch(e){}
   $('#login').style.display='flex';$('#loginErr').textContent=reason==='not allowed'?t('login.denied'):reason?t('login.again'):'';
@@ -1156,7 +1159,7 @@ $('#dlSet').addEventListener('change',function(){$('#dlMonth').disabled=DL_MONTH
 $('#dlBtn').addEventListener('click',function(){var b=this;b.disabled=true;api('csv',{set:$('#dlSet').value,month:$('#dlMonth').value}).then(function(j){b.disabled=false;
   var blob=new Blob(['﻿'+j.csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=j.name;document.body.appendChild(a);a.click();
   setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000)}).catch(function(e){b.disabled=false;if(e.message!=='unauthorized')toast(t('dl.err')+' '+e.message)})});
-$('#refreshBtn').addEventListener('click',function(){if(!TOKEN)return;var b=this;b.classList.add('spin');api('state').then(function(j){j.state._user=j.user;applyState(j.state);chase.n=0;chase();if(!ST.boiler.live)toast(t('live.wait'));return loadHistory()}).catch(function(){}).then(function(){b.classList.remove('spin')})});
+$('#refreshBtn').addEventListener('click',function(){if(!TOKEN)return;var b=this;b.classList.add('spin');api('state').then(function(j){j.state._user=j.user;applyState(j.state);if(!ST.boiler.live)toast(t('live.wait'));return loadHistory()}).catch(function(){}).then(function(){b.classList.remove('spin')})});
 setInterval(refresh,30000);setInterval(function(){if(TOKEN&&!document.hidden)loadHistory().catch(function(){})},900000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh()});
 
