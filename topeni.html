@@ -222,6 +222,29 @@ nav.tabs svg{width:24px;height:24px}
 #gbtn{display:flex;justify-content:center;margin:18px 0 6px;min-height:44px}
 .foot{text-align:center;color:var(--faint);font-size:12px;margin:28px 0 8px}
 .foot a{color:inherit}
+/* telefon (iPhone 13 mini): úvodní stránka i s rychlými akcemi na jednu obrazovku */
+@media (max-width:440px){
+ main{padding:4px 12px 16px}
+ .hero{gap:8px}
+ .hero .main{padding:12px 14px}
+ .hero .big{font-size:50px}
+ .hero .big span{font-size:20px}
+ #heroSub{margin-top:2px!important}
+ #heroT{margin-top:6px!important}
+ .chips{margin-top:8px;gap:5px}
+ .chip{font-size:12px;padding:4px 9px}
+ #tilesHome{gap:8px}
+ #tilesHome .stat{padding:10px 12px 9px}
+ #tilesHome .stat .val{font-size:25px}
+ #tilesHome .stat .sub{font-size:11.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #v-prehled h3{margin:10px 4px 5px}
+ .actions{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+ .actions .btn{flex-direction:column;gap:3px;padding:8px 2px;font-size:11.5px;line-height:1.15;min-height:0}
+ .actions .btn svg{width:20px;height:20px}
+ .actions .boost{grid-column:auto;flex-direction:column}
+ .actions .btn small{font-size:10px}
+ #vcWarn{padding:10px 12px;margin-bottom:8px!important}
+}
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -480,7 +503,7 @@ nav.tabs svg{width:24px;height:24px}
 /* ================= překlady ================= */
 var I18N={
 cs:{'room.home':'Doma','boost.chip':'BOOST do {u}','src.tabletShort':'Tablet','live.wait':'Živá data z kotle naskočí do minuty',
- 'act.boost':'Boost','boost.q':'Zapnout BOOST na 1 hodinu?','boost.sub':'Kotel hodinu topí jako v komfortu ({k} °C) bez ohledu na teplotu z čidla doma. Voda podle křivky, nikdy nad 55 °C. Pak se regulace vrátí sama.','boost.yes':'Zapnout boost','boost.done':'Boost zapnut do {u} – kotel naběhne do pár minut','boost.active':'do {u} · klepnutím zrušíte','boost.off.q':'Zrušit boost?','boost.off.sub':'Regulace se hned vrátí k programu.','boost.off':'Zrušit boost','boost.off.done':'Boost zrušen',
+ 'act.boost':'Boost','boost.q':'Zapnout BOOST na 1 hodinu?','boost.sub':'Kotel hodinu topí jako v komfortu ({k} °C) bez ohledu na teplotu z čidla doma. Voda podle křivky, nikdy nad 55 °C. Pak se regulace vrátí sama.','boost.yes':'Zapnout boost','boost.done':'Boost zapnut do {u} – kotel naběhne do pár minut','boost.active':'do {u}','boost.off.q':'Zrušit boost?','boost.off.sub':'Regulace se hned vrátí k programu.','boost.off':'Zrušit boost','boost.off.done':'Boost zrušen',
  'man.q':'Zapnout vodu ručně?','man.q.sub':'Ekviterm i program se pozastaví do konce úseku ({u}), pak se regulace vrátí sama.','man.on':'Zapnout ručně','man.off.q':'Vypnout ruční vodu?','man.off.sub':'Regulace se hned vrátí k ekvitermu a programu.','man.off':'Vypnout ruční','man.off.done':'Ruční voda vypnuta – zpět ekviterm',cancel:'Zrušit','act.man.active':'do {u} · {v} °C','man.until':'Platí do konce úseku ({u})',
  'prog.dirty':'Program je změněný, ale zatím neuložený.','prog.discard':'Zahodit','prog.save':'Uložit program…','prog.q':'Opravdu změnit program?','prog.q.sub':'Kotel se podle nového programu začne řídit do pár minut.','prog.yes':'Změnit program','prog.saved':'Program uložen','prog.discarded':'Změny programu zahozeny','prog.leave':'Program zůstal neuložený – uložte ho v Programech',
  'vyp.q':'Vypnout ekviterm?','vyp.sub':'Regulace přestane kotel řídit a ten si nechá poslední teplotu vody.','vyp.yes':'Vypnout','err.vi':'Výpadek serveru Viessmann (HTTP {c})','err.n':'{n}× za sebou','err.solved':'vyřešeno – další krok v {t} proběhl','err.open':'zatím nevyřešeno','k.min':'min',
@@ -531,7 +554,7 @@ app:'Topení',title:'Topení · Zlín',demo:'Ukázka · bez dat','tab.prehled':'
  'vc.warn':'ViCare má teď útlum – kotel netopí.','vc.warn2':'Aby aplikace mohla topit, nastavte ve ViCare časový program na celý den „normální“.',
  dayShort:['Po','Út','St','Čt','Pá','So','Ne'],dayLong:['Pondělí','Úterý','Středa','Čtvrtek','Pátek','Sobota','Neděle'],months:['led','úno','bře','dub','kvě','čvn','čvc','srp','zář','říj','lis','pro'],wk:'t. {n}'},
 es:{'room.home':'Casa','boost.chip':'BOOST hasta las {u}','src.tabletShort':'Tablet','live.wait':'Los datos en vivo de la caldera llegan en un minuto',
- 'act.boost':'Boost','boost.q':'¿Activar BOOST durante 1 hora?','boost.sub':'La caldera calienta una hora como en confort ({k} °C) sin tener en cuenta el sensor de casa. Agua según la curva, nunca más de 55 °C. Después la regulación vuelve sola.','boost.yes':'Activar boost','boost.done':'Boost activo hasta las {u} – la caldera arranca en unos minutos','boost.active':'hasta las {u} · toca para cancelar','boost.off.q':'¿Cancelar boost?','boost.off.sub':'La regulación vuelve enseguida al horario.','boost.off':'Cancelar boost','boost.off.done':'Boost cancelado',
+ 'act.boost':'Boost','boost.q':'¿Activar BOOST durante 1 hora?','boost.sub':'La caldera calienta una hora como en confort ({k} °C) sin tener en cuenta el sensor de casa. Agua según la curva, nunca más de 55 °C. Después la regulación vuelve sola.','boost.yes':'Activar boost','boost.done':'Boost activo hasta las {u} – la caldera arranca en unos minutos','boost.active':'hasta {u}','boost.off.q':'¿Cancelar boost?','boost.off.sub':'La regulación vuelve enseguida al horario.','boost.off':'Cancelar boost','boost.off.done':'Boost cancelado',
  'man.q':'¿Encender agua manual?','man.q.sub':'La curva y el horario se pausan hasta el final del tramo ({u}); después la regulación vuelve sola.','man.on':'Encender manual','man.off.q':'¿Apagar agua manual?','man.off.sub':'La regulación vuelve enseguida a la curva y al horario.','man.off':'Apagar manual','man.off.done':'Agua manual apagada – vuelve la curva',cancel:'Cancelar','act.man.active':'hasta {u} · {v} °C','man.until':'Vale hasta el final del tramo ({u})',
  'prog.dirty':'El horario ha cambiado pero aún no está guardado.','prog.discard':'Descartar','prog.save':'Guardar horario…','prog.q':'¿Seguro que quieres cambiar el horario?','prog.q.sub':'La caldera seguirá el nuevo horario en unos minutos.','prog.yes':'Cambiar horario','prog.saved':'Horario guardado','prog.discarded':'Cambios del horario descartados','prog.leave':'El horario sigue sin guardar – guárdalo en Horarios',
  'vyp.q':'¿Apagar la curva?','vyp.sub':'La regulación deja de controlar la caldera, que mantiene la última temperatura del agua.','vyp.yes':'Apagar','err.vi':'Caída del servidor de Viessmann (HTTP {c})','err.n':'{n} veces seguidas','err.solved':'resuelto – el paso de las {t} fue bien','err.open':'aún sin resolver','k.min':'min',
@@ -1076,7 +1099,7 @@ function quick(temp,key){var o=ST&&ST.ctrl&&ST.ctrl.override;if(o&&o.until>Date.
   var u=blockEnd();if(ST){ST.ctrl=ST.ctrl||{};ST.ctrl.override={temp:temp,until:u}}renderQuick();save({override:{temp:temp,until:u}},t(key,{v:fmt(temp,1),u:new Date(u).getHours()+':'+pad(new Date(u).getMinutes())}))}
 function renderQuick(){var o=ST&&ST.ctrl&&ST.ctrl.override,act=o&&o.until>Date.now(),u=act?new Date(o.until):null,hm=u?u.getHours()+':'+pad(u.getMinutes()):'';
   var on=act&&o.temp>=TEMPS.k-.01,eco=act&&!on;var a=$('#actOn'),b=$('#actEco');a.classList.toggle('act',!!on);b.classList.toggle('act',!!eco);b.classList.toggle('eco',!!eco);
-  var bb=$('#actBoost'),ba=boostActive(),bc=$('#chipBoost');bc.style.display=ba?'':'none';if(ba)bc.textContent=t('boost.chip',{u:hmOf(ba.until)});a.classList.toggle('dis',!!ba);b.classList.toggle('dis',!!ba);bb.classList.toggle('act',!!ba);$('span',bb).innerHTML=ba?t('act.boost')+' <small style="display:inline">· '+t('boost.active',{u:hmOf(ba.until)})+'</small>':t('act.boost');
+  var bb=$('#actBoost'),ba=boostActive(),bc=$('#chipBoost');bc.style.display=ba?'':'none';if(ba)bc.textContent=t('boost.chip',{u:hmOf(ba.until)});a.classList.toggle('dis',!!ba);b.classList.toggle('dis',!!ba);bb.classList.toggle('act',!!ba);$('span',bb).innerHTML=ba?t('act.boost')+'<small>'+t('boost.active',{u:hmOf(ba.until)})+'</small>':t('act.boost');
   var mb=$('#actMan'),ma=manActive(),mc=ma&&ST.ctrl.man;mb.classList.toggle('act',ma);mb.classList.toggle('eco',ma);
   $('span',mb).innerHTML=ma?t('act.man')+'<small>'+t('act.man.active',{u:mc.until?hmOf(mc.until):'∞',v:mc.v})+'</small>':t('act.man');
   $('span',a).innerHTML=on?t('act.on')+'<small>'+t('act.on.active',{u:hm,v:fmt(o.temp,1)})+'</small>':t('act.on');$('span',b).innerHTML=eco?t('act.eco')+'<small>'+t('act.eco.active',{u:hm,v:fmt(o.temp,1)})+'</small>':t('act.eco')}
