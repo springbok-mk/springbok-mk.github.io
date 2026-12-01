@@ -1098,7 +1098,7 @@ function openMan(){
   function step(d){v=Math.max(25,Math.min(55,v+d));$('#mmV').textContent=v+' °C'}
   $('#mmDown').addEventListener('click',function(){step(-1)});$('#mmUp').addEventListener('click',function(){step(1)})}
 $('#actMan').addEventListener('click',openMan);
-var HY=0.5;function hyRender(){$('#hyV').textContent=fmt(HY,1)+' °C';var pl=planNow(),c=pl&&pl.room!=null?pl.room:TEMPS.k;$('#hyNote').textContent=t('e.hyst.note',{c:fmt(c,1),c2:fmt(c,1),off:fmt(c+HY,1)})}
+var HY=0.5;function hyRender(){$('#hyV').textContent=fmt(HY,1)+' °C';var pl=planNow(),c=pl&&pl.room!=null?pl.room:TEMPS.k;$('#hyNote').textContent=t('e.hyst.note',{c:fmt(c,1),c2:fmt(c-HY,1),off:fmt(c+HY,1)})}
 function hyStep(d){HY=Math.round(Math.max(0.2,Math.min(2,HY+d))*10)/10;hyRender();hyStep.at=Date.now();clearTimeout(hyStep.t);hyStep.t=setTimeout(function(){save({hyst:HY},t('e.hyst.saved',{v:fmt(HY,1)}))},900)}
 $('#hyDown').addEventListener('click',function(){hyStep(-0.1)});$('#hyUp').addEventListener('click',function(){hyStep(0.1)});
 function boostActive(){var b=ST&&ST.ctrl&&ST.ctrl.boost;return b&&b.until>Date.now()?b:null}
@@ -1206,7 +1206,7 @@ setInterval(refresh,30000);setInterval(function(){if(TOKEN&&!document.hidden)loa
 document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh()});
 
 /* nová verze stránky: GitHub Pages i iPhone drží starou kopii až 10 min → při otevření ověřit a případně načíst znovu */
-var APP_VER='2026-12-01a';
+var APP_VER='2026-12-01b';
 function checkVer(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(x){
   var m=/var APP_VER='([^']+)'/.exec(x);if(!m||m[1]===APP_VER)return;var k='topeni-reload-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
   var u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.pathname+u.search+u.hash)}).catch(function(){})}catch(e){}}
