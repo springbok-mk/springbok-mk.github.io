@@ -447,6 +447,13 @@ nav.tabs svg{width:24px;height:24px}
     </div>
   </div>
 
+  <h3 data-t="e.hyst">Hystereze podle teploty doma</h3>
+  <div class="card">
+    <div class="row between"><span data-t="e.hyst.lbl">Netopit, když je doma tepleji o</span>
+      <div class="stepper" style="gap:10px"><button class="btn round" id="hyDown" aria-label="−0,1 °C">−</button><b class="num" id="hyV">0,5 °C</b><button class="btn round" id="hyUp" aria-label="+0,1 °C">+</button></div></div>
+    <p class="note" style="margin:8px 0 0" id="hyNote"></p>
+  </div>
+
   <h3 data-t="e.room">Korekce podle místnosti</h3>
   <div class="card">
     <label class="switch"><span><b data-t="e.room.on">Zapnout korekci</b><br><small class="muted" data-t="e.room.sub">Za každý stupeň pod cílem přidá přívod. Jen když Shelly nebo tablet měří.</small></span><input type="checkbox" id="roomOn"></label>
@@ -502,7 +509,8 @@ nav.tabs svg{width:24px;height:24px}
 'use strict';
 /* ================= překlady ================= */
 var I18N={
-cs:{'stby':'kotel ve standby – netopí','stby.short':'standby',
+cs:{'e.hyst':'Hystereze podle teploty doma','e.hyst.lbl':'Netopit, když je doma tepleji o','e.hyst.note':'Při cíli {c} °C kotel přestane topit při {off} °C a znovu začne při {c2} °C. Platí pro komfort, útlum i Zapni/Útlum; Boost a ruční voda ji ignorují.','e.hyst.saved':'Hystereze {v} °C uložena',
+ 'stby':'kotel ve standby – netopí','stby.short':'standby',
  'room.home':'Doma','boost.chip':'BOOST do {u}','src.tabletShort':'Tablet','live.wait':'Živá data z kotle naskočí do minuty',
  'act.boost':'Boost','boost.q':'Zapnout BOOST na 1 hodinu?','boost.sub':'Kotel hodinu topí jako v komfortu ({k} °C) bez ohledu na teplotu z čidla doma. Voda podle křivky, nikdy nad 55 °C. Pak se regulace vrátí sama.','boost.yes':'Zapnout boost','boost.done':'Boost zapnut do {u} – kotel naběhne do pár minut','boost.active':'do {u}','boost.off.q':'Zrušit boost?','boost.off.sub':'Regulace se hned vrátí k programu.','boost.off':'Zrušit boost','boost.off.done':'Boost zrušen',
  'man.q':'Zapnout vodu ručně?','man.q.sub':'Ekviterm i program se pozastaví do konce úseku ({u}), pak se regulace vrátí sama.','man.on':'Zapnout ručně','man.off.q':'Vypnout ruční vodu?','man.off.sub':'Regulace se hned vrátí k ekvitermu a programu.','man.off':'Vypnout ruční','man.off.done':'Ruční voda vypnuta – zpět ekviterm',cancel:'Zrušit','act.man.active':'do {u} · {v} °C','man.until':'Platí do konce úseku ({u})',
@@ -554,7 +562,8 @@ app:'Topení',title:'Topení · Zlín',demo:'Ukázka · bez dat','tab.prehled':'
  'kind.m':'Ručně','act.on.active':'Zapnuto ručně do {u} · {v} °C','act.eco.active':'Útlum ručně do {u} · {v} °C','act.cancel':'Zrušeno – zpět podle programu',
  'vc.warn':'ViCare má teď útlum – kotel netopí.','vc.warn2':'Aby aplikace mohla topit, nastavte ve ViCare časový program na celý den „normální“.',
  dayShort:['Po','Út','St','Čt','Pá','So','Ne'],dayLong:['Pondělí','Úterý','Středa','Čtvrtek','Pátek','Sobota','Neděle'],months:['led','úno','bře','dub','kvě','čvn','čvc','srp','zář','říj','lis','pro'],wk:'t. {n}'},
-es:{'stby':'caldera en standby – no calienta','stby.short':'standby',
+es:{'e.hyst':'Histéresis según la temperatura de casa','e.hyst.lbl':'No calentar si en casa hay más de','e.hyst.note':'Con objetivo {c} °C la caldera deja de calentar a {off} °C y vuelve a {c2} °C. Vale para confort, reducido y Encender/Reducido; Boost y agua manual la ignoran.','e.hyst.saved':'Histéresis {v} °C guardada',
+ 'stby':'caldera en standby – no calienta','stby.short':'standby',
  'room.home':'Casa','boost.chip':'BOOST hasta las {u}','src.tabletShort':'Tablet','live.wait':'Los datos en vivo de la caldera llegan en un minuto',
  'act.boost':'Boost','boost.q':'¿Activar BOOST durante 1 hora?','boost.sub':'La caldera calienta una hora como en confort ({k} °C) sin tener en cuenta el sensor de casa. Agua según la curva, nunca más de 55 °C. Después la regulación vuelve sola.','boost.yes':'Activar boost','boost.done':'Boost activo hasta las {u} – la caldera arranca en unos minutos','boost.active':'hasta {u}','boost.off.q':'¿Cancelar boost?','boost.off.sub':'La regulación vuelve enseguida al horario.','boost.off':'Cancelar boost','boost.off.done':'Boost cancelado',
  'man.q':'¿Encender agua manual?','man.q.sub':'La curva y el horario se pausan hasta el final del tramo ({u}); después la regulación vuelve sola.','man.on':'Encender manual','man.off.q':'¿Apagar agua manual?','man.off.sub':'La regulación vuelve enseguida a la curva y al horario.','man.off':'Apagar manual','man.off.done':'Agua manual apagada – vuelve la curva',cancel:'Cancelar','act.man.active':'hasta {u} · {v} °C','man.until':'Vale hasta el final del tramo ({u})',
@@ -1089,6 +1098,9 @@ function openMan(){
   function step(d){v=Math.max(25,Math.min(55,v+d));$('#mmV').textContent=v+' °C'}
   $('#mmDown').addEventListener('click',function(){step(-1)});$('#mmUp').addEventListener('click',function(){step(1)})}
 $('#actMan').addEventListener('click',openMan);
+var HY=0.5;function hyRender(){$('#hyV').textContent=fmt(HY,1)+' °C';var pl=planNow(),c=pl&&pl.room!=null?pl.room:TEMPS.k;$('#hyNote').textContent=t('e.hyst.note',{c:fmt(c,1),c2:fmt(c,1),off:fmt(c+HY,1)})}
+function hyStep(d){HY=Math.round(Math.max(0.2,Math.min(2,HY+d))*10)/10;hyRender();hyStep.at=Date.now();clearTimeout(hyStep.t);hyStep.t=setTimeout(function(){save({hyst:HY},t('e.hyst.saved',{v:fmt(HY,1)}))},900)}
+$('#hyDown').addEventListener('click',function(){hyStep(-0.1)});$('#hyUp').addEventListener('click',function(){hyStep(0.1)});
 function boostActive(){var b=ST&&ST.ctrl&&ST.ctrl.boost;return b&&b.until>Date.now()?b:null}
 $('#actBoost').addEventListener('click',function(){var b=boostActive();
   if(b){modal(t('boost.off.q'),t('boost.off.sub'),t('boost.off'),null,function(){ST.ctrl.boost=null;renderQuick();save({boost:null},t('boost.off.done'))});return}
@@ -1133,6 +1145,7 @@ function applyState(st){ST=st;APPLYING=true;try{
   $('#progOn').checked=!!c.progOn;$('#appOn').checked=!c.appOff;$('#offBanner').style.display=c.appOff?'':'none';
   if(c.vac){vac.by=c.vac.by||vac.by;vac.air=c.vac.air||vac.air;vac.water=c.vac.water||vac.water;$('#vac').checked=!!c.vac.on;if(c.vac.from)$('#vFrom').value=c.vac.from;if(c.vac.to)$('#vTo').value=c.vac.to}
   if(['ZAP','MAN','VYP'].indexOf(e.mode)>=0)setMode(e.mode);
+  if(!hyStep.at||Date.now()-hyStep.at>5000){var h0=Number(c.hyst);HY=h0>=0.2&&h0<=2?h0:0.5}hyRender();
   manRender();vacRender();renderProg();renderLive();if(cur==='ekviterm')drawCurve();
 }finally{APPLYING=false}}
 function renderLive(){if(!ST)return;var r=ST.room,b=ST.boiler,pl=planNow();
@@ -1193,7 +1206,7 @@ setInterval(refresh,30000);setInterval(function(){if(TOKEN&&!document.hidden)loa
 document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh()});
 
 /* nová verze stránky: GitHub Pages i iPhone drží starou kopii až 10 min → při otevření ověřit a případně načíst znovu */
-var APP_VER='2026-11-30d';
+var APP_VER='2026-12-01a';
 function checkVer(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(x){
   var m=/var APP_VER='([^']+)'/.exec(x);if(!m||m[1]===APP_VER)return;var k='topeni-reload-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
   var u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.pathname+u.search+u.hash)}).catch(function(){})}catch(e){}}
