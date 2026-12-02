@@ -283,7 +283,8 @@ nav.tabs svg{width:24px;height:24px}
 <section class="view" id="v-prehled">
   <div class="card" id="vcWarn" style="display:none;margin-bottom:12px;border:2px solid var(--cold)"><b style="color:var(--cold)" data-t="vc.warn">ViCare má teď útlum – kotel netopí.</b><div class="small muted" data-t="vc.warn2">Aby aplikace mohla topit, nastavte ve ViCare časový program na celý den „normální“.</div></div>
   <div class="card" id="manStby" style="display:none;margin-bottom:12px;border:2px solid var(--bad)"><b style="color:var(--bad)" data-t="mst.t">Kotel je vypnutý ručně ve ViCare – netopí.</b><div class="small muted" id="manStbyS"></div></div>
-  <button class="card go" data-go="system" id="offBanner" style="display:none;margin-bottom:12px;border:2px solid var(--bad)"><b style="color:var(--bad)" data-t="app.off.banner">Řízení z aplikace je vypnuté – topení řídíte ručně ve ViCare</b></button>
+  <button class="card go" data-go="system" id="discBanner" style="display:none;margin-bottom:12px;border:2px solid var(--bad);text-align:left"><b style="color:var(--bad)" data-t="disc.banner">Aplikace odpojena – ani nečte data.</b><div class="small muted" id="discSub"></div></button>
+  <button class="card go" data-go="system" id="offBanner" style="display:none;margin-bottom:12px;border:2px solid var(--bad);text-align:left"><b style="color:var(--bad)" data-t="app.off.banner">Kotel je v ručním režimu – ovládejte ho jen přes aplikaci ViCare, ta je teď nadřazená.</b><div class="small muted" data-t="app.off.banner2">Tato aplikace kotel neřídí, data jen čte.</div></button>
   <div class="hero">
     <button class="card main go" data-go="statistiky" data-view="room">
       <div class="row between" style="padding-right:16px">
@@ -475,6 +476,10 @@ nav.tabs svg{width:24px;height:24px}
   <div class="card" style="border:2px solid var(--line)">
     <label class="switch"><span><b data-t="app.on">Řízení kotle aplikací</b><br><small class="muted" data-t="app.on.sub">Vypnuto = aplikace do kotle nic neposílá a topení řídíte ručně ve ViCare. Data se dál zobrazují.</small></span><input type="checkbox" id="appOn" checked></label>
   </div>
+  <div class="card" style="border:2px solid var(--line);margin-top:12px">
+    <b data-t="disc.title">Odpojit aplikaci úplně</b><br><small class="muted" id="discNote" data-t="disc.note">Aplikace pak nic nečte ani neřídí. Data za dobu odpojení nebudou k dispozici. Kotel řídíte jen přes ViCare.</small>
+    <button class="btn" id="discBtn" style="width:100%;margin-top:10px;border-color:var(--bad);color:var(--bad)" data-t="disc.btn">Odpojit aplikaci</button>
+  </div>
   <h3 data-t="dl.title">Stáhnout data</h3>
   <div class="card">
     <div class="grid g2">
@@ -510,7 +515,11 @@ nav.tabs svg{width:24px;height:24px}
 'use strict';
 /* ================= překlady ================= */
 var I18N={
-cs:{'mst.t':'Kotel je vypnutý ručně ve ViCare – netopí.','mst.s':'Regulace ho sama převezme v {u} (konec bloku programu). Hned ho zapnete tlačítkem Boost nebo změnou v aplikaci.','mst.s2':'Regulace ho převezme při změně v aplikaci, nejpozději za 12 h. Hned ho zapnete tlačítkem Boost.',
+cs:{'disc.banner':'Aplikace odpojena – ani nečte data.','disc.sub':'Od {u}. Kotel řídíte jen přes ViCare. Připojit lze v Systému (2× potvrdit).','disc.title':'Odpojit aplikaci úplně','disc.note':'Aplikace pak nic nečte ani neřídí. Data za dobu odpojení nebudou k dispozici. Kotel řídíte jen přes ViCare.','disc.btn':'Odpojit aplikaci','disc.btn.on':'Znovu připojit aplikaci','disc.cont':'Pokračovat',
+ 'disc.off.q1':'Odpojit aplikaci úplně?','disc.off.s1':'Aplikace přestane číst data z kotle, Shelly, tabletu i počasí a přestane kotel řídit. Pokud regulace kotel uspala, nejdřív ho vrátí do topení.','disc.off.q2':'Opravdu odpojit?','disc.off.s2':'Data za dobu odpojení nebudou k dispozici. Kotel pak ovládáte jen přes ViCare.','disc.off.yes':'Ano, odpojit','disc.off.done':'Aplikace odpojena – do minuty přestane číst data',
+ 'disc.on.q1':'Znovu připojit aplikaci?','disc.on.s1':'Aplikace začne znovu číst data a řídit kotel podle programu.','disc.on.q2':'Opravdu připojit?','disc.on.s2':'Do minuty převezme řízení kotle. Data za dobu odpojení chybí.','disc.on.yes':'Ano, připojit','disc.on.done':'Aplikace připojena – do minuty začne číst data a řídit kotel',
+ 'app.off.q':'Vypnout řízení aplikací?','app.off.qs':'Kotel pak ovládáte jen přes ViCare, ta je nadřazená. Aplikace data dál čte. Pokud regulace kotel uspala, vrátí ho do topení.','app.off.yes':'Vypnout řízení','app.on.q':'Zapnout řízení aplikací?','app.on.qs':'Aplikace převezme řízení kotle podle programu.','app.on.yes':'Zapnout řízení','app.off.banner2':'Tato aplikace kotel neřídí, data jen čte.',
+ 'mst.t':'Kotel je vypnutý ručně ve ViCare – netopí.','mst.s':'Regulace ho sama převezme v {u} (konec bloku programu). Hned ho zapnete tlačítkem Boost nebo změnou v aplikaci.','mst.s2':'Regulace ho převezme při změně v aplikaci, nejpozději za 12 h. Hned ho zapnete tlačítkem Boost.',
  'e.hyst':'Hystereze podle teploty doma','e.hyst.lbl':'Netopit, když je doma tepleji o','e.hyst.note':'Při cíli {c} °C kotel přestane topit při {off} °C a znovu začne při {c2} °C. Platí pro komfort, útlum i Zapni/Útlum; Boost a ruční voda ji ignorují.','e.hyst.saved':'Hystereze {v} °C uložena',
  'stby':'kotel ve standby – netopí','stby.short':'standby',
  'room.home':'Doma','boost.chip':'BOOST do {u}','src.tabletShort':'Tablet','live.wait':'Živá data z kotle naskočí do minuty',
@@ -556,7 +565,7 @@ app:'Topení',title:'Topení · Zlín',demo:'Ukázka · bez dat','tab.prehled':'
  'prog.on':'Řídit topení podle programu','prog.on.sub':'Nejdřív nastavte ve ViCare časový program na celý den „normální“.',sysOk:'Vše v pořádku',sysWarn:'{n} upozornění za 24 h',clog:'Poslední změny z aplikace',logout:'Odhlásit',me:'Přihlášen: {e}',
  'src.boiler':'Kotel · Viessmann API','src.out':'Venku · ','src.room':'Doma · tablet klimatizace','src.data':'Data · Google tabulka','src.ok':'v pořádku','src.old':'stará data','none':'nic',
  'act.on.done':'Komfort {v} °C do {u}','act.eco.done':'Útlum {v} °C do {u}','man.saved':'Ruční voda {v} °C do {u} – kotel ji dostane do 2–3 minut',unchanged:'beze změny',
- 'app.offShort':'Aplikace neřídí kotel','app.on':'Řízení kotle aplikací','app.on.sub':'Vypnuto = aplikace do kotle nic neposílá a topení řídíte ručně ve ViCare. Data se dál zobrazují.','app.off.banner':'Řízení z aplikace je vypnuté – topení řídíte ručně ve ViCare',
+ 'app.offShort':'Aplikace neřídí kotel','app.on':'Řízení kotle aplikací','app.on.sub':'Vypnuto = aplikace do kotle nic neposílá a topení řídíte ručně ve ViCare. Data se dál zobrazují.','app.off.banner':'Kotel je v ručním režimu – ovládejte ho jen přes aplikaci ViCare, ta je teď nadřazená.',
  'app.offDone':'Řízení z aplikace vypnuto – kotel řídíte ručně','app.onDone':'Řízení z aplikace zapnuto','room.shelly':'Doma · Shelly H&T',hum:'vlhkost {v} %',bat:'baterie {v} %','src.shelly':'Doma · Shelly H&T','src.tablet':'Doma · tablet klimatizace','hum.l':'Vlhkost doma',
  'dl.title':'Stáhnout data','dl.set':'Data','dl.month':'Měsíc','dl.btn':'Stáhnout CSV','dl.note':'Ze soukromého repozitáře na GitHubu (záloha každých 15 minut). CSV otevře Excel i Numbers.','dl.err':'Stažení se nepovedlo:','dl.all':'celé',
  'ds.kotel':'Kotel (po 15 min)','ds.teploty':'Teploty (po 15 min)','ds.plyn':'Plyn po dnech','ds.plyn_log':'Plyn průběžně','ds.intervaly':'Chod hořáku a topení','ds.shelly':'Shelly H&T','ds.tablet':'Tablet klimatizace','ds.regulace':'Kroky regulace','ds.zmeny':'Změny z aplikace',
@@ -564,7 +573,11 @@ app:'Topení',title:'Topení · Zlín',demo:'Ukázka · bez dat','tab.prehled':'
  'kind.m':'Ručně','act.on.active':'Zapnuto ručně do {u} · {v} °C','act.eco.active':'Útlum ručně do {u} · {v} °C','act.cancel':'Zrušeno – zpět podle programu',
  'vc.warn':'ViCare má teď útlum – kotel netopí.','vc.warn2':'Aby aplikace mohla topit, nastavte ve ViCare časový program na celý den „normální“.',
  dayShort:['Po','Út','St','Čt','Pá','So','Ne'],dayLong:['Pondělí','Úterý','Středa','Čtvrtek','Pátek','Sobota','Neděle'],months:['led','úno','bře','dub','kvě','čvn','čvc','srp','zář','říj','lis','pro'],wk:'t. {n}'},
-es:{'mst.t':'La caldera está apagada manualmente en ViCare – no calienta.','mst.s':'La regulación la retoma a las {u} (fin del bloque del horario). Para encenderla ya: Boost o un cambio en la app.','mst.s2':'La regulación la retoma con un cambio en la app, como máximo en 12 h. Para encenderla ya: Boost.',
+es:{'disc.banner':'App desconectada – no lee datos.','disc.sub':'Desde las {u}. La caldera se controla solo con ViCare. Reconectar en Sistema (confirmar 2×).','disc.title':'Desconectar la app por completo','disc.note':'La app no lee ni controla nada. Los datos del periodo desconectado no estarán disponibles. La caldera se controla solo con ViCare.','disc.btn':'Desconectar la app','disc.btn.on':'Volver a conectar la app','disc.cont':'Continuar',
+ 'disc.off.q1':'¿Desconectar la app por completo?','disc.off.s1':'La app deja de leer datos de la caldera, Shelly, tablet y tiempo, y deja de controlar la caldera. Si la regulación la puso en standby, primero la vuelve a encender.','disc.off.q2':'¿Seguro que desconectar?','disc.off.s2':'Los datos del periodo desconectado no estarán disponibles. La caldera se controla solo con ViCare.','disc.off.yes':'Sí, desconectar','disc.off.done':'App desconectada – en un minuto deja de leer datos',
+ 'disc.on.q1':'¿Volver a conectar la app?','disc.on.s1':'La app vuelve a leer datos y a controlar la caldera según el horario.','disc.on.q2':'¿Seguro que conectar?','disc.on.s2':'En un minuto retoma el control. Faltan los datos del periodo desconectado.','disc.on.yes':'Sí, conectar','disc.on.done':'App conectada – en un minuto vuelve a leer datos y controlar',
+ 'app.off.q':'¿Desactivar el control por la app?','app.off.qs':'La caldera se controla solo con ViCare, que manda. La app sigue leyendo datos. Si la regulación la puso en standby, la vuelve a encender.','app.off.yes':'Desactivar control','app.on.q':'¿Activar el control por la app?','app.on.qs':'La app retoma el control según el horario.','app.on.yes':'Activar control','app.off.banner2':'Esta app no controla la caldera, solo lee datos.',
+ 'mst.t':'La caldera está apagada manualmente en ViCare – no calienta.','mst.s':'La regulación la retoma a las {u} (fin del bloque del horario). Para encenderla ya: Boost o un cambio en la app.','mst.s2':'La regulación la retoma con un cambio en la app, como máximo en 12 h. Para encenderla ya: Boost.',
  'e.hyst':'Histéresis según la temperatura de casa','e.hyst.lbl':'No calentar si en casa hay más de','e.hyst.note':'Con objetivo {c} °C la caldera deja de calentar a {off} °C y vuelve a {c2} °C. Vale para confort, reducido y Encender/Reducido; Boost y agua manual la ignoran.','e.hyst.saved':'Histéresis {v} °C guardada',
  'stby':'caldera en standby – no calienta','stby.short':'standby',
  'room.home':'Casa','boost.chip':'BOOST hasta las {u}','src.tabletShort':'Tablet','live.wait':'Los datos en vivo de la caldera llegan en un minuto',
@@ -610,7 +623,7 @@ app:'Calefacción',title:'Calefacción · Zlín',demo:'Demo · sin datos','tab.p
  'prog.on':'Controlar la calefacción con el horario','prog.on.sub':'Primero pon en ViCare el horario en «normal» todo el día.',sysOk:'Todo en orden',sysWarn:'{n} avisos en 24 h',clog:'Últimos cambios desde la app',logout:'Cerrar sesión',me:'Sesión: {e}',
  'src.boiler':'Caldera · Viessmann API','src.out':'Exterior · ','src.room':'Casa · tablet del aire','src.data':'Datos · hoja de Google','src.ok':'correcto','src.old':'datos antiguos','none':'nada',
  'act.on.done':'Confort {v} °C hasta {u}','act.eco.done':'Reducido {v} °C hasta {u}','man.saved':'Agua manual {v} °C hasta {u} – la caldera la recibe en 2–3 minutos',unchanged:'sin cambios',
- 'app.offShort':'La app no controla','app.on':'Control de la caldera desde la app','app.on.sub':'Apagado = la app no envía nada a la caldera y la controlas a mano en ViCare. Los datos se siguen mostrando.','app.off.banner':'El control desde la app está apagado – la calefacción se controla a mano en ViCare',
+ 'app.offShort':'La app no controla','app.on':'Control de la caldera desde la app','app.on.sub':'Apagado = la app no envía nada a la caldera y la controlas a mano en ViCare. Los datos se siguen mostrando.','app.off.banner':'La caldera está en modo manual – contrólala solo con la app ViCare, que ahora manda.',
  'app.offDone':'Control desde la app apagado – controlas la caldera a mano','app.onDone':'Control desde la app encendido','room.shelly':'Casa · Shelly H&T',hum:'humedad {v} %',bat:'batería {v} %','src.shelly':'Casa · Shelly H&T','src.tablet':'Casa · tablet del aire','hum.l':'Humedad en casa',
  'dl.title':'Descargar datos','dl.set':'Datos','dl.month':'Mes','dl.btn':'Descargar CSV','dl.note':'Del repositorio privado en GitHub (copia cada 15 minutos). El CSV se abre en Excel o Numbers.','dl.err':'No se pudo descargar:','dl.all':'todo',
  'ds.kotel':'Caldera (cada 15 min)','ds.teploty':'Temperaturas (cada 15 min)','ds.plyn':'Gas por días','ds.plyn_log':'Gas continuo','ds.intervaly':'Quemador y calefacción','ds.shelly':'Shelly H&T','ds.tablet':'Tablet del aire','ds.regulace':'Pasos de la regulación','ds.zmeny':'Cambios desde la app',
@@ -1066,7 +1079,8 @@ var API_URL='https://script.google.com/macros/s/AKfycbzMTCEipcD1rCjCFnV7S7sewpsq
 var TOKEN=null,ST=null,APPLYING=false,SYNC_T={},BUSY=0;
 function agoS(ms){if(!ms)return '—';var m=Math.max(0,Math.round((Date.now()-ms)/60000));return m<90?m+' min':Math.round(m/60)+' h'}
 function stby(b){return b&&!b.burner&&(b.setpoint===0||/vypnuto|standby/i.test(String(b.mode||'')))}
-function manStby(){var b=ST&&ST.boiler,l=ST&&ST.elog&&ST.elog[0];return !!(b&&stby(b)&&l&&/vypnutý ručně ve ViCare/.test(l.reason||''))}
+function manStby(){var b=ST&&ST.boiler,l=ST&&ST.elog&&ST.elog[0];if(!b||!stby(b))return false;if(b.live)return !!b.manualStby;return !!(l&&/vypnutý ručně ve ViCare/.test(l.reason||''))}
+function disc(){var d=ST&&ST.ctrl&&ST.ctrl.disconnected;return d&&d.at?d:null}
 function ago(ms){if(!ms)return '';var m=Math.max(0,Math.round((Date.now()-ms)/60000));return m<90?t('ago',{m:m}):t('agoH',{h:Math.round(m/60)})}
 function api(action,extra){var body=JSON.stringify(Object.assign({action:action,session:TOKEN},extra||{}));
   return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body,redirect:'follow'}).then(function(r){return r.json()})
@@ -1131,7 +1145,12 @@ $('#actOn').addEventListener('click',function(){if(boostOff())return;quick(comfo
 $('#actEco').addEventListener('click',function(){if(boostOff())return;quick(TEMPS.e,'act.eco.done')});
 $('#saveCurve').addEventListener('click',function(){save({curve:curve,shift:shift})});
 $('#progOn').addEventListener('change',function(){save({progOn:this.checked})});
-$('#appOn').addEventListener('change',function(){var on=this.checked;save({appOff:!on},t(on?'app.onDone':'app.offDone'))});
+$('#appOn').addEventListener('change',function(){var el=this,on=el.checked;el.checked=!on;
+  modal(t(on?'app.on.q':'app.off.q'),t(on?'app.on.qs':'app.off.qs'),t(on?'app.on.yes':'app.off.yes'),null,function(){el.checked=on;if(ST&&ST.ctrl)ST.ctrl.appOff=!on;renderLive();save({appOff:!on},t(on?'app.onDone':'app.offDone'))})});
+$('#discBtn').addEventListener('click',function(){var on=!!disc();
+  modal(t(on?'disc.on.q1':'disc.off.q1'),t(on?'disc.on.s1':'disc.off.s1'),t('disc.cont'),null,function(){
+    setTimeout(function(){modal(t(on?'disc.on.q2':'disc.off.q2'),t(on?'disc.on.s2':'disc.off.s2'),t(on?'disc.on.yes':'disc.off.yes'),null,function(){
+      if(ST&&ST.ctrl)ST.ctrl.disconnected=on?null:{at:Date.now()};renderLive();save({disconnected:!on},t(on?'disc.on.done':'disc.off.done'))})},250)})});
 $('#logoutBtn').addEventListener('click',function(){logout('');try{google.accounts.id.disableAutoSelect()}catch(e){}});
 function planNow(){if(!ST)return null;var c=ST.ctrl||{},now=Date.now(),today=ymd(new Date());
   var v=c.vac;if(v&&v.on&&v.from&&v.to&&today>=v.from){var b=new Date(v.to+'T12:00:00');b.setDate(b.getDate()-1);if(today<ymd(b))return v.by==='water'?{water:v.water}:{room:v.air}}
@@ -1146,7 +1165,7 @@ function applyState(st){ST=st;APPLYING=true;try{
   var c=st.ctrl||{};if(c.man&&c.man.v)man.v=c.man.v;
   if(PDIRTY&&store.get('temps',null)){TEMPS=store.get('temps',TEMPS)}else if(c.temps)TEMPS={k:c.temps.k,e:c.temps.e};else if(c.prog){var mx=0,mn=99;c.prog.forEach(function(d){d.forEach(function(sg){if(sg.temp!=null){mx=Math.max(mx,sg.temp);mn=Math.min(mn,sg.temp)}})});if(mx>mn){TEMPS={k:mx,e:mn}}}
   if(c.prog&&c.prog.length===7&&!BUSY&&!PDIRTY)prog=c.prog.map(function(d){return d.map(function(x){var k=x.k||(x.temp==null?'o':Math.abs(x.temp-TEMPS.k)<.01?'k':Math.abs(x.temp-TEMPS.e)<.01?'e':'m');return {s:x.s,k:k,temp:k==='k'?TEMPS.k:k==='e'?TEMPS.e:k==='o'?null:x.temp}})});tempsRender();
-  $('#progOn').checked=!!c.progOn;$('#appOn').checked=!c.appOff;$('#offBanner').style.display=c.appOff?'':'none';
+  $('#progOn').checked=!!c.progOn;$('#appOn').checked=!c.appOff;
   if(c.vac){vac.by=c.vac.by||vac.by;vac.air=c.vac.air||vac.air;vac.water=c.vac.water||vac.water;$('#vac').checked=!!c.vac.on;if(c.vac.from)$('#vFrom').value=c.vac.from;if(c.vac.to)$('#vTo').value=c.vac.to}
   if(['ZAP','MAN','VYP'].indexOf(e.mode)>=0)setMode(e.mode);
   if(!hyStep.at||Date.now()-hyStep.at>5000){var h0=Number(c.hyst);HY=h0>=0.2&&h0<=2?h0:0.5}hyRender();
@@ -1160,7 +1179,10 @@ function renderLive(){if(!ST)return;var r=ST.room,b=ST.boiler,pl=planNow();
   $('#chipBurner').textContent=(b.burner?t('burnOn',{m:fmt(b.modulation||0,0)}):t('burnOff'));$('#chipB').className='chip '+(b.burner?'heat':'');
   $('#eOut').textContent=fmt(OUT_NOW)+' °C';updateSet();updateChip();renderQuick();
   var c0=ST.ctrl||{},o0=c0.override,wantHeat=(o0&&o0.until>Date.now()&&o0.temp>=TEMPS.k-.01)||c0.progOn||mode==='MAN';var vcBad=!c0.appOff&&wantHeat&&!stby(b)&&/útlum|reduced/i.test(String(b.program||''));if(!vcBad)VC_SINCE=0;else if(!VC_SINCE)VC_SINCE=Date.now();$('#vcWarn').style.display=vcBad&&Date.now()-VC_SINCE>=15*60e3?'':'none';
-  var ms0=!c0.appOff&&manStby();$('#manStby').style.display=ms0?'':'none';if(ms0){var o1=c0.override,u1=o1&&o1.until>Date.now()?o1.until:c0.progOn?blockEnd(true):0;$('#manStbyS').textContent=u1?t('mst.s',{u:hmOf(u1)}):t('mst.s2')}
+  var dc=disc();$('#discBanner').style.display=dc?'':'none';if(dc)$('#discSub').textContent=t('disc.sub',{u:hmOf(dc.at)});
+  $('#offBanner').style.display=!dc&&c0.appOff?'':'none';$('#discBtn').textContent=t(dc?'disc.btn.on':'disc.btn');$('#appOn').disabled=!!dc;
+  if(dc)$('#vcWarn').style.display='none';
+  var ms0=!dc&&!c0.appOff&&manStby();$('#manStby').style.display=ms0?'':'none';if(ms0){var o1=c0.override,u1=o1&&o1.until>Date.now()?o1.until:c0.progOn?blockEnd(true):0;$('#manStbyS').textContent=u1?t('mst.s',{u:hmOf(u1)}):t('mst.s2')}
   var since=Date.now()-864e5,n=(ST.alerts||[]).filter(function(a){return a.t>since&&!a.solved}).length;
   $('#sysShort').textContent=n?t('sysWarn',{n:n}):t('sysOk')+' · '+t('src.boiler').split(' ·')[0]+' '+ago(b.t);$('#sysDot').style.background=n?'var(--warn)':'var(--ok)';
   renderTiles('home');if(cur==='statistiky')renderTiles('stats');renderSys()}
@@ -1212,7 +1234,7 @@ setInterval(refresh,30000);setInterval(function(){if(TOKEN&&!document.hidden)loa
 document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh()});
 
 /* nová verze stránky: GitHub Pages i iPhone drží starou kopii až 10 min → při otevření ověřit a případně načíst znovu */
-var APP_VER='2026-12-02a';
+var APP_VER='2026-12-02b';
 function checkVer(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(x){
   var m=/var APP_VER='([^']+)'/.exec(x);if(!m||m[1]===APP_VER)return;var k='topeni-reload-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
   var u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.pathname+u.search+u.hash)}).catch(function(){})}catch(e){}}
