@@ -198,7 +198,7 @@ nav.tabs svg{width:24px;height:24px}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:var(--bg);
   padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;transition:.2s;z-index:9;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
 .chip.boostchip{background:var(--heat);color:#fff;font-weight:700}
-.actions .btn.dis{opacity:.4}
+.actions .btn.dis{opacity:.4}.actions .btn.off{opacity:.35;filter:grayscale(1)}
 .actions .boost{grid-column:1/-1;flex-direction:row;gap:8px}
 .actions .boost.act{background:var(--heat);border-color:var(--heat);color:#fff}.actions .boost.act svg{color:#fff}
 .modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;padding:16px}
@@ -515,7 +515,7 @@ nav.tabs svg{width:24px;height:24px}
 'use strict';
 /* ================= překlady ================= */
 var I18N={
-cs:{'disc.banner':'Aplikace odpojena – ani nečte data.','disc.sub':'Od {u}. Kotel řídíte jen přes ViCare. Připojit lze v Systému (2× potvrdit).','disc.title':'Odpojit aplikaci úplně','disc.note':'Aplikace pak nic nečte ani neřídí. Data za dobu odpojení nebudou k dispozici. Kotel řídíte jen přes ViCare.','disc.btn':'Odpojit aplikaci','disc.btn.on':'Znovu připojit aplikaci','disc.cont':'Pokračovat',
+cs:{'q.off':'Aplikace teď kotel neřídí – ovládejte ho ve ViCare, nebo zapněte řízení v Systému.','q.disc':'Aplikace je odpojená – nejdřív ji v Systému znovu připojte.','disc.banner':'Aplikace odpojena – ani nečte data.','disc.sub':'Od {u}. Kotel řídíte jen přes ViCare. Připojit lze v Systému (2× potvrdit).','disc.title':'Odpojit aplikaci úplně','disc.note':'Aplikace pak nic nečte ani neřídí. Data za dobu odpojení nebudou k dispozici. Kotel řídíte jen přes ViCare.','disc.btn':'Odpojit aplikaci','disc.btn.on':'Znovu připojit aplikaci','disc.cont':'Pokračovat',
  'disc.off.q1':'Odpojit aplikaci úplně?','disc.off.s1':'Aplikace přestane číst data z kotle, Shelly, tabletu i počasí a přestane kotel řídit. Pokud regulace kotel uspala, nejdřív ho vrátí do topení.','disc.off.q2':'Opravdu odpojit?','disc.off.s2':'Data za dobu odpojení nebudou k dispozici. Kotel pak ovládáte jen přes ViCare.','disc.off.yes':'Ano, odpojit','disc.off.done':'Aplikace odpojena – do minuty přestane číst data',
  'disc.on.q1':'Znovu připojit aplikaci?','disc.on.s1':'Aplikace začne znovu číst data a řídit kotel podle programu.','disc.on.q2':'Opravdu připojit?','disc.on.s2':'Do minuty převezme řízení kotle. Data za dobu odpojení chybí.','disc.on.yes':'Ano, připojit','disc.on.done':'Aplikace připojena – do minuty začne číst data a řídit kotel',
  'app.off.q':'Vypnout řízení aplikací?','app.off.qs':'Kotel pak ovládáte jen přes ViCare, ta je nadřazená. Aplikace data dál čte. Pokud regulace kotel uspala, vrátí ho do topení.','app.off.yes':'Vypnout řízení','app.on.q':'Zapnout řízení aplikací?','app.on.qs':'Aplikace převezme řízení kotle podle programu.','app.on.yes':'Zapnout řízení','app.off.banner2':'Tato aplikace kotel neřídí, data jen čte.',
@@ -573,7 +573,7 @@ app:'Topení',title:'Topení · Zlín',demo:'Ukázka · bez dat','tab.prehled':'
  'kind.m':'Ručně','act.on.active':'Zapnuto ručně do {u} · {v} °C','act.eco.active':'Útlum ručně do {u} · {v} °C','act.cancel':'Zrušeno – zpět podle programu',
  'vc.warn':'ViCare má teď útlum – kotel netopí.','vc.warn2':'Aby aplikace mohla topit, nastavte ve ViCare časový program na celý den „normální“.',
  dayShort:['Po','Út','St','Čt','Pá','So','Ne'],dayLong:['Pondělí','Úterý','Středa','Čtvrtek','Pátek','Sobota','Neděle'],months:['led','úno','bře','dub','kvě','čvn','čvc','srp','zář','říj','lis','pro'],wk:'t. {n}'},
-es:{'disc.banner':'App desconectada – no lee datos.','disc.sub':'Desde las {u}. La caldera se controla solo con ViCare. Reconectar en Sistema (confirmar 2×).','disc.title':'Desconectar la app por completo','disc.note':'La app no lee ni controla nada. Los datos del periodo desconectado no estarán disponibles. La caldera se controla solo con ViCare.','disc.btn':'Desconectar la app','disc.btn.on':'Volver a conectar la app','disc.cont':'Continuar',
+es:{'q.off':'La app ahora no controla la caldera – use ViCare o active el control en Sistema.','q.disc':'La app está desconectada – primero vuelva a conectarla en Sistema.','disc.banner':'App desconectada – no lee datos.','disc.sub':'Desde las {u}. La caldera se controla solo con ViCare. Reconectar en Sistema (confirmar 2×).','disc.title':'Desconectar la app por completo','disc.note':'La app no lee ni controla nada. Los datos del periodo desconectado no estarán disponibles. La caldera se controla solo con ViCare.','disc.btn':'Desconectar la app','disc.btn.on':'Volver a conectar la app','disc.cont':'Continuar',
  'disc.off.q1':'¿Desconectar la app por completo?','disc.off.s1':'La app deja de leer datos de la caldera, Shelly, tablet y tiempo, y deja de controlar la caldera. Si la regulación la puso en standby, primero la vuelve a encender.','disc.off.q2':'¿Seguro que desconectar?','disc.off.s2':'Los datos del periodo desconectado no estarán disponibles. La caldera se controla solo con ViCare.','disc.off.yes':'Sí, desconectar','disc.off.done':'App desconectada – en un minuto deja de leer datos',
  'disc.on.q1':'¿Volver a conectar la app?','disc.on.s1':'La app vuelve a leer datos y a controlar la caldera según el horario.','disc.on.q2':'¿Seguro que conectar?','disc.on.s2':'En un minuto retoma el control. Faltan los datos del periodo desconectado.','disc.on.yes':'Sí, conectar','disc.on.done':'App conectada – en un minuto vuelve a leer datos y controlar',
  'app.off.q':'¿Desactivar el control por la app?','app.off.qs':'La caldera se controla solo con ViCare, que manda. La app sigue leyendo datos. Si la regulación la puso en standby, la vuelve a encender.','app.off.yes':'Desactivar control','app.on.q':'¿Activar el control por la app?','app.on.qs':'La app retoma el control según el horario.','app.on.yes':'Activar control','app.off.banner2':'Esta app no controla la caldera, solo lee datos.',
@@ -1080,6 +1080,7 @@ var TOKEN=null,ST=null,APPLYING=false,SYNC_T={},BUSY=0;
 function agoS(ms){if(!ms)return '—';var m=Math.max(0,Math.round((Date.now()-ms)/60000));return m<90?m+' min':Math.round(m/60)+' h'}
 function stby(b){return b&&!b.burner&&(b.setpoint===0||/vypnuto|standby/i.test(String(b.mode||'')))}
 function manStby(){var b=ST&&ST.boiler,l=ST&&ST.elog&&ST.elog[0];if(!b||!stby(b))return false;if(b.live)return !!b.manualStby;return !!(l&&/vypnutý ručně ve ViCare/.test(l.reason||''))}
+function ctlOff(){var c=ST&&ST.ctrl;return !!(c&&(c.appOff||disc()))}
 function disc(){var d=ST&&ST.ctrl&&ST.ctrl.disconnected;return d&&d.at?d:null}
 function ago(ms){if(!ms)return '';var m=Math.max(0,Math.round((Date.now()-ms)/60000));return m<90?t('ago',{m:m}):t('agoH',{h:Math.round(m/60)})}
 function api(action,extra){var body=JSON.stringify(Object.assign({action:action,session:TOKEN},extra||{}));
@@ -1119,7 +1120,8 @@ $('#actMan').addEventListener('click',openMan);
 var HY=0.5;function hyRender(){$('#hyV').textContent=fmt(HY,1)+' °C';var pl=planNow(),c=pl&&pl.room!=null?pl.room:TEMPS.k;$('#hyNote').textContent=t('e.hyst.note',{c:fmt(c,1),c2:fmt(c-HY,1),off:fmt(c+HY,1)})}
 function hyStep(d){HY=Math.round(Math.max(0.2,Math.min(2,HY+d))*10)/10;hyRender();hyStep.at=Date.now();clearTimeout(hyStep.t);hyStep.t=setTimeout(function(){save({hyst:HY},t('e.hyst.saved',{v:fmt(HY,1)}))},900)}
 $('#hyDown').addEventListener('click',function(){hyStep(-0.1)});$('#hyUp').addEventListener('click',function(){hyStep(0.1)});
-function boostActive(){var b=ST&&ST.ctrl&&ST.ctrl.boost;return b&&b.until>Date.now()?b:null}
+function boostActive(){var b=ST&&ST.ctrl&&ST.ctrl.boost;return !ctlOff()&&b&&b.until>Date.now()?b:null}
+document.querySelector('.actions').addEventListener('click',function(e){var bt=e.target.closest('button');if(!bt||bt.dataset.go||!ctlOff())return;e.stopPropagation();e.preventDefault();toast(t(disc()?'q.disc':'q.off'))},true);
 $('#actBoost').addEventListener('click',function(){var b=boostActive();
   if(b){modal(t('boost.off.q'),t('boost.off.sub'),t('boost.off'),null,function(){ST.ctrl.boost=null;renderQuick();save({boost:null},t('boost.off.done'))});return}
   modal(t('boost.q'),t('boost.sub',{k:fmt(TEMPS.k,1)}),t('boost.yes'),null,function(){var u=Date.now()+3600e3;if(ST){ST.ctrl=ST.ctrl||{};ST.ctrl.boost={until:u}}renderQuick();save({boost:true},t('boost.done',{u:hmOf(u)}))})});
@@ -1131,7 +1133,8 @@ function segAt(d,m){var segs=prog[d],i=0;while(i+1<segs.length&&segs[i+1].s<=m)i
 function nextBoundary(){var n=new Date(),d=(n.getDay()+6)%7,m=n.getHours()*60+n.getMinutes(),i=segAt(d,m),end=segEnd(d,i);var x=new Date(n);x.setHours(0,0,0,0);return x.getTime()+end*60000}
 function quick(temp,key){var o=ST&&ST.ctrl&&ST.ctrl.override;if(o&&o.until>Date.now()&&Math.abs(o.temp-temp)<.01){ST.ctrl.override=null;renderQuick();save({override:null},t('act.cancel'));return}
   var u=blockEnd();if(ST){ST.ctrl=ST.ctrl||{};ST.ctrl.override={temp:temp,until:u}}renderQuick();save({override:{temp:temp,until:u}},t(key,{v:fmt(temp,1),u:new Date(u).getHours()+':'+pad(new Date(u).getMinutes())}))}
-function renderQuick(){var o=ST&&ST.ctrl&&ST.ctrl.override,act=o&&o.until>Date.now(),u=act?new Date(o.until):null,hm=u?u.getHours()+':'+pad(u.getMinutes()):'';
+function renderQuick(){var co=ctlOff();['#actOn','#actEco','#actMan','#actBoost'].forEach(function(s){$(s).classList.toggle('off',co)});
+  var o=ST&&ST.ctrl&&ST.ctrl.override,act=!co&&o&&o.until>Date.now(),u=act?new Date(o.until):null,hm=u?u.getHours()+':'+pad(u.getMinutes()):'';
   var on=act&&o.temp>=TEMPS.k-.01,eco=act&&!on;var a=$('#actOn'),b=$('#actEco');a.classList.toggle('act',!!on);b.classList.toggle('act',!!eco);b.classList.toggle('eco',!!eco);
   var bb=$('#actBoost'),ba=boostActive(),bc=$('#chipBoost');bc.style.display=ba?'':'none';if(ba)bc.textContent=t('boost.chip',{u:hmOf(ba.until)});a.classList.toggle('dis',!!ba);b.classList.toggle('dis',!!ba);bb.classList.toggle('act',!!ba);$('span',bb).innerHTML=ba?t('act.boost')+'<small>'+t('boost.active',{u:hmOf(ba.until)})+'</small>':t('act.boost');
   var mb=$('#actMan'),ma=manActive(),mc=ma&&ST.ctrl.man;mb.classList.toggle('act',ma);mb.classList.toggle('eco',ma);
@@ -1234,7 +1237,7 @@ setInterval(refresh,30000);setInterval(function(){if(TOKEN&&!document.hidden)loa
 document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh()});
 
 /* nová verze stránky: GitHub Pages i iPhone drží starou kopii až 10 min → při otevření ověřit a případně načíst znovu */
-var APP_VER='2026-12-02b';
+var APP_VER='2026-12-02c';
 function checkVer(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(x){
   var m=/var APP_VER='([^']+)'/.exec(x);if(!m||m[1]===APP_VER)return;var k='topeni-reload-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
   var u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.pathname+u.search+u.hash)}).catch(function(){})}catch(e){}}
