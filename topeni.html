@@ -533,7 +533,7 @@ app:'Topení',title:'Topení · Zlín',demo:'Ukázka · bez dat','tab.prehled':'
  'chip.burner':'Hořák hoří · 34 %','chip.ekv':'Ekviterm ZAP',out:'Venku','out.sub':'MET Norway · záloha',supply:'Voda – skutečnost','supply.sub':'nastavení 42 °C',gasToday:'Plyn dnes','gasToday.sub':'včera 2,6 m³',
  burnToday:'Hořák dnes','burnToday.sub':'14 startů',quick:'Rychlé akce','act.on':'Zapni','act.eco':'Útlum','act.tune':'Laď program','act.man':'Voda ručně','act.on.toast':'Komfort až do dalšího úseku programu','act.eco.toast':'Útlum až do dalšího úseku programu',
  last24:'Posledních 24 hodin',room:'Místnost',setp:'Voda – nastavení','sys.short':'1 upozornění · venkovní teplota ze zálohy','demo.note':'Ukázka: všechna čísla jsou vymyšlená a tlačítka nic nemění.',
- 'p.14':'14 dní + dnes','p.month':'Tento měsíc','p.season':'Celá sezóna','g.q':'15 min','g.h':'Hodiny','chart.res':'Rozlišení grafu','q.max':'Po 15 minutách jde zobrazit nejvýš 7 dní – rozsah zkrácen.','q.load':'Načítám 15minutová data…','g.d':'Dny','g.w':'Týdny','g.m':'Měsíce',
+ 'p.14':'14 dní + dnes','p.month':'Tento měsíc','p.season':'Celá sezóna','g.q':'15 min','g.h':'Hodiny','chart.res':'Rozlišení grafu','g.x':'1 min','q.max':'Po 15 minutách jde zobrazit nejvýš 7 dní – rozsah zkrácen.','q.load':'Načítám 15minutová data…','g.d':'Dny','g.w':'Týdny','g.m':'Měsíce',
  'k.gas':'Plyn celkem','k.cost':'Náklady','k.price':'Kč/m³','k.dd':'Na denostupeň','k.dd.sub':'spotřeba bez vlivu počasí','k.burn':'Hořák hořel',days:'{n} dní',rate:'{r} m³ za hodinu hoření',
  gasUse:'Spotřeba plynu','gasM3':'Plyn (m³)',outAvg:'Průměr venku',summary:'Souhrn','col.p.q':'Čas','col.p.h':'Hodina','col.p.d':'Den','col.p.w':'Týden','col.p.m':'Měsíc','col.gas':'Plyn m³','col.burn':'Hoření h','col.out':'Venku Ø °C','col.rate':'m³/h hoření',total:'Celkem',
  runtime:'Doba chodu',showOn:'Zobrazit dobu zapnutí topení','showOn.sub':'od 6. 11. je topení zapnuté 24 h denně',burned:'Hořák hořel',heatOn:'Topení zapnuto',
@@ -591,7 +591,7 @@ app:'Calefacción',title:'Calefacción · Zlín',demo:'Demo · sin datos','tab.p
  'chip.burner':'Quemador encendido · 34 %','chip.ekv':'Curva ACTIVA',out:'Exterior','out.sub':'MET Norway · respaldo',supply:'Agua – real','supply.sub':'consigna 42 °C',gasToday:'Gas hoy','gasToday.sub':'ayer 2,6 m³',
  burnToday:'Quemador hoy','burnToday.sub':'14 arranques',quick:'Acciones rápidas','act.on':'Encender','act.eco':'Reducido','act.tune':'Ajustar horario','act.man':'Agua manual','act.on.toast':'Confort hasta el siguiente tramo','act.eco.toast':'Reducido hasta el siguiente tramo',
  last24:'Últimas 24 horas',room:'Interior',setp:'Agua – consigna','sys.short':'1 aviso · temperatura exterior de respaldo','demo.note':'Demo: todos los números son inventados y los botones no cambian nada.',
- 'p.14':'14 días + hoy','p.month':'Este mes','p.season':'Toda la temporada','g.q':'15 min','g.h':'Horas','q.max':'Cada 15 minutos se pueden mostrar como máximo 7 días – rango acortado.','q.load':'Cargando datos de 15 minutos…','g.d':'Días','g.w':'Semanas','g.m':'Meses',
+ 'p.14':'14 días + hoy','p.month':'Este mes','p.season':'Toda la temporada','g.x':'1 min','g.q':'15 min','g.h':'Horas','q.max':'Cada 15 minutos se pueden mostrar como máximo 7 días – rango acortado.','q.load':'Cargando datos de 15 minutos…','g.d':'Días','g.w':'Semanas','g.m':'Meses',
  'k.gas':'Gas total','k.cost':'Coste','k.price':'CZK/m³','k.dd':'Por grado-día','k.dd.sub':'consumo sin efecto del tiempo','k.burn':'Quemador',days:'{n} días',rate:'{r} m³ por hora de quemador',
  gasUse:'Consumo de gas','gasM3':'Gas (m³)',outAvg:'Media exterior',summary:'Resumen','col.p.q':'Hora','col.p.h':'Hora','col.p.d':'Día','col.p.w':'Semana','col.p.m':'Mes','col.gas':'Gas m³','col.burn':'Quemador h','col.out':'Ext. Ø °C','col.rate':'m³/h quem.',total:'Total',
  runtime:'Tiempo de funcionamiento',showOn:'Mostrar tiempo de calefacción encendida','showOn.sub':'desde el 6/11 la calefacción está encendida 24 h',burned:'Quemador',heatOn:'Calefacción encendida',
@@ -741,7 +741,7 @@ function isoWeek(d){var x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDa
 function qKey(d){return ymd(d)+' '+pad(d.getHours())+':'+pad(Math.floor(d.getMinutes()/15)*15)}
 function bucketKey(d){if(gran==='q')return qKey(d);if(gran==='h')return ymd(d)+' '+pad(d.getHours());if(gran==='d')return ymd(d);if(gran==='w'){var m=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7));return ymd(m)}return d.getFullYear()+'-'+pad(d.getMonth()+1)}
 function bucketLabel(k,long){var M=t('months');
-  if(gran==='q'){var p=k.split(' '),dd=p[0].split('-');return long?Number(dd[2])+'. '+Number(dd[1])+'. '+p[1]:p[1]}
+  if(gran==='q'||gran==='x'){var p=k.split(' '),dd=p[0].split('-');return long?Number(dd[2])+'. '+Number(dd[1])+'. '+p[1]:p[1]}
   if(gran==='h'){var p=k.split(' ');var dd=p[0].split('-');return long?Number(dd[2])+'. '+Number(dd[1])+'. '+p[1]+':00':p[1]+'h'}
   if(gran==='d'){var q=k.split('-');return Number(q[2])+'. '+Number(q[1])+'.'}
   if(gran==='w'){var w=new Date(k+'T12:00:00');return long?t('wk',{n:isoWeek(w)})+' ('+w.getDate()+'. '+(w.getMonth()+1)+'.)':t('wk',{n:isoWeek(w)})}
@@ -753,6 +753,12 @@ function aggregate(){var f=new Date($('#dFrom').value+'T00:00:00'),to=new Date($
 var Q15={rows:[],f:0,t:0,busy:false};
 function sod(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
 function q15Covers(r){return Q15.f<=sod(r[0]).getTime()&&Q15.t>=sod(r[1]).getTime()&&Date.now()-Q15.at<900e3}
+var M1={rows:[],f:0,t:0,busy:false,at:0};
+function fineCovers(g,r){if(g==='q')return q15Covers(r);return M1.f<=sod(r[0]).getTime()&&M1.t>=sod(r[1]).getTime()&&Date.now()-M1.at<120e3}
+function loadFine(g,r){if(g==='q')return loadQ15(r);if(M1.busy||!TOKEN)return;var f=sod(r[0]),to=sod(r[1]);M1.busy=true;
+  api('history',{from:ymd(f),to:ymd(to),step:1}).then(function(j){
+    M1={rows:j.hours.map(function(a){return {t:a[0],out:a[1],room:a[2],sup:a[3],set:a[4],gas:a[5]||0,gap:a[10]||0,burn:a[6]||0,starts:a[7]||0,on:a[8]||0,rh:a[9]==null?null:a[9]}}),f:f.getTime(),t:to.getTime(),at:Date.now(),busy:false};
+    renderCharts('home')}).catch(function(){M1.busy=false})}
 // 15minutová data pro graf na úvodní stránce (nejvýš 7 dní); po načtení překreslí grafy
 function loadQ15(r){if(Q15.busy||!TOKEN)return;var f=sod(r[0]),to=sod(r[1]);Q15.busy=true;
   api('history',{from:ymd(f),to:ymd(to),step:15}).then(function(j){
@@ -804,11 +810,11 @@ function unitOf(k){return k==='burn'&&burnMin()?t('k.min'):SER[k].u}
 function decOf(k){return k==='burn'&&burnMin()?0:(SER[k].d!=null?SER[k].d:1)}
 function sv(b,k){switch(k){case 'out':return b.out;case 'room':return b.room;case 'hum':return b.hum;case 'sup':return b.sup;case 'set':return b.set;case 'gas':return b.gas;case 'burn':return burnMin()?b.burn:b.burn/60;
   case 'starts':return b.starts;case 'dd':return b.dd;case 'gpdd':return b.dd>.05?b.gas/b.dd:null;case 'rate':return b.burn>0?b.gas/(b.burn/60):null}return null}
-function gKey(d,g){if(g==='q')return qKey(d);if(g==='h')return ymd(d)+' '+pad(d.getHours());if(g==='d')return ymd(d);if(g==='w'){var m=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7));return ymd(m)}return d.getFullYear()+'-'+pad(d.getMonth()+1)}
+function gKey(d,g){if(g==='x')return ymd(d)+' '+pad(d.getHours())+':'+pad(d.getMinutes());if(g==='q')return qKey(d);if(g==='h')return ymd(d)+' '+pad(d.getHours());if(g==='d')return ymd(d);if(g==='w'){var m=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7));return ymd(m)}return d.getFullYear()+'-'+pad(d.getMonth()+1)}
 function gLabel(k,g,long){var keep=gran;gran=g;var r=bucketLabel(k,long);gran=keep;return r}
-function bucketize(r,g){var map={},order=[],ddw=g==='q'?96:24;(g==='q'?Q15.rows:HOURS).forEach(function(h){if(h.t<r[0].getTime()||h.t>r[1].getTime())return;var k=gKey(new Date(h.t),g),b=map[k];
-    if(!b){b=map[k]={k:k,gas:0,burn:0,starts:0,dd:0,outS:0,roomS:0,supS:0,setS:0,setN:0,n:0,nR:0,nS:0,hS:0,hN:0};order.push(k)}
-    b.gas+=h.gas+(g==='q'||g==='h'?0:h.gap||0);b.burn+=h.burn;b.starts+=h.starts;if(h.out!=null){b.dd+=Math.max(0,20-h.out)/ddw;b.outS+=h.out;b.n++}if(h.room!=null){b.roomS+=h.room;b.nR++}if(h.sup!=null){b.supS+=h.sup;b.nS++}if(h.set!=null){b.setS+=h.set;b.setN++}if(h.rh!=null){b.hS+=h.rh;b.hN++}});
+function bucketize(r,g){var map={},order=[],ddw=g==='q'||g==='x'?96:24;(g==='q'?Q15.rows:g==='x'?M1.rows:HOURS).forEach(function(h){if(h.t<r[0].getTime()||h.t>r[1].getTime())return;var k=gKey(new Date(h.t),g),b=map[k];
+    if(!b){b=map[k]={k:k,t:h.t,gas:0,burn:0,starts:0,dd:0,outS:0,roomS:0,supS:0,setS:0,setN:0,n:0,nR:0,nS:0,hS:0,hN:0};order.push(k)}
+    b.gas+=h.gas+(g==='q'||g==='h'||g==='x'?0:h.gap||0);b.burn+=h.burn;b.starts+=h.starts;if(h.out!=null){b.dd+=Math.max(0,20-h.out)/ddw;b.outS+=h.out;b.n++}if(h.room!=null){b.roomS+=h.room;b.nR++}if(h.sup!=null){b.supS+=h.sup;b.nS++}if(h.set!=null){b.setS+=h.set;b.setN++}if(h.rh!=null){b.hS+=h.rh;b.hN++}});
   return order.map(function(k){var b=map[k];b.out=b.n?b.outS/b.n:null;b.room=b.nR?b.roomS/b.nR:null;b.sup=b.nS?b.supS/b.nS:null;b.set=b.setN?b.setS/b.setN:null;b.hum=b.hN?b.hS/b.hN:null;return b})}
 function autoGran(r){var days=(r[1]-r[0])/864e5;return days<=2.1?'h':days<=62?'d':'w'}
 function multiChart(svg,tip,rows,keys,g){
@@ -817,6 +823,8 @@ function multiChart(svg,tip,rows,keys,g){
   var temps=keys.filter(function(k){return SER[k].k==='t'}),others=keys.filter(function(k){return SER[k].k!=='t'}),bars=others.filter(function(k){return SER[k].k==='b'});
   var rightAxis=temps.length&&others.length===1,L=cp?50:40,R=rightAxis?(cp?62:44):10,plotW=W-L-R,bw=plotW/n;
   var X=function(i){return L+i*bw+bw/2};
+  var tx=g==='x'&&n>1,t0=tx?rows[0].t:0,t1=tx?rows[n-1].t:1;
+  if(tx){X=function(i){return L+(rows[i].t-t0)/((t1-t0)||1)*plotW};bw=Math.max(1.6,plotW/((t1-t0)/60e3+1))}
   var scale={};others.forEach(function(k){var mx=0;rows.forEach(function(b){var v=sv(b,k);if(v!=null&&v>mx)mx=v});scale[k]=(mx||1)*1.12});
   var lo=0,hi=1;if(temps.length){lo=Infinity;hi=-Infinity;temps.forEach(function(k){rows.forEach(function(b){var v=sv(b,k);if(v!=null){lo=Math.min(lo,v);hi=Math.max(hi,v)}})});lo=Math.floor(lo/5)*5;hi=Math.ceil(hi/5)*5;if(hi-lo<10)hi=lo+10}
   var YT=function(v){return T+(hi-v)/(hi-lo)*(H-T-B)},YO=function(k,v){return T+(1-v/scale[k])*(H-T-B)};
@@ -825,17 +833,21 @@ function multiChart(svg,tip,rows,keys,g){
     var lv=temps.length?hi-(hi-lo)*q/4:scale[axisK]*(1-q/4);txt(svg,L-6,y+4,temps.length?Math.round(lv)+'°':(lv<1?fmt(lv,2):lv<10?fmt(lv,1):Math.round(lv)),'end');
     if(rightAxis){var rk=others[0],rv=scale[rk]*(1-q/4);txt(svg,W-R+6,y+4,rv<1?fmt(rv,2):rv<10?fmt(rv,1):String(Math.round(rv)),'start','fill:'+css(SER[rk].c))}}
   if(!temps.length&&others.length===1)txt(svg,L,T-3,unitOf(axisK),'start','font-weight:600');
-  var every=Math.max(1,Math.ceil(n/(cp?5:9)));rows.forEach(function(b,i){if(i%every===0)txt(svg,X(i),H-(cp?10:8),gLabel(b.k,g),'middle')});
-  var gw=bw*.72,bwi=bars.length?gw/bars.length:0;
+  if(tx){var multi=new Date(t0).toDateString()!==new Date(t1).toDateString(),nt=cp?4:6;for(var q2=0;q2<=nt;q2++){var tt=new Date(t0+(t1-t0)*q2/nt);
+      txt(svg,L+plotW*q2/nt,H-(cp?10:8),(multi?tt.getDate()+'.'+(tt.getMonth()+1)+'. ':'')+pad(tt.getHours())+':'+pad(tt.getMinutes()),q2===0?'start':q2===nt?'end':'middle')}}
+  else{var every=Math.max(1,Math.ceil(n/(cp?5:9)));rows.forEach(function(b,i){if(i%every===0)txt(svg,X(i),H-(cp?10:8),gLabel(b.k,g),'middle')})}
+  var gw=tx?Math.max(1.6,bw*.9):bw*.72,bwi=bars.length?gw/bars.length:0;
   bars.forEach(function(k,j){rows.forEach(function(b,i){var v=sv(b,k);if(v==null||v<=0)return;var y=YO(k,v),x=X(i)-gw/2+j*bwi;
     el('rect',{x:x,y:y,width:Math.max(.8,bwi-(bars.length>1?1:0)),height:H-B-y,rx:Math.min(4,bwi/3),fill:css(SER[k].c),opacity:.9},svg)})});
-  function line(k,Yf,dash,w){var d='',pen=false;rows.forEach(function(b,i){var v=sv(b,k);if(v==null){pen=false;return}d+=(pen?'L':'M')+X(i).toFixed(1)+' '+Yf(v).toFixed(1);pen=true});
+  function line(k,Yf,dash,w){var d='',pen=false;rows.forEach(function(b,i){var v=sv(b,k);if(v==null){if(!tx)pen=false;return}d+=(pen?'L':'M')+X(i).toFixed(1)+' '+Yf(v).toFixed(1);pen=true});
     el('path',{d:d,fill:'none',stroke:css(SER[k].c),'stroke-width':w||2.2,'stroke-linejoin':'round','stroke-linecap':'round','stroke-dasharray':dash||''},svg);
     if(n<=40&&!dash)rows.forEach(function(b,i){var v=sv(b,k);if(v!=null)el('circle',{cx:X(i),cy:Yf(v),r:cp?4:2.8,fill:css(SER[k].c)},svg)})}
   others.filter(function(k){return SER[k].k==='r'}).forEach(function(k){line(k,function(v){return YO(k,v)},'',2.4)});
   temps.forEach(function(k){line(k,YT,SER[k].dash,k==='set'?1.8:2.4)});
   var cross=el('line',{y1:T,y2:H-B,stroke:css('--faint'),opacity:0},svg),hit=el('rect',{x:L,y:T,width:plotW,height:H-T-B,fill:'transparent'},svg);
-  function mv(ev){var rr=svg.getBoundingClientRect(),cx=(ev.touches?ev.touches[0].clientX:ev.clientX)-rr.left,i=Math.floor((cx/rr.width*W-L)/bw);if(i<0||i>=n)return;var b=rows[i];
+  function mv(ev){var rr=svg.getBoundingClientRect(),cx=(ev.touches?ev.touches[0].clientX:ev.clientX)-rr.left,i=Math.floor((cx/rr.width*W-L)/bw);
+    if(tx){var px=cx/rr.width*W,best=0,bd=Infinity;for(var j=0;j<n;j++){var dd=Math.abs(X(j)-px);if(dd<bd){bd=dd;best=j}}i=best}
+    if(i<0||i>=n)return;var b=rows[i];
     cross.setAttribute('x1',X(i));cross.setAttribute('x2',X(i));cross.setAttribute('opacity',1);
     tip.innerHTML='<b>'+gLabel(b.k,g,true)+'</b>'+keys.map(function(k){var v=sv(b,k),S=SER[k];return '<br><span class="sw" style="background:var('+S.c+')"></span>'+t(S.l)+': '+(v==null?'—':fmt(v,decOf(k))+' '+unitOf(k))}).join('');
     tip.style.left=Math.max(90,Math.min(rr.width-90,X(i)/W*rr.width))+'px';tip.style.top='14px';tip.style.opacity=1}
@@ -850,15 +862,15 @@ function renderCharts(a){var box=$(a==='home'?'#chartsHome':'#chartsStats');if(!
     var title=c.s.length?c.s.slice(0,3).map(function(k){return t(SER[k].l)}).join(' · ')+(c.s.length>3?' …':''):t('chart.new');
     var head='<div class="chead"><b>'+title+'</b>';
     var r=c.p==='sel'?periodRange('sel'):periodRange(c.p),g=a==='stats'?gran:(c.g||autoGran(r));
-    if(a==='home'){head+='<select class="gsel" aria-label="'+t('chart.res')+'">'+['q','h','d','w','m'].map(function(x){return '<option value="'+x+'"'+(x===g?' selected':'')+'>'+t('g.'+x)+'</option>'}).join('')+'</select>';
+    if(a==='home'){head+='<select class="gsel" aria-label="'+t('chart.res')+'">'+['x','q','h','d','w','m'].map(function(x){return '<option value="'+x+'"'+(x===g?' selected':'')+'>'+t('g.'+x)+'</option>'}).join('')+'</select>';
       head+='<select class="psel">'+['d1'].concat(PERIODS).map(function(p){return '<option value="'+p+'"'+(p===c.p?' selected':'')+'>'+plabel(p)+'</option>'}).join('')+'</select>';
       head+='<button class="x" aria-label="'+t('chart.rm')+'" title="'+t('chart.rm')+'">×</button>'}
     head+='</div>';
     card.innerHTML=head+'<div class="chartbox"><svg class="chart" role="img"></svg><div class="tip"></div></div><div class="schips">'+
       SER_ORDER.map(function(k){var S=SER[k];return '<button class="schip'+(c.s.indexOf(k)>=0?' on':'')+'" data-k="'+k+'"><i style="background:var('+S.c+')"></i>'+t(S.l)+'</button>'}).join('')+'</div>';
     box.appendChild(card);
-    if(g==='q'&&a==='home'){if(r[1]-r[0]>7*864e5)r=[new Date(r[1].getTime()-7*864e5),r[1]];
-      if(!q15Covers(r)){var sv=$('svg',card);sv.setAttribute('viewBox','0 0 640 250');txt(sv,320,125,t('q.load'),'middle');loadQ15(r)}
+    if((g==='q'||g==='x')&&a==='home'){if(r[1]-r[0]>7*864e5)r=[new Date(r[1].getTime()-7*864e5),r[1]];
+      if(!fineCovers(g,r)){var sv=$('svg',card);sv.setAttribute('viewBox','0 0 640 250');txt(sv,320,125,t('q.load'),'middle');loadFine(g,r)}
       else multiChart($('svg',card),$('.tip',card),bucketize(r,g),c.s,g)}
     else multiChart($('svg',card),$('.tip',card),bucketize(r,g),c.s,g);
     $$('.schip',card).forEach(function(b){b.addEventListener('click',function(){var cf=chGet(a),k=b.dataset.k,arr=cf[ix].s,at=arr.indexOf(k);if(at>=0)arr.splice(at,1);else arr.push(k);arr.sort(function(x,y){return SER_ORDER.indexOf(x)-SER_ORDER.indexOf(y)});chSet(a,cf)})});
@@ -1252,7 +1264,7 @@ setInterval(refresh,30000);setInterval(function(){if(TOKEN&&!document.hidden)loa
 document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh()});
 
 /* nová verze stránky: GitHub Pages i iPhone drží starou kopii až 10 min → při otevření ověřit a případně načíst znovu */
-var APP_VER='2026-12-02f';
+var APP_VER='2026-12-02g';
 function checkVer(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(x){
   var m=/var APP_VER='([^']+)'/.exec(x);if(!m||m[1]===APP_VER)return;var k='topeni-reload-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
   var u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.pathname+u.search+u.hash)}).catch(function(){})}catch(e){}}
