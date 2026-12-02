@@ -177,6 +177,12 @@ tfoot td{font-weight:700;border-top:1px solid var(--line);background:var(--card)
 .cfg.off .r2{opacity:.45}
 .stat .lbl em{font-style:normal;color:var(--faint)}
 #cfgHome,#cfgStats{margin-top:6px}
+.seglist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.seglist button{appearance:none;font:inherit;flex:1 1 auto;min-width:92px;min-height:44px;padding:6px 10px;border-radius:12px;border:1px solid var(--line);border-left:6px solid var(--kc);background:var(--card2);color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;gap:1px;cursor:pointer;text-align:left}
+.seglist button b{font-size:14px;font-variant-numeric:tabular-nums}.seglist button span{font-size:12.5px;color:var(--muted)}
+.seglist button.on{background:var(--kc);border-color:var(--kc);color:#fff;box-shadow:var(--shadow)}.seglist button.on span{color:#fff;opacity:.9}
+.segtimes{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:10px}.segtimes .stepper b{font-size:18px;min-width:64px}
+.segtimes button:disabled{opacity:.35;pointer-events:none}
 .selinfo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;margin-top:12px}
 @media (max-width:600px){svg.chart text{font-size:19px}svg.chart text.seglbl{font-size:18px}}
 .stepper{display:flex;align-items:center;gap:6px}
@@ -377,6 +383,7 @@ nav.tabs svg{width:24px;height:24px}
       </div>
     </div>
     <div class="chartbox" style="margin-top:6px"><svg class="chart" id="chProg" viewBox="0 0 640 300" role="img" style="touch-action:none"></svg><div class="tip" id="tipProg"></div></div>
+    <div class="seglist" id="segList"></div>
     <label class="switch" style="margin-top:8px"><span><span data-t="prog.room">Zobrazit naměřenou teplotu doma</span><br><small class="muted" data-t="prog.room.sub">aktuálně a zpětně posledních 24 hodin (Shelly)</small></span><input type="checkbox" id="progRoom"></label>
     <div class="card savebar" id="progBar"><b data-t="prog.dirty">Program je změněný, ale zatím neuložený.</b>
       <div class="acts"><button class="btn" id="progDiscard" data-t="prog.discard">Zahodit</button><button class="btn primary" id="progSave" data-t="prog.save">Uložit program…</button></div></div>
@@ -384,6 +391,10 @@ nav.tabs svg{width:24px;height:24px}
     <div class="selinfo">
       <div><div class="muted small" data-t="prog.sel">Vybraný úsek</div><div class="num" style="font-size:18px;font-weight:700" id="selTime">—</div></div>
       <div class="stepper"><button class="btn round" id="tDown" aria-label="−0,5 °C">−</button><b class="num" id="selTemp">—</b><button class="btn round" id="tUp" aria-label="+0,5 °C">+</button></div>
+    </div>
+    <div class="segtimes" id="segTimes">
+      <div><div class="muted small" data-t="prog.from">Začátek</div><div class="stepper"><button class="btn round" data-w="s" data-d="-15" aria-label="−15 min">−</button><b class="num" id="selFrom">—</b><button class="btn round" data-w="s" data-d="15" aria-label="+15 min">+</button></div></div>
+      <div><div class="muted small" data-t="prog.to">Konec</div><div class="stepper"><button class="btn round" data-w="e" data-d="-15" aria-label="−15 min">−</button><b class="num" id="selTo">—</b><button class="btn round" data-w="e" data-d="15" aria-label="+15 min">+</button></div></div>
     </div>
     <div class="seg kinds" id="kinds" style="margin-top:10px"><button data-v="k" data-t="kind.k">Komfort</button><button data-v="e" data-t="kind.e">Útlum</button><button data-v="m" data-t="kind.m">Ručně</button><button data-v="o" data-t="kind.o">Vypnuto</button></div>
   </div>
@@ -537,8 +548,8 @@ app:'Topení',title:'Topení · Zlín',demo:'Ukázka · bez dat','tab.prehled':'
  'k.gas':'Plyn celkem','k.cost':'Náklady','k.price':'Kč/m³','k.dd':'Na denostupeň','k.dd.sub':'spotřeba bez vlivu počasí','k.burn':'Hořák hořel',days:'{n} dní',rate:'{r} m³ za hodinu hoření',
  gasUse:'Spotřeba plynu','gasM3':'Plyn (m³)',outAvg:'Průměr venku',summary:'Souhrn','col.p.q':'Čas','col.p.h':'Hodina','col.p.d':'Den','col.p.w':'Týden','col.p.m':'Měsíc','col.gas':'Plyn m³','col.burn':'Hoření h','col.out':'Venku Ø °C','col.rate':'m³/h hoření',total:'Celkem',
  runtime:'Doba chodu',showOn:'Zobrazit dobu zapnutí topení','showOn.sub':'od 6. 11. je topení zapnuté 24 h denně',burned:'Hořák hořel',heatOn:'Topení zapnuto',
- 'kind.k':'Komfort','kind.e':'Útlum','kind.o':'Vypnuto','prog.help':'Čáru mezi úseky táhněte do stran pro změnu času, úsek táhněte nahoru a dolů pro změnu teploty. Klepnutím úsek vyberete, + ho rozdělí, − smaže.',
- 'prog.sel':'Vybraný úsek','tpl.work':'Pracovní den','tpl.home':'Home office','tpl.wknd':'Víkend',copyAll:'Kopírovat tento den na Po–Pá',copied:'Zkopírováno na pracovní dny',tplDone:'Šablona použita',
+ 'kind.k':'Komfort','kind.e':'Útlum','kind.o':'Vypnuto','prog.help':'Čáru mezi úseky táhněte do stran pro změnu času, úsek táhněte nahoru a dolů pro změnu teploty. Klepnutím úsek vyberete (nebo v seznamu pod grafem), + ho rozdělí, − smaže. Začátek a konec vybraného úseku jde posouvat i tlačítky po 15 min.',
+ 'prog.sel':'Vybraný úsek','prog.from':'Začátek','prog.to':'Konec','tpl.work':'Pracovní den','tpl.home':'Home office','tpl.wknd':'Víkend',copyAll:'Kopírovat tento den na Po–Pá',copied:'Zkopírováno na pracovní dny',tplDone:'Šablona použita',
  vac:'Dovolená','vac.title':'Režim dovolené','vac.sub':'Po celou dobu drží zvolenou teplotu, den před návratem se vrátí běžný program.','vac.by':'Během dovolené držet','vac.air':'Vzduch doma (Shelly)','vac.water':'Vodu v topení','vac.note.air':'Regulace bude upravovat vodu tak, aby Shelly doma ukazovalo tuto teplotu (5–22 °C).','vac.note.water':'Kotel dostane pevně tuto teplotu vody bez ohledu na počasí (25–55 °C, víc než 55 °C nejde).',from:'Od',to:'Do','vac.on':'Dovolená naplánována – jen ukázka','vac.off':'Dovolená zrušena',
  'prog.note':'Programy řídí naše regulace. Časový program ve ViCare se nastaví na celý den normální, aby se plány nepraly.',minSeg:'Úsek už nejde zmenšit',lastSeg:'Den musí mít aspoň jeden úsek',
  'm.on':'ZAP','m.test':'Zkušební','m.off':'VYP','e.now':'Teď venku (průměr −3 h…+2 h)','e.gets':'Kotel má nastaveno','e.noreg':'bez regulace','e.curve':'Topná křivka','e.drag':'Tažením bodů nahoru a dolů křivku upravíte',
@@ -595,8 +606,8 @@ app:'Calefacción',title:'Calefacción · Zlín',demo:'Demo · sin datos','tab.p
  'k.gas':'Gas total','k.cost':'Coste','k.price':'CZK/m³','k.dd':'Por grado-día','k.dd.sub':'consumo sin efecto del tiempo','k.burn':'Quemador',days:'{n} días',rate:'{r} m³ por hora de quemador',
  gasUse:'Consumo de gas','gasM3':'Gas (m³)',outAvg:'Media exterior',summary:'Resumen','col.p.q':'Hora','col.p.h':'Hora','col.p.d':'Día','col.p.w':'Semana','col.p.m':'Mes','col.gas':'Gas m³','col.burn':'Quemador h','col.out':'Ext. Ø °C','col.rate':'m³/h quem.',total:'Total',
  runtime:'Tiempo de funcionamiento',showOn:'Mostrar tiempo de calefacción encendida','showOn.sub':'desde el 6/11 la calefacción está encendida 24 h',burned:'Quemador',heatOn:'Calefacción encendida',
- 'kind.k':'Confort','kind.e':'Reducido','kind.o':'Apagado','prog.help':'Arrastra la línea entre tramos a los lados para cambiar la hora y el tramo arriba o abajo para la temperatura. Toca un tramo para elegirlo; + lo divide, − lo borra.',
- 'prog.sel':'Tramo seleccionado','tpl.work':'Día laboral','tpl.home':'Teletrabajo','tpl.wknd':'Fin de semana',copyAll:'Copiar este día a lun–vie',copied:'Copiado a los días laborables',tplDone:'Plantilla aplicada',
+ 'kind.k':'Confort','kind.e':'Reducido','kind.o':'Apagado','prog.help':'Arrastra la línea entre tramos a los lados para cambiar la hora y el tramo arriba o abajo para la temperatura. Toca un tramo para elegirlo (o en la lista bajo el gráfico); + lo divide, − lo borra. El inicio y el fin del tramo elegido se mueven también con botones de 15 min.',
+ 'prog.sel':'Tramo seleccionado','prog.from':'Inicio','prog.to':'Fin','tpl.work':'Día laboral','tpl.home':'Teletrabajo','tpl.wknd':'Fin de semana',copyAll:'Copiar este día a lun–vie',copied:'Copiado a los días laborables',tplDone:'Plantilla aplicada',
  vac:'Vacaciones','vac.title':'Modo vacaciones','vac.sub':'Mantiene la temperatura elegida todo el tiempo; el día antes de volver vuelve el horario normal.','vac.by':'Durante las vacaciones mantener','vac.air':'Aire en casa (Shelly)','vac.water':'Agua de la calefacción','vac.note.air':'La regulación ajustará el agua para que el Shelly marque esta temperatura (5–22 °C).','vac.note.water':'La caldera recibe esta temperatura del agua fija, sin importar el tiempo (25–55 °C, nunca más de 55 °C).',from:'Desde',to:'Hasta','vac.on':'Vacaciones programadas – solo demo','vac.off':'Vacaciones canceladas',
  'prog.note':'Los horarios los aplica nuestra regulación. El horario de ViCare se deja en normal todo el día para que no choquen.',minSeg:'El tramo no puede ser más corto',lastSeg:'El día necesita al menos un tramo',
  'm.on':'ACTIVA','m.test':'Prueba','m.off':'APAGADA','e.now':'Exterior ahora (media −3 h…+2 h)','e.gets':'La caldera tiene','e.noreg':'sin regulación','e.curve':'Curva de calefacción','e.drag':'Arrastra los puntos arriba y abajo para ajustar la curva',
@@ -989,7 +1000,9 @@ function renderProg(){
     var prevGap=x-PX(segs[i-1].s),nextGap=PX(segEnd(day,i))-x,tw=cp?62:44;
     if(near||(prevGap>tw*1.4&&nextGap>tw*1.4)){el('rect',{x:x-tw/2,y:cb-small-12,width:tw,height:small+8,rx:(small+8)/2,fill:css('--card'),opacity:.9},svg);
       txt(svg,x,cb-8,hhmm(sg.s),'middle','font-size:'+small+'px;fill:'+css(near?'--ink':'--muted')+';font-weight:'+(near?700:550))}
-    var hh=el('rect',{x:x-22,y:top,width:44,height:cb-top,fill:'transparent',style:'cursor:ew-resize'},svg);dragH(hh,i)});
+    var hw=Math.max(5,Math.min(22,prevGap*.25,nextGap*.25));
+    var hh=el('rect',{x:x-hw,y:top,width:hw*2,height:cb-top,fill:'transparent',style:'cursor:ew-resize'},svg);dragH(hh,i)});
+  renderSegList();
   var s=segs[sel];$('#selTime').textContent=t('dayLong')[day]+' '+hhmm(s.s)+'–'+hhmm(segEnd(day,sel));$('#selTemp').textContent=s.temp==null?'—':fmt(s.temp,1)+' °C';
   $$('#kinds button').forEach(function(b){b.classList.toggle('on',b.dataset.v===kindOf(s))});
   if($('#progRoom').checked){var todayIdx=(new Date().getDay()+6)%7;
@@ -1006,17 +1019,28 @@ function renderProg(){
       txt(svg,lx+lw/2,cy2+small*.36,lbl,'middle','font-size:'+small+'px;fill:'+css('--card')+';font-weight:700')}}
   updateNowBlock();
 }
+function renderSegList(){var box=$('#segList');if(!box)return;var segs=prog[day];
+  box.innerHTML=segs.map(function(sg,i){var k=kindOf(sg);return '<button data-i="'+i+'" class="'+(i===sel?'on':'')+'" style="--kc:var('+KC[k]+')"><b>'+hhmm(sg.s)+'–'+hhmm(segEnd(day,i))+'</b><span>'+(sg.temp==null?t('kind.o'):fmt(sg.temp,1)+' °C')+'</span></button>'}).join('');
+  $$('#segList button').forEach(function(b){b.addEventListener('click',function(){sel=Number(b.dataset.i);renderProg()})});
+  var st=$('#selFrom'),en=$('#selTo');if(st){st.textContent=hhmm(segs[sel].s);en.textContent=hhmm(segEnd(day,sel))}
+  $$('#segTimes button').forEach(function(b){b.disabled=b.dataset.w==='s'?sel===0:sel===segs.length-1})}
+function segShift(w,d){var segs=prog[day];
+  if(w==='s'){if(sel===0)return;var lo=segs[sel-1].s+15,hi=segEnd(day,sel)-15,m=Math.max(lo,Math.min(hi,segs[sel].s+d));if(m===segs[sel].s){toast(t('minSeg'));return}segs[sel].s=m}
+  else{if(sel>=segs.length-1)return;var j=sel+1,lo2=segs[sel].s+15,hi2=segEnd(day,j)-15,m2=Math.max(lo2,Math.min(hi2,segs[j].s+d));if(m2===segs[j].s){toast(t('minSeg'));return}segs[j].s=m2}
+  saveProg()}
 function svgPt(svg,ev){var r=svg.getBoundingClientRect();return {x:(ev.clientX-r.left)/r.width*PW,y:(ev.clientY-r.top)/r.height*PH,r:r}}
 function showTip(html,x,y,r){var tp=$('#tipProg');tp.innerHTML=html;tp.style.left=Math.max(60,Math.min(r.width-60,x/PW*r.width))+'px';tp.style.top=(y/PH*r.height)+'px';tp.style.opacity=1}
 function dragV(hit,i){hit.addEventListener('pointerdown',function(ev){sel=i;var svg=$('#chProg'),moved=false,y0=ev.clientY;
   drag(ev,function(e){if(Math.abs(e.clientY-y0)<4&&!moved)return;moved=true;var p=svgPt(svg,e),v=TMAX-(p.y-PT)/(PH-PT-PB)*(TMAX-TMIN);v=Math.round(v*2)/2;
     var sg=prog[day][i];if(v<TMIN+.5){sg.temp=null}else sg.temp=Math.max(TMIN+1,Math.min(TMAX,v));renderProgLight();showTip('<b>'+hhmm(sg.s)+'–'+hhmm(segEnd(day,i))+'</b> · '+(sg.temp==null?t('kind.o'):fmt(sg.temp,1)+' °C'),p.x,p.y,p.r)},
   function(){$('#tipProg').style.opacity=0;saveProg()});renderProgLight()})}
-function dragH(h,i){h.addEventListener('pointerdown',function(ev){ev.stopPropagation();var svg=$('#chProg');
-  drag(ev,function(e){var p=svgPt(svg,e),m=Math.round(((p.x-PL)/(PW-PL-PR)*1440)/15)*15,lo=prog[day][i-1].s+15,hi=segEnd(day,i)-15;m=Math.max(lo,Math.min(hi,m));prog[day][i].s=m;renderProgLight();showTip('<b>'+hhmm(m)+'</b>',PX(m),TRK-30,p.r)},
-  function(){$('#tipProg').style.opacity=0;saveProg()})})}
+function dragH(h,i){h.addEventListener('pointerdown',function(ev){ev.stopPropagation();var svg=$('#chProg'),x0=ev.clientX,moved=false,s0=prog[day][i].s;
+  drag(ev,function(e){if(!moved&&Math.abs(e.clientX-x0)<6)return;moved=true;var p=svgPt(svg,e),m=Math.round(((p.x-PL)/(PW-PL-PR)*1440)/15)*15,lo=prog[day][i-1].s+15,hi=segEnd(day,i)-15;m=Math.max(lo,Math.min(hi,m));prog[day][i].s=m;renderProgLight();showTip('<b>'+hhmm(m)+'</b>',PX(m),TRK-30,p.r)},
+  function(e){$('#tipProg').style.opacity=0;if(moved&&prog[day][i].s!==s0){saveProg();return}
+    var p=svgPt(svg,e);sel=p.x<PX(prog[day][i].s)?i-1:i;renderProg()})})}
 var rpl=0;function renderProgLight(){if(rpl)return;rpl=requestAnimationFrame(function(){rpl=0;renderProg()})}
 $('#progRoom').checked=store.get('progRoom',false);$('#progRoom').addEventListener('change',function(){store.set('progRoom',this.checked);renderProg()});
+$$('#segTimes button').forEach(function(b){b.addEventListener('click',function(){segShift(b.dataset.w,Number(b.dataset.d))})});
 $('#segAdd').addEventListener('click',function(){var segs=prog[day],s=segs[sel],a=s.s,b=segEnd(day,sel);if(b-a<30){toast(t('minSeg'));return}
   var mid=Math.round((a+(b-a)/2)/15)*15,k=kindOf(s);segs.splice(sel+1,0,{s:mid,temp:k==='k'?TEMPS.e:TEMPS.k});sel=sel+1;saveProg()});
 $('#segDel').addEventListener('click',function(){var segs=prog[day];if(segs.length<2){toast(t('lastSeg'));return}if(sel===0){segs.splice(1,1)}else{segs.splice(sel,1);sel--}saveProg()});
@@ -1264,7 +1288,7 @@ setInterval(refresh,30000);setInterval(function(){if(TOKEN&&!document.hidden)loa
 document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh()});
 
 /* nová verze stránky: GitHub Pages i iPhone drží starou kopii až 10 min → při otevření ověřit a případně načíst znovu */
-var APP_VER='2026-12-02g';
+var APP_VER='2026-12-02h';
 function checkVer(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(x){
   var m=/var APP_VER='([^']+)'/.exec(x);if(!m||m[1]===APP_VER)return;var k='topeni-reload-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
   var u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.pathname+u.search+u.hash)}).catch(function(){})}catch(e){}}
