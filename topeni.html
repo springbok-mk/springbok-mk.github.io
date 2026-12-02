@@ -146,7 +146,8 @@ tfoot td{font-weight:700;border-top:1px solid var(--line);background:var(--card)
 #chartsHome{grid-template-columns:minmax(0,1fr)}
 .chead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .chead b{flex:1;font-size:14.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chead select{min-height:34px;padding:3px 8px;font-size:13px;max-width:52%}
+.chead select{min-height:34px;padding:3px 8px;font-size:13px;max-width:40%}.chead .gsel{max-width:26%}
+@media (max-width:500px){.chead{flex-wrap:wrap}.chead b{flex:1 0 100%}.chead select{flex:1;max-width:none}.chead .gsel{flex:0 0 auto;max-width:none}}
 .chead .x{appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--muted);width:34px;height:34px;border-radius:10px;font-size:18px;cursor:pointer;flex:none}
 .schips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
 .schip{appearance:none;font:inherit;font-size:12.5px;font-weight:600;padding:5px 10px 5px 8px;border-radius:999px;border:1px dashed var(--line);background:transparent;color:var(--faint);display:inline-flex;align-items:center;gap:6px;cursor:pointer}
@@ -189,7 +190,7 @@ nav.tabs button.on{color:var(--heat)}
 nav.tabs svg{width:24px;height:24px}
 @media (min-width:900px){
   body{padding-bottom:24px}
-  nav.tabs{position:sticky;top:57px;bottom:auto;background:transparent;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0 16px;z-index:4}
+  nav.tabs{position:sticky;top:57px;bottom:auto;background:color-mix(in srgb,var(--bg) 92%,transparent);border:0;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:0 16px 6px;z-index:4}
   nav.tabs .in{max-width:880px;display:flex;gap:6px;padding:4px 0 6px}
   nav.tabs button{flex-direction:row;font-size:14px;padding:9px 14px;gap:8px;color:var(--muted)}
   nav.tabs button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow);outline:1px solid var(--line)}
@@ -532,7 +533,7 @@ app:'Topení',title:'Topení · Zlín',demo:'Ukázka · bez dat','tab.prehled':'
  'chip.burner':'Hořák hoří · 34 %','chip.ekv':'Ekviterm ZAP',out:'Venku','out.sub':'MET Norway · záloha',supply:'Voda – skutečnost','supply.sub':'nastavení 42 °C',gasToday:'Plyn dnes','gasToday.sub':'včera 2,6 m³',
  burnToday:'Hořák dnes','burnToday.sub':'14 startů',quick:'Rychlé akce','act.on':'Zapni','act.eco':'Útlum','act.tune':'Laď program','act.man':'Voda ručně','act.on.toast':'Komfort až do dalšího úseku programu','act.eco.toast':'Útlum až do dalšího úseku programu',
  last24:'Posledních 24 hodin',room:'Místnost',setp:'Voda – nastavení','sys.short':'1 upozornění · venkovní teplota ze zálohy','demo.note':'Ukázka: všechna čísla jsou vymyšlená a tlačítka nic nemění.',
- 'p.14':'14 dní + dnes','p.month':'Tento měsíc','p.season':'Celá sezóna','g.q':'15 min','g.h':'Hodiny','q.max':'Po 15 minutách jde zobrazit nejvýš 7 dní – rozsah zkrácen.','q.load':'Načítám 15minutová data…','g.d':'Dny','g.w':'Týdny','g.m':'Měsíce',
+ 'p.14':'14 dní + dnes','p.month':'Tento měsíc','p.season':'Celá sezóna','g.q':'15 min','g.h':'Hodiny','chart.res':'Rozlišení grafu','q.max':'Po 15 minutách jde zobrazit nejvýš 7 dní – rozsah zkrácen.','q.load':'Načítám 15minutová data…','g.d':'Dny','g.w':'Týdny','g.m':'Měsíce',
  'k.gas':'Plyn celkem','k.cost':'Náklady','k.price':'Kč/m³','k.dd':'Na denostupeň','k.dd.sub':'spotřeba bez vlivu počasí','k.burn':'Hořák hořel',days:'{n} dní',rate:'{r} m³ za hodinu hoření',
  gasUse:'Spotřeba plynu','gasM3':'Plyn (m³)',outAvg:'Průměr venku',summary:'Souhrn','col.p.q':'Čas','col.p.h':'Hodina','col.p.d':'Den','col.p.w':'Týden','col.p.m':'Měsíc','col.gas':'Plyn m³','col.burn':'Hoření h','col.out':'Venku Ø °C','col.rate':'m³/h hoření',total:'Celkem',
  runtime:'Doba chodu',showOn:'Zobrazit dobu zapnutí topení','showOn.sub':'od 6. 11. je topení zapnuté 24 h denně',burned:'Hořák hořel',heatOn:'Topení zapnuto',
@@ -750,6 +751,13 @@ function aggregate(){var f=new Date($('#dFrom').value+'T00:00:00'),to=new Date($
     var b=map[k];b.gas+=r.gas+(gran==='q'||gran==='h'?0:r.gap||0);b.burn+=r.burn;if(r.out!=null){b.outSum+=r.out;b.nO++}b.n++;b.on+=r.on});
   return {rows:order.map(function(k){var b=map[k];b.out=b.nO?b.outSum/b.nO:null;return b}),days:Math.round((to-f)/864e5)}}
 var Q15={rows:[],f:0,t:0,busy:false};
+function sod(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function q15Covers(r){return Q15.f<=sod(r[0]).getTime()&&Q15.t>=sod(r[1]).getTime()&&Date.now()-Q15.at<900e3}
+// 15minutová data pro graf na úvodní stránce (nejvýš 7 dní); po načtení překreslí grafy
+function loadQ15(r){if(Q15.busy||!TOKEN)return;var f=sod(r[0]),to=sod(r[1]);Q15.busy=true;
+  api('history',{from:ymd(f),to:ymd(to),step:15}).then(function(j){
+    Q15={rows:j.hours.map(function(a){return {t:a[0],out:a[1],room:a[2],sup:a[3],set:a[4],gas:a[5]||0,gap:a[10]||0,burn:a[6]||0,starts:a[7]||0,on:a[8]||0,rh:a[9]==null?null:a[9]}}),f:f.getTime(),t:to.getTime(),at:Date.now(),busy:false};
+    renderCharts('home');if(cur==='statistiky')drawStats()}).catch(function(){Q15.busy=false})}
 function needQ15(){if(gran!=='q')return false;
   var f=new Date($('#dFrom').value+'T00:00:00'),to=new Date($('#dTo').value+'T00:00:00');
   if(to-f>6*864e5){f=new Date(to.getFullYear(),to.getMonth(),to.getDate()-6);$('#dFrom').value=ymd(f);RANGE={from:ymd(f),to:ymd(to)};store.set('range',RANGE);toast(t('q.max'))}
@@ -841,16 +849,21 @@ function renderCharts(a){var box=$(a==='home'?'#chartsHome':'#chartsStats');if(!
   cfg.forEach(function(c,ix){var card=document.createElement('div');card.className='card';
     var title=c.s.length?c.s.slice(0,3).map(function(k){return t(SER[k].l)}).join(' · ')+(c.s.length>3?' …':''):t('chart.new');
     var head='<div class="chead"><b>'+title+'</b>';
-    if(a==='home'){head+='<select>'+['d1'].concat(PERIODS).map(function(p){return '<option value="'+p+'"'+(p===c.p?' selected':'')+'>'+plabel(p)+'</option>'}).join('')+'</select>';
+    var r=c.p==='sel'?periodRange('sel'):periodRange(c.p),g=a==='stats'?gran:(c.g||autoGran(r));
+    if(a==='home'){head+='<select class="gsel" aria-label="'+t('chart.res')+'">'+['q','h','d','w','m'].map(function(x){return '<option value="'+x+'"'+(x===g?' selected':'')+'>'+t('g.'+x)+'</option>'}).join('')+'</select>';
+      head+='<select class="psel">'+['d1'].concat(PERIODS).map(function(p){return '<option value="'+p+'"'+(p===c.p?' selected':'')+'>'+plabel(p)+'</option>'}).join('')+'</select>';
       head+='<button class="x" aria-label="'+t('chart.rm')+'" title="'+t('chart.rm')+'">×</button>'}
     head+='</div>';
     card.innerHTML=head+'<div class="chartbox"><svg class="chart" role="img"></svg><div class="tip"></div></div><div class="schips">'+
       SER_ORDER.map(function(k){var S=SER[k];return '<button class="schip'+(c.s.indexOf(k)>=0?' on':'')+'" data-k="'+k+'"><i style="background:var('+S.c+')"></i>'+t(S.l)+'</button>'}).join('')+'</div>';
     box.appendChild(card);
-    var r=c.p==='sel'?periodRange('sel'):periodRange(c.p),g=a==='stats'?gran:autoGran(r);
-    multiChart($('svg',card),$('.tip',card),bucketize(r,g),c.s,g);
+    if(g==='q'&&a==='home'){if(r[1]-r[0]>7*864e5)r=[new Date(r[1].getTime()-7*864e5),r[1]];
+      if(!q15Covers(r)){var sv=$('svg',card);sv.setAttribute('viewBox','0 0 640 250');txt(sv,320,125,t('q.load'),'middle');loadQ15(r)}
+      else multiChart($('svg',card),$('.tip',card),bucketize(r,g),c.s,g)}
+    else multiChart($('svg',card),$('.tip',card),bucketize(r,g),c.s,g);
     $$('.schip',card).forEach(function(b){b.addEventListener('click',function(){var cf=chGet(a),k=b.dataset.k,arr=cf[ix].s,at=arr.indexOf(k);if(at>=0)arr.splice(at,1);else arr.push(k);arr.sort(function(x,y){return SER_ORDER.indexOf(x)-SER_ORDER.indexOf(y)});chSet(a,cf)})});
-    var se=$('select',card);if(se)se.addEventListener('change',function(){var cf=chGet(a);cf[ix].p=this.value;chSet(a,cf)});
+    var se=$('.psel',card);if(se)se.addEventListener('change',function(){var cf=chGet(a);cf[ix].p=this.value;chSet(a,cf)});
+    var gs=$('.gsel',card);if(gs)gs.addEventListener('change',function(){var cf=chGet(a);cf[ix].g=this.value;chSet(a,cf)});
     var x=$('.x',card);if(x)x.addEventListener('click',function(){var cf=chGet(a);cf.splice(ix,1);chSet(a,cf)});
   });
   if(a==='home'&&!cfg.length)box.innerHTML='<p class="note">'+t('chart.none')+'</p>';
@@ -1239,7 +1252,7 @@ setInterval(refresh,30000);setInterval(function(){if(TOKEN&&!document.hidden)loa
 document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh()});
 
 /* nová verze stránky: GitHub Pages i iPhone drží starou kopii až 10 min → při otevření ověřit a případně načíst znovu */
-var APP_VER='2026-12-02e';
+var APP_VER='2026-12-02f';
 function checkVer(){try{fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(x){
   var m=/var APP_VER='([^']+)'/.exec(x);if(!m||m[1]===APP_VER)return;var k='topeni-reload-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
   var u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.pathname+u.search+u.hash)}).catch(function(){})}catch(e){}}
